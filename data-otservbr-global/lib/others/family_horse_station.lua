@@ -15,6 +15,13 @@
 --   every time, at random over a wide area east of Thais. The first group of
 --   a raid has at least one horse (ours), so the raid is never empty.
 --   The raid still takes turns with the other rare raids (rare_creatures.lua).
+-- * Always some horses (Rodrigo, 2026-11-28: "make the wild horses always
+--   available to be tamed"; ours, Tibia has them only during the world
+--   change): scripts/family/horse_station.lua keeps `always` wild horses in
+--   the same area at all times, besides the raid. A tamed (or killed) horse
+--   comes back `alwaysRespawn` seconds later; a horse that ran far away
+--   (outside the area plus `alwaysStray` squares) with no player near it is
+--   taken away and comes back in the area. Switch Family.horseStationAlways.
 -- Not done: the stable stages (renting horses at Palomino and Appaloosa
 -- keeps the horses in), so the horses are always "on the loose" here.
 --
@@ -25,6 +32,7 @@
 
 Family = Family or {}
 Family.horseStation = true
+Family.horseStationAlways = true -- 2026-11-28: wild horses always there
 
 FamilyHorseStation = {
 	chance = 25, -- percent per sugar oat
@@ -35,4 +43,7 @@ FamilyHorseStation = {
 	maxPerGroup = 3,
 	groups = 7, -- one every waveGap (upstream: 7 waves)
 	waveGap = "3h",
+	always = 3, -- wild horses always there (BR/EN group size); 0 = none
+	alwaysRespawn = 300, -- seconds until a tamed or lost horse comes back
+	alwaysStray = 20, -- squares beyond the area before a lost horse is brought back
 }

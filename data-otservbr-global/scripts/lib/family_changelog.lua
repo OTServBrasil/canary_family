@@ -198,4 +198,6 @@ FamilyChangelog = {
 	{ "2026-11-27", "Shadows of Yalahar Quest: Telas in Edron needs your help to build a golem, after In Service of Yalahar mission 3. Thirteen missions: research notes from five scientists, a mago mechanic core, elemental crystals, golem parts, charges, a blueprint, a power core, a stabilizer, the library ritual, three ingredients, an electric shower and a golem head from Fenrock (with the new Golem Servant). Black Bert still sells most of the items. The reward: experience, Telas' lab and trade, and a golem wrench for a modified gnarlhound." },
 	{ "2026-11-25", "Adventurers' Guild depot: a glowing switch now lies in front of each locker, as in every depot. Stand on it to use the stash and the market." },
 	{ "2026-11-25", "Adventurers' Guild depot: the market and the stash inside the lockers work now (a script of ours was catching them)." },
+	{ "2026-11-28", "Market: leeches are now for sale, so the Water Buffalo mount is easier to get (use a leech on a water buffalo)." },
+	{ "2026-11-28", "Wild horses (Thais): three wild horses now always graze near the Troll Cave entrance, ready for your sugar oats. A tamed horse is replaced five minutes later; the Horse Station groups still come too." },
 }

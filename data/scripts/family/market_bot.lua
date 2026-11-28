@@ -25,7 +25,8 @@
 -- tools/family/market/quest_items.py in market_bot_quest_data.lua, same
 -- prices. Event items (winter event, raid token souvenirs, the Tibiadrome
 -- shop) still only get buy offers. Currencies and tokens are left out (in
--- the data tool).
+-- the data tool). Items in alwaysSell (below) get sell offers too: the leech
+-- since 2026-11-28 (Rodrigo).
 --
 -- When a player sells to a buy offer the item goes to the market character's
 -- inbox; that inbox, its market history and its bank balance are cleared at
@@ -38,6 +39,12 @@ Family = Family or {}
 Family.marketBot = {
 	enabled = true,
 	questItems = true, -- sell offers for quest items too (2026-10-25)
+	-- items that get sell offers although no creature, NPC or quest gives them
+	-- (Rodrigo 2026-11-28: the leech, so the Water Buffalo mount is easier to
+	-- get; in Tibia it only comes from digging swamp with a shovel)
+	alwaysSell = {
+		[17858] = true, -- leech (Water Buffalo)
+	},
 	spread = 0.10,
 	priceScale = 1.0,
 	amountStackable = 10000, -- per offer, refilled at every start
@@ -193,7 +200,7 @@ local function refresh()
 		local itemType = ItemType(itemId)
 		if itemType and itemType:getId() == itemId then
 			local ref, npcPays, npcCharges, npcSells = entry[1], entry[2], entry[3], entry[4]
-			local canSell = npcSells == 1 or dropped[itemId] == true or quest[itemId] == true
+			local canSell = npcSells == 1 or dropped[itemId] == true or quest[itemId] == true or (cfg.alwaysSell and cfg.alwaysSell[itemId] == true)
 			local stackable = itemType:isStackable()
 			local buy, sell = Family.marketBotPrices(ref, npcPays, npcCharges, canSell, stackable)
 			local amount = stackable and cfg.amountStackable or cfg.amountSingle
