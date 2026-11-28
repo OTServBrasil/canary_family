@@ -200,4 +200,5 @@ FamilyChangelog = {
 	{ "2026-11-25", "Adventurers' Guild depot: the market and the stash inside the lockers work now (a script of ours was catching them)." },
 	{ "2026-11-28", "Market: leeches are now for sale, so the Water Buffalo mount is easier to get (use a leech on a water buffalo)." },
 	{ "2026-11-28", "Wild horses (Thais): three wild horses now always graze near the Troll Cave entrance, ready for your sugar oats. A tamed horse is replaced five minutes later; the Horse Station groups still come too." },
+	{ "2026-11-28", "Market: every mount taming item is now for sale too: golden fir cone, four-leaf clover, golem wrench, the Lion's Heart, slug drug, control unit, wind-up key and toy ball." },
 }

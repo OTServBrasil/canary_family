@@ -25,8 +25,8 @@
 -- tools/family/market/quest_items.py in market_bot_quest_data.lua, same
 -- prices. Event items (winter event, raid token souvenirs, the Tibiadrome
 -- shop) still only get buy offers. Currencies and tokens are left out (in
--- the data tool). Items in alwaysSell (below) get sell offers too: the leech
--- since 2026-11-28 (Rodrigo).
+-- the data tool). Items in alwaysSell (below) get sell offers too: mount taming
+-- items since 2026-11-28 (Rodrigo).
 --
 -- When a player sells to a buy offer the item goes to the market character's
 -- inbox; that inbox, its market history and its bank balance are cleared at
@@ -40,10 +40,19 @@ Family.marketBot = {
 	enabled = true,
 	questItems = true, -- sell offers for quest items too (2026-10-25)
 	-- items that get sell offers although no creature, NPC or quest gives them
-	-- (Rodrigo 2026-11-28: the leech, so the Water Buffalo mount is easier to
-	-- get; in Tibia it only comes from digging swamp with a shovel)
+	-- (Rodrigo 2026-11-28: mount taming items, so the mounts are easier to
+	-- get; the leech first, in Tibia only dug from swamp with a shovel, then
+	-- every other taming item that had only buy offers)
 	alwaysSell = {
 		[17858] = true, -- leech (Water Buffalo)
+		[12550] = true, -- golden fir cone (Enraged White Deer)
+		[14143] = true, -- four-leaf clover (Ladybug)
+		[16251] = true, -- golem wrench (Modified Gnarlhound)
+		[21439] = true, -- the Lion's Heart (Noble Lion)
+		[12519] = true, -- slug drug (Slug)
+		[21186] = true, -- control unit (Walker)
+		[37397] = true, -- wind-up key (Wind-up Loco)
+		[43901] = true, -- toy ball (Foxmouse)
 	},
 	spread = 0.10,
 	priceScale = 1.0,
