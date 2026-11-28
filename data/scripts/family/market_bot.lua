@@ -42,7 +42,7 @@ Family.marketBot = {
 	-- items that get sell offers although no creature, NPC or quest gives them
 	-- (Rodrigo 2026-11-28: mount taming items, so the mounts are easier to
 	-- get; the leech first, in Tibia only dug from swamp with a shovel, then
-	-- every other taming item that had only buy offers)
+	-- every other taming item that had only buy offers, the sugar oat too)
 	alwaysSell = {
 		[17858] = true, -- leech (Water Buffalo)
 		[12550] = true, -- golden fir cone (Enraged White Deer)
@@ -53,6 +53,7 @@ Family.marketBot = {
 		[21186] = true, -- control unit (Walker)
 		[37397] = true, -- wind-up key (Wind-up Loco)
 		[43901] = true, -- toy ball (Foxmouse)
+		[12802] = true, -- sugar oat (Wild Horse; players can also make it)
 	},
 	spread = 0.10,
 	priceScale = 1.0,
