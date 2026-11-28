@@ -1706,7 +1706,15 @@ Storage = {
 		},
 		U8_7 = { -- update 8.7 - Reserved Storages 43231 - 43350
 			APieceOfCake = {},
-			APiratesDeathToMe = {},
+			-- FAMILY: A Pirate's Death to Me (2026-11-28; lib/others/family_pirate_death.lua); upstream left it empty.
+			-- 43328-43332 are free numbers of this 8.7 block.
+			APiratesDeathToMe = {
+				Mark = 43328, -- the spirit mark (FamilyPirateDeath.marks)
+				Joined = 43329, -- 1 = Smaralda gave the scum bag
+				Scum = 43330, -- spectral scum caught for the next journey
+				Ready = 43331, -- 1 = may use the crystal ball
+				Journeys = 43332, -- successful journeys (achievements)
+			},
 			AnnualAutumnVintage = {},
 			Bewitched = {},
 			DemonsLullaby = {},

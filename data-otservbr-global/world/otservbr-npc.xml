@@ -2013,6 +2013,10 @@
 	<npc centerx="32398" centery="32509" centerz="7" radius="1">
 		<npc name="An Idol" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<!-- FAMILY: A Pirate's Death to Me (2026-11-28): Smaralda south of the Thais lighthouse (TibiaWiki EN position), always there (Rodrigo agreed); upstream had none -->
+	<npc centerx="32235" centery="32295" centerz="7" radius="1">
+		<npc name="Smaralda" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 	<!-- FAMILY: Shadows of Yalahar Quest (2026-11-27): Boveas (Mintwallin), Dreadeye (Hellgate) and the new Golem Servant (Fenrock), TibiaWiki EN positions; upstream had none -->
 	<npc centerx="32431" centery="32089" centerz="15" radius="1">
 		<npc name="Boveas" x="0" y="0" z="15" spawntime="60" />

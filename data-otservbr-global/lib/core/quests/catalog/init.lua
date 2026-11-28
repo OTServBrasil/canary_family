@@ -67,6 +67,7 @@ local questModules = {
 	"066_the_isle_of_evil", -- FAMILY: The Isle of Evil Quest (Rapanaio, Scutty, the castle)
 	"067_twenty_miles_beneath_the_sea", -- FAMILY: Twenty Miles Beneath the Sea Quest (Mr Brandon, the Guardian)
 	"068_shadows_of_yalahar", -- FAMILY: Shadows of Yalahar Quest (Telas, the Golem Servant)
+	"069_a_pirates_death_to_me", -- FAMILY: A Pirate's Death to Me (Smaralda, the ghost ship)
 }
 
 local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")

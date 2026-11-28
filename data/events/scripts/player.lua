@@ -596,6 +596,13 @@ function Player:onGainExperience(target, exp, rawExp)
 	local lowLevelBonusExp = self:getFinalLowLevelBonus()
 	local baseRateExp = self:getFinalBaseRateExperience()
 
+	-- FAMILY: A Pirate's Death to Me (2026-11-28): the ghost captain's blessing gives +10% experience from the undead for
+	-- 5 days (data-otservbr-global/lib/others/family_pirate_death.lua). Here because v3.6.1 ignores what an
+	-- EventCallback playerOnGainExperience returns.
+	if FamilyPirateDeath and Family and Family.pirateDeath then
+		exp = FamilyPirateDeath.bonusExperience(target, exp)
+	end
+
 	-- Return final experience value
 	return (exp * (1 + xpBoostPercent / 100 + lowLevelBonusExp / 100)) * staminaBonusXp * baseRateExp
 end
