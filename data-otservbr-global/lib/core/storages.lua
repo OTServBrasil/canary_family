@@ -3148,6 +3148,19 @@ Storage = {
 			},
 			CitizenOfIssaviOutfits = {},
 			RoyalBounaceanAdvisorOutfits = {},
+			-- FAMILY: Too Hot to Handle (2026-11-29; lib/others/family_too_hot.lua); 47620-47649 of this block.
+			TooHotToHandle = {
+				Questline = 47620, -- 1 favour, 2 Brodraem's job, 3 repaired, 4 diremaws seen, 5 news told, 6 shield
+				Sarcophagi = 47621, -- cleaned (5)
+				Columns = 47622, -- repaired (3)
+				Floors = 47623, -- holes filled (4)
+				Coffin = 47624, -- os.time() of the last tools from the coffin
+				ShieldLevel = 47625, -- 1-7
+				Shield = 47626, -- what is left of the crystal shield
+				Heat = 47627, -- heat level
+				Layers = 47628, -- protective layers
+				Splinters = 47629, -- crystal splinters
+			},
 		},
 		U12_80 = { -- update 12.80 - Reserved Storages 47801 - 47850
 			RoyalCostumeOutfits = {},

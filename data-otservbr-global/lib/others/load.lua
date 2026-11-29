@@ -43,3 +43,4 @@ dofile(DATA_DIRECTORY .. "/lib/others/family_isle_of_evil.lua") -- FAMILY: The I
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_miles.lua") -- FAMILY: Twenty Miles Beneath the Sea Quest (Mr Brandon, the Guardian, the Seacrest Grounds)
 dofile(DATA_DIRECTORY .. "/lib/others/family_shadows_of_yalahar.lua") -- FAMILY: Shadows of Yalahar Quest (Telas, the Golem Servant)
 dofile(DATA_DIRECTORY .. "/lib/others/family_pirate_death.lua") -- FAMILY: A Pirate's Death to Me (Smaralda, the ghost ship)
+dofile(DATA_DIRECTORY .. "/lib/others/family_too_hot.lua") -- FAMILY: Too Hot to Handle (the crypt, the crystal shield, Warzone 7)

@@ -2013,6 +2013,22 @@
 	<npc centerx="32398" centery="32509" centerz="7" radius="1">
 		<npc name="An Idol" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<!-- FAMILY: Too Hot to Handle (2026-11-29): its NPCs (TibiaWiki BR/EN positions); upstream had none -->
+	<npc centerx="32608" centery="31878" centerz="9" radius="1">
+		<npc name="Gnomystery" x="0" y="0" z="9" spawntime="60" />
+	</npc>
+	<npc centerx="32613" centery="31869" centerz="9" radius="1">
+		<npc name="Brodraem Orcbeard" x="0" y="0" z="9" spawntime="60" />
+	</npc>
+	<npc centerx="32660" centery="31826" centerz="10" radius="1">
+		<npc name="Gnomevisor" x="0" y="0" z="10" spawntime="60" />
+	</npc>
+	<npc centerx="32702" centery="31770" centerz="10" radius="1">
+		<npc name="Gnomoney" x="0" y="0" z="10" spawntime="60" />
+	</npc>
+	<npc centerx="32679" centery="31719" centerz="11" radius="1">
+		<npc name="Gnomonster" x="0" y="0" z="11" spawntime="60" />
+	</npc>
 	<!-- FAMILY: A Pirate's Death to Me (2026-11-28): Smaralda south of the Thais lighthouse (TibiaWiki EN position), always there (Rodrigo agreed); upstream had none -->
 	<npc centerx="32235" centery="32295" centerz="7" radius="1">
 		<npc name="Smaralda" x="0" y="0" z="7" spawntime="60" />
