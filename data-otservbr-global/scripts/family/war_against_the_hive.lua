@@ -412,6 +412,30 @@ end
 
 death:register()
 
+-- The ways into the two towers: closed until the stage opens them (lib: H.towerArches).
+local arches = MoveEvent()
+function arches.onStepIn(creature, item, position, fromPosition)
+	if not H.enabled() or H.enterTower(creature, position, fromPosition) then
+		return true
+	end
+	creature:teleportTo(fromPosition, true)
+	return true
+end
+arches:type("stepin")
+for _, a in ipairs(H.towerArches) do
+	arches:position(a.pos)
+end
+arches:register()
+
+-- Ladybugs only in stage 3, checked every 10 seconds (lib: H.ladybugs); with the switch off always there.
+local ladybugs = GlobalEvent("FamilyHiveLadybugs")
+function ladybugs.onThink(interval)
+	H.ladybugTick()
+	return true
+end
+ladybugs:interval(10000)
+ladybugs:register()
+
 local startup = GlobalEvent("FamilyHiveStartup")
 
 function startup.onStartup()

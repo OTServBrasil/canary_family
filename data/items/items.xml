@@ -31824,6 +31824,10 @@
 	<item id="13976" article="a" name="blob bomb">
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="weight" value="110"/>
+		<!-- FAMILY: War Against the Hive (2026-11-29): "unstable and will dissolve after some time" (Orockle, BR/EN); 30 minutes is ours (Rodrigo agreed) -->
+		<attribute key="showduration" value="1"/>
+		<attribute key="duration" value="1800"/>
+		<attribute key="decayTo" value="0"/>
 	</item>
 	<item id="13977" name="RESERVED SPRITE"/>
 	<item id="13978" article="a" name="hive floor"/>

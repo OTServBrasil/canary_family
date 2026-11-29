@@ -16,7 +16,7 @@
 --   stage 2+: kill (9 kollos), break (5 crystals): 1500 experience, 2 War Exp, 2 Favour
 --   Achievements at 10/50/100 reports of each mission; Hive Fighter (300 War Exp), Hive War
 --   Veteran (500), Bane of the Hive (both addons).
--- Reward: 50 Favour buys a pheromone for a week (hive gates, stage 3 only). Insectoid outfit
+-- Reward: 50 Favour buys a pheromone for a week (hive gates of an open tower: east from stage 2, west in stage 3). Insectoid outfit
 --   from the insectoid remains on the top floor of the western tower: 300 / 500 / 1000 War Exp.
 --
 -- Hive stages (Rodrigo's choice 2026-11-16: "scaled shared counter"): as in Tibia, every report is
@@ -27,8 +27,9 @@
 -- Kept from Tibia (Rodrigo): 300/500/1000 War Exp, 50 Favour per pheromone.
 -- Not built (later, Rodrigo): the Hive bosses (Chopper, Maw, Mindmasher, Rotspit, Shadowstalker,
 --   Fleshslicer) that drop the dung balls; a dung ball already gives 10 War Exp when used.
--- Not done on purpose: the blob bomb does not dissolve (Orockle still warns about it), and the
---   tower entrances are open at every stage on our map (in Tibia the eastern tower opens in stage 2).
+-- Since 2026-11-29 (follow-the-wikis review, Rodrigo agreed): the blob bomb dissolves after 30 minutes (ours;
+--   items.xml), the eastern tower opens in stage 2 and the western one in stage 3 (H.towerArches), the
+--   pheromone opens the gates of an open tower, ladybugs come only in stage 3 (H.ladybugs).
 --
 -- Player storages: Storage.Quest.U9_4.WarAgainstTheHive (43700-43716, an empty upstream block).
 -- World stage: game KV family-hive. Antennae blinded and gates passed: player KV family-hive.
@@ -424,10 +425,177 @@ function H.start(player, m)
 	if m.mark then
 		player:addMapMark(Position(m.mark.x, m.mark.y, m.mark.z), MAPMARK_TICK, m.mark.text)
 	end
+	H.armBombs(player)
 end
 
 -- ---------------------------------------------------------------------------
--- Hive gates (hive_gates.lua): pheromone and stage 3 to go in; always out again
+-- The two towers (2026-11-29): the eastern one is open from stage 2, the western one with its underground only
+-- in stage 3 (BR/EN: "The hive structure to the east is open", "All structures are open"). Our map has them
+-- always open: each has its way in from the inner courtyard through these hive arches (found with a walk graph
+-- of floors 1-8). Going in while closed is refused; going out is always possible (Rodrigo agreed).
+-- ---------------------------------------------------------------------------
+
+H.EAST_X = 33550 -- the eastern tower lies east of this x, the western one west of it
+
+function H.side(pos)
+	return pos.x >= H.EAST_X and "east" or "west"
+end
+
+function H.towerOpen(side)
+	return H.stage() >= (side == "east" and 2 or 3)
+end
+
+-- each arch square and the test for "coming from the courtyard"
+H.towerArches = {
+	{ pos = Position(33530, 31230, 7), outside = function(from) return from.y > 31230 end },
+	{ pos = Position(33531, 31230, 7), outside = function(from) return from.y > 31230 end },
+	{ pos = Position(33532, 31230, 7), outside = function(from) return from.y > 31230 end },
+	{ pos = Position(33557, 31225, 7), outside = function(from) return from.x < 33557 end },
+	{ pos = Position(33557, 31226, 7), outside = function(from) return from.x < 33557 end },
+	{ pos = Position(33567, 31242, 7), outside = function(from) return from.y > 31242 end },
+	{ pos = Position(33568, 31242, 7), outside = function(from) return from.y > 31242 end },
+}
+
+-- Returns true if the creature may step on the arch square pos coming from fromPos.
+function H.enterTower(creature, pos, fromPos)
+	local player = creature:getPlayer()
+	if not player or player:getGroup():getAccess() then
+		return true
+	end
+	for _, a in ipairs(H.towerArches) do
+		if a.pos == pos then
+			if not a.outside(fromPos) or H.towerOpen(H.side(pos)) then
+				return true
+			end
+			local text = H.side(pos) == "east" and "The hive structure is closed. It opens when the defences of the hive are breached." or "The hive structure is closed. It opens when the hive's defences have fallen." -- ours
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, text)
+			return false
+		end
+	end
+	return true
+end
+
+-- ---------------------------------------------------------------------------
+-- Ladybugs: only in stage 3 (TibiaWiki EN "Hive"). The 48 spawns of otservbr-monster.xml (2026-11-29), one
+-- ladybug each, back 90 seconds after it died (the XML's spawn time).
+-- ---------------------------------------------------------------------------
+
+H.ladybugs = {
+	{ 33498, 31218, 7 },
+	{ 33479, 31220, 7 },
+	{ 33490, 31225, 7 },
+	{ 33480, 31226, 7 },
+	{ 33487, 31228, 7 },
+	{ 33496, 31243, 7 },
+	{ 33503, 31243, 7 },
+	{ 33503, 31247, 7 },
+	{ 33452, 31248, 7 },
+	{ 33519, 31255, 7 },
+	{ 33482, 31257, 7 },
+	{ 33521, 31257, 7 },
+	{ 33520, 31261, 7 },
+	{ 33523, 31262, 7 },
+	{ 33588, 31262, 7 },
+	{ 33466, 31264, 7 },
+	{ 33588, 31264, 7 },
+	{ 33591, 31264, 7 },
+	{ 33475, 31265, 7 },
+	{ 33587, 31265, 7 },
+	{ 33470, 31266, 7 },
+	{ 33527, 31267, 7 },
+	{ 33495, 31268, 7 },
+	{ 33500, 31272, 7 },
+	{ 33497, 31274, 7 },
+	{ 33452, 31276, 7 },
+	{ 33453, 31276, 7 },
+	{ 33497, 31276, 7 },
+	{ 33531, 31276, 7 },
+	{ 33546, 31280, 7 },
+	{ 33509, 31281, 7 },
+	{ 33446, 31283, 7 },
+	{ 33516, 31284, 7 },
+	{ 33452, 31286, 7 },
+	{ 33513, 31287, 7 },
+	{ 33517, 31289, 7 },
+	{ 33552, 31291, 7 },
+	{ 33575, 31294, 7 },
+	{ 33582, 31294, 7 },
+	{ 33562, 31300, 7 },
+	{ 33570, 31304, 7 },
+	{ 33574, 31306, 7 },
+	{ 33535, 31325, 7 },
+	{ 33529, 31334, 7 },
+	{ 33532, 31334, 7 },
+	{ 33529, 31335, 7 },
+	{ 33537, 31335, 7 },
+	{ 33532, 31337, 7 }
+}
+H.LADYBUG_RESPAWN = 90
+
+-- The blob bomb's 30 minutes (items.xml) start when the player gets it: v3.6.1 starts no decay for items added
+-- to a player. Called after Orockle hands out or sells one.
+function H.armBombs(player)
+	local function arm(item)
+		if item:getId() == 13976 and (item:getAttribute(ITEM_ATTRIBUTE_DECAYSTATE) or 0) == 0 then
+			item:decay()
+		end
+	end
+	if not CONST_SLOT_FIRST then
+		return -- the dialogue test (tools/family/npc_talk) has no inventory
+	end
+	for slot = CONST_SLOT_FIRST, CONST_SLOT_LAST do
+		local item = player:getSlotItem(slot)
+		if type(item) == "userdata" then
+			arm(item)
+			if item:isContainer() then
+				for _, inner in ipairs(item:getItems(true)) do
+					arm(inner)
+				end
+			end
+		end
+	end
+end
+
+H.ladybugState = {} -- index -> { id = creature id } or { due = os.time() of the next spawn }
+
+function H.ladybugTick(now)
+	now = now or os.time()
+	local open = not H.enabled() or H.stage() >= 3 -- switch off: always, as the XML had them
+	for i, spot in ipairs(H.ladybugs) do
+		local st = H.ladybugState[i] or {}
+		H.ladybugState[i] = st
+		local c = st.id and Creature(st.id)
+		if not open then
+			if c then
+				c:remove()
+			end
+			st.id, st.due = nil, nil
+		elseif not c then
+			if st.id then
+				st.id, st.due = nil, now + H.LADYBUG_RESPAWN
+			end
+			if not st.due or now >= st.due then
+				local m = Game.createMonster("Ladybug", Position(spot[1], spot[2], spot[3]), false, true)
+				if m then
+					st.id, st.due = m:getId(), nil
+				end
+			end
+		end
+	end
+end
+
+function H.ladybugCount()
+	local n = 0
+	for _, st in pairs(H.ladybugState) do
+		if st.id and Creature(st.id) then
+			n = n + 1
+		end
+	end
+	return n
+end
+
+-- ---------------------------------------------------------------------------
+-- Hive gates (hive_gates.lua): pheromone and an open tower to go in; always out again
 -- ---------------------------------------------------------------------------
 
 -- A gate is 3 squares wide; gates crossed north/south share their y and floor, the others their x.
@@ -438,8 +606,10 @@ local function gateKey(itemId, gatePos)
 	return "gate-x-" .. gatePos.x .. "-" .. gatePos.z, "x"
 end
 
-function H.hasAccess(player)
-	return H.stage() >= 3 and H.pheromoneLeft(player) > 0
+-- The pheromone opens the gates of a tower that is open (EN): the eastern from stage 2, the western and its
+-- underground in stage 3 (until 2026-11-29 ours needed stage 3 everywhere).
+function H.hasAccess(player, gatePos)
+	return H.towerOpen(gatePos and H.side(gatePos) or "west") and H.pheromoneLeft(player) > 0
 end
 
 -- Returns true if the player may pass from fromPos through the gate.
@@ -460,11 +630,11 @@ function H.gatePass(player, itemId, gatePos, fromPos)
 		db:remove(key) -- inside: leaving is always possible (Orockle)
 		return true
 	end
-	if H.hasAccess(player) then
+	if H.hasAccess(player, gatePos) then
 		db:set(key, here)
 		return true
 	end
-	if H.stage() < 3 then
+	if not H.towerOpen(H.side(gatePos)) then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The hive gate does not let you pass. The hive is not weakened enough yet.") -- ours
 	else
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The hive gate does not let you pass. Its smell keeps strangers out.") -- ours

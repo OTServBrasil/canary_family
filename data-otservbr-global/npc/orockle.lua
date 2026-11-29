@@ -89,6 +89,10 @@ npcConfig.shop = {
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
 	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
+	-- FAMILY: War Against the Hive (2026-11-29): a bought blob bomb starts its 30 minutes (lib/others/family_hive.lua)
+	if FamilyHive and itemId == 13976 then
+		FamilyHive.armBombs(player)
+	end
 end
 -- On sell npc shop message
 npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
