@@ -15,6 +15,10 @@
 -- wherever they are. The party icons may still show members as too far away or
 -- inactive; that is only the display.
 --
+-- Called from Player:onGainExperience (data/events/scripts/player.lua, 2026-11-28): until then an EventCallback
+-- returned the share, but v3.6.1 ignores what that callback returns, so the killer kept the full experience
+-- and the others got their share on top.
+--
 -- Switch: Family.partyShareAnywhere (false = upstream rules).
 
 Family = Family or {}
@@ -75,14 +79,6 @@ function Family.partyShare(player, target, exp)
 	sharing = false
 	return share
 end
-
-local callback = EventCallback("FamilyPartyShareAnywhere")
-
-function callback.playerOnGainExperience(player, target, exp, rawExp)
-	return Family.partyShare(player, target, exp)
-end
-
-callback:register()
 
 local report = GlobalEvent("FamilyPartyShareReport")
 

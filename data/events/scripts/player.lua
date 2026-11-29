@@ -534,6 +534,12 @@ function Player:onGainExperience(target, exp, rawExp)
 		return exp
 	end
 
+	-- FAMILY: party experience shared anywhere (data/scripts/family/party_share.lua, 2026-11-28): the killer keeps
+	-- only his share when the server refuses sharing for distance or inactivity; the others get theirs there.
+	if Family and Family.partyShare then
+		exp = Family.partyShare(self, target, exp)
+	end
+
 	-- Soul regeneration
 	local vocation = self:getVocation()
 	if self:getSoul() < vocation:getMaxSoul() and exp >= self:getLevel() then
