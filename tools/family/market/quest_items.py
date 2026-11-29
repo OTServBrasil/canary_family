@@ -87,6 +87,9 @@ NOT_QUEST = {
 
 # Quest ingredients with no other source on this server: they get sell offers too (reviewed by hand).
 ASKED_FOR = {
+    36543: "Too Hot to Handle Quest tool (family_too_hot.lua names it in a field, 2026-11-29)",
+    36544: "Too Hot to Handle Quest tool (family_too_hot.lua names it in a field, 2026-11-29)",
+    36545: "Too Hot to Handle Quest tool (family_too_hot.lua names it in a field, 2026-11-29)",
     9249: "Shadows of Yalahar Quest item (family_shadows_of_yalahar.lua names it in a table, 2026-11-27)",
     9251: "Shadows of Yalahar Quest item (family_shadows_of_yalahar.lua names it in a table, 2026-11-27)",
     9233: "Shadows of Yalahar Quest item (family_shadows_of_yalahar.lua names it in a table, 2026-11-27)",

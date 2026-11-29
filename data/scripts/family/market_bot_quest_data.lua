@@ -786,6 +786,8 @@ return {
 	[35607] = true, -- diamond necklace
 	[35608] = true, -- rhodolith necklace
 	[35609] = true, -- amethyst necklace
+	[36543] = true, -- chisel
+	[36544] = true, -- brush
 	[44179] = true, -- bottled dragon breath
 	[48115] = true, -- taiyaki
 	[48197] = true, -- moon melon
