@@ -1,11 +1,12 @@
--- Gaia Family server: Too Hot to Handle Quest, parts 1-2 (2026-11-29): objects, teleports, timers. Ours, not upstream.
+-- Gaia Family server: Too Hot to Handle Quest, parts 1-3 (2026-11-29): objects, teleports, timers. Ours, not upstream.
 -- Rules and sources: data-otservbr-global/lib/others/family_too_hot.lua. The NPCs call FamilyTooHot from their files.
 --
 -- * The crypt: the bars, the tools coffin, the brush, chisel and replacement marbles, the crack.
 -- * The teleport east of the crack (the diremaw room, then the hub) and the hub's three portals.
 -- * Every second: the crystal shield, the heat and the sanitizers for players in the warzones.
 -- * Protective layers from the warzone creatures; the Treasure Digging and Swarm Madness missions (Warzone 7),
---   Gnome Scouting and Waxworker (Warzone 8, rooms ours: tools/family/otbm/too_hot_rooms.py).
+--   Gnome Scouting and Waxworker (Warzone 8, rooms ours: tools/family/otbm/too_hot_rooms.py), Lava Fishing,
+--   The Lost Structure (cave ours) and the Mega Magmaoid (Warzone 9), the Dwelling's floors by shield level.
 --
 -- Switch: Family.tooHot (false = no quest).
 
@@ -43,6 +44,14 @@ function objects.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return T.waxLever(player)
 	elseif p == T.wax.wood then
 		return T.takeWood(player)
+	elseif p == T.fishing.lever then
+		return T.fishingLever(player)
+	elseif p == T.lost.lever then
+		return T.lostLever(player)
+	elseif p == T.mega.lever then
+		return T.megaLever(player)
+	elseif p == T.fishing.cooler then
+		return T.useCooler(player) and true or false
 	end
 	for _, b in ipairs(T.bars) do
 		if p == b then
@@ -58,6 +67,10 @@ objects:position(T.treasure.chest)
 objects:position(T.scout.lever)
 objects:position(T.wax.lever)
 objects:position(T.wax.wood)
+objects:position(T.fishing.lever)
+objects:position(T.lost.lever)
+objects:position(T.mega.lever)
+objects:position(T.fishing.cooler)
 for _, b in ipairs(T.bars) do
 	objects:position(b)
 end
@@ -84,6 +97,20 @@ function waxwork.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 end
 waxwork:id(T.firewood, T.wax, T.pick)
 waxwork:register()
+
+-- the gnomish lava fishing rod and the stonesmashers
+local warzone9 = Action()
+function warzone9.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not on() or not toPosition or toPosition.x == CONTAINER_POSITION then
+		return false
+	end
+	if item:getId() == T.rod then
+		return T.fish(player, toPosition) and true or false
+	end
+	return T.smash(player, item, target, toPosition) and true or false
+end
+warzone9:id(T.rod, T.fiery, T.cold)
+warzone9:register()
 
 -- the gnome shovel
 local shovel = Action()
@@ -136,7 +163,25 @@ function steps.onStepIn(creature, item, position, fromPosition)
 		T.leaveTask(player, T.treasure)
 		return true
 	end
-	for _, task in ipairs({ T.scout, T.wax }) do
+	for _, f in ipairs(T.floors) do
+		if position == f.pos then
+			local dest = T.useFloor(player, f)
+			if dest then
+				player:teleportTo(dest)
+				dest:sendMagicEffect(CONST_ME_TELEPORT)
+			else
+				back(player, fromPosition)
+			end
+			return true
+		end
+	end
+	for _, task in ipairs({ T.fishing, T.mega }) do
+		if position == task.exit then
+			T.roomExit(player, task)
+			return true
+		end
+	end
+	for _, task in ipairs({ T.scout, T.wax, T.lost }) do
 		if position == task.teleport then
 			if not T.enterRoom(player, task) then
 				back(player, fromPosition)
@@ -162,9 +207,15 @@ for _, portal in ipairs(T.portals) do
 	steps:position(portal.pos)
 end
 steps:position(T.treasure.exit)
-for _, task in ipairs({ T.scout, T.wax }) do
+for _, task in ipairs({ T.scout, T.wax, T.lost }) do
 	steps:position(task.teleport)
 	steps:position(task.exit)
+end
+for _, task in ipairs({ T.fishing, T.mega }) do
+	steps:position(task.exit)
+end
+for _, f in ipairs(T.floors) do
+	steps:position(f.pos)
 end
 for _, l in ipairs(T.swarm.links) do
 	steps:position(l.pos)
@@ -186,6 +237,24 @@ function explorer.onHealthChange(creature, attacker, primaryDamage, primaryType,
 	return T.explorerHealth(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
 end
 explorer:register()
+
+local fishingDeath = CreatureEvent("FamilyTooHotFishing")
+function fishingDeath.onDeath(creature)
+	if on() then
+		T.fishingDied(creature)
+	end
+	return true
+end
+fishingDeath:register()
+
+local megaDeath = CreatureEvent("FamilyTooHotMega")
+function megaDeath.onDeath(creature)
+	if on() then
+		T.megaDied(creature)
+	end
+	return true
+end
+megaDeath:register()
 
 local swarm = CreatureEvent("FamilyTooHotSwarm")
 function swarm.onDeath(creature)

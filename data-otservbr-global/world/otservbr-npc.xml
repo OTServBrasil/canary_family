@@ -2013,6 +2013,16 @@
 	<npc centerx="32398" centery="32509" centerz="7" radius="1">
 		<npc name="An Idol" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<!-- FAMILY: Too Hot to Handle part 3 (2026-11-29): the Dwelling of the Forgotten GNOPS Members, next to the mission teleports (TibiaWiki EN) -->
+	<npc centerx="32084" centery="31466" centerz="12" radius="1">
+		<npc name="GNOPS Member (Fishing)" x="0" y="0" z="12" spawntime="60" />
+	</npc>
+	<npc centerx="32069" centery="31478" centerz="13" radius="1">
+		<npc name="GNOPS Member (Structure)" x="0" y="0" z="13" spawntime="60" />
+	</npc>
+	<npc centerx="32070" centery="31487" centerz="14" radius="1">
+		<npc name="GNOPS Member (Magmaoid)" x="0" y="0" z="14" spawntime="60" />
+	</npc>
 	<!-- FAMILY: Too Hot to Handle part 2 (2026-11-29): the Grotto of the Lost NPCs (TibiaWiki EN positions) -->
 	<npc centerx="32182" centery="31409" centerz="14" radius="1">
 		<npc name="GNOPS Member (Grotto)" x="0" y="0" z="14" spawntime="60" />

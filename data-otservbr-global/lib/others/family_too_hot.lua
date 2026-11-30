@@ -19,13 +19,23 @@
 -- explorer's health, the wax and firewood deadlines (25 and 35 s; BR "every other twenty / thirty seconds"), the
 -- woodpile's 10 s (BR 20 s), the blisters' rhythm, the picks handed out at the start.
 --
--- Loaded from lib/others/load.lua. Parts 3-4 (Warzone 9, the Brainstealer) come later.
+-- Part 3 (2026-11-29): the Dwelling of the Forgotten (Warzone 9): its floors open with shield levels 3-6 (EN), Lava
+-- Fishing and the Mega Magmaoid in their map rooms (levers, supercooler placed at startup), The Lost Structure in our
+-- own cave (tools/family/otbm/too_hot_rooms.py). Rewards and limits from EN (25/30/40 splinters, heat 200/800,
+-- 15 crystals, the supercooler's 60 and 40 s, eruptions every 25 s with 10 s warning, +50 heat, stonesmashers' 20 and
+-- 60 s); family numbers for one or two (Rodrigo agreed): 10 data crystals, the creatures' health (Magmaoid 6000, Massive
+-- 12000, Mega 40000; EN 15000/?/104000), the boss's shared blast 3000 (Tibia 5000) and death blast 1500 (EN 2500).
+-- Ours where no wiki tells: spawn rhythms, the room heat's rise, the fishing chance, the healers' amounts, attacks.
+--
+-- Loaded from lib/others/load.lua. Part 4 (the Brainstealer) comes later.
 
 FamilyTooHot = {
 	TOPIC = 5501,
 	-- items
 	chisel = 36543, brush = 36544, marble = 36545, shovel = 36981, whiteGem = 32769, casket = 36836,
 	pick = 36715, wax = 36712, firewood = 36722, blister = 36711,
+	rod = 36605, goo = 36617, fiery = 36599, cold = 36600, sulphur = 36595, lavaHole = 36584, douser = 36839,
+	supercooler = 36603, supercoolerOff = 36604, pillar = 14879, vortex = 19803, lever = 36709,
 	-- places
 	crypt = { x1 = 32590, y1 = 31838, x2 = 32616, y2 = 31864, z = 9 },
 	bars = { Position(32600, 31865, 9), Position(32601, 31865, 9), Position(32602, 31865, 9) },
@@ -40,7 +50,7 @@ FamilyTooHot = {
 	portals = {
 		{ pos = Position(32653, 31816, 10), level = 1, to = Position(32676, 31787, 10), name = "Antrum of the Fallen" },
 		{ pos = Position(32651, 31823, 10), level = 2, to = Position(32143, 31448, 14), name = "Grotto of the Lost" },
-		{ pos = Position(32663, 31819, 10), level = 3, closed = true, name = "Dwelling of the Forgotten" }, -- part 3
+		{ pos = Position(32663, 31819, 10), level = 3, to = Position(32089, 31453, 11), name = "Dwelling of the Forgotten" },
 	},
 	-- the warzones: the shield and the heat run here (walk graph of floors 9-12, 2026-11-29)
 	zones = {
@@ -52,6 +62,21 @@ FamilyTooHot = {
 		{ x1 = 32116, y1 = 31410, x2 = 32181, y2 = 31466, z = 15 },
 		{ x1 = 32422, y1 = 31134, x2 = 32480, y2 = 31154, z = 15 }, -- Gnome Scouting (ours)
 		{ x1 = 32408, y1 = 31161, x2 = 32424, y2 = 31176, z = 15 }, -- Waxworker (ours)
+		{ x1 = 32035, y1 = 31438, x2 = 32090, y2 = 31485, z = 11 }, -- Dwelling of the Forgotten
+		{ x1 = 32038, y1 = 31442, x2 = 32086, y2 = 31476, z = 12 },
+		{ x1 = 32040, y1 = 31438, x2 = 32092, y2 = 31481, z = 13 },
+		{ x1 = 32019, y1 = 31445, x2 = 32071, y2 = 31499, z = 14 },
+		{ x1 = 32032, y1 = 31461, x2 = 32060, y2 = 31495, z = 15 },
+		{ x1 = 32480, y1 = 31072, x2 = 32545, y2 = 31100, z = 15 }, -- Lava Fishing
+		{ x1 = 32438, y1 = 31066, x2 = 32470, y2 = 31107, z = 15 }, -- The Lost Structure (ours)
+		{ x1 = 32488, y1 = 31144, x2 = 32545, y2 = 31166, z = 15 }, -- Mega Magmaoid
+	},
+	-- the Dwelling's floors, by shield level (EN: level 4 the third floor, 5 the Mega Magmaoid, 6 the Brainstealer)
+	floors = {
+		{ pos = Position(32062, 31461, 11), to = Position(32061, 31461, 12), level = 3 },
+		{ pos = Position(32065, 31461, 12), to = Position(32064, 31452, 13), level = 4 },
+		{ pos = Position(32048, 31475, 13), to = Position(32064, 31475, 14), level = 5 },
+		{ pos = Position(32044, 31454, 14), to = Position(32046, 31481, 15), level = 6 },
 	},
 	sanitizer = 36703, -- the gnomish sanitizer (a floor)
 	-- the shield (BR/EN)
@@ -485,6 +510,7 @@ end
 -- ---------------------------------------------------------------- shield, heat and protective layers
 
 T.state = {} -- per player: shieldAt, heatAt, coolAt, madAt, inZone, warned
+T.taskHeat = {} -- creature id -> the heat of the mission room he is in
 
 function T.updateIcons(player, inZone)
 	if inZone then
@@ -551,6 +577,17 @@ function T.tickPlayer(player, now)
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your crystal shield is depleted! The heat is burning you!") -- ours
 		end
 	end
+	local own = T.taskHeat[player:getId()]
+	if own then
+		-- a mission room with its own heat (Lava Fishing, The Lost Structure): the number by your name shows it
+		if changed or st.ownShown ~= own then
+			st.ownShown = own
+			player:setIcon("family-thth-shield", CreatureIconCategory_Quests, CreatureIconQuests_BlueShield, T.get(player, "Shield"))
+			player:setIcon("family-thth-heat", CreatureIconCategory_Quests, CreatureIconQuests_Fire, own)
+		end
+		return
+	end
+	st.ownShown = nil
 	local heat = T.get(player, "Heat")
 	if T.level(player) < 7 then
 		local tile = Tile(pos)
@@ -681,6 +718,7 @@ function T.endTask(task, won)
 		task.cleanup(st)
 	end
 	for cid in pairs(st.crew) do
+		T.taskHeat[cid] = nil
 		local p = T.player(cid)
 		if p then
 			if won then
@@ -721,8 +759,12 @@ end
 
 function T.leaveTask(player, task)
 	local st = task.state
+	T.taskHeat[player:getId()] = nil
 	if st and st.crew[player:getId()] then
 		st.crew[player:getId()] = nil
+		if task.dropItems then
+			task.dropItems(player)
+		end
 		if next(st.crew) == nil then
 			T.endTask(task, false)
 		end
@@ -1324,6 +1366,797 @@ end
 function T.taskTick(now)
 	T.scoutTick(now)
 	T.waxTick(now)
+	T.fishingTick(now)
+	T.lostTick(now)
+	T.megaTick(now)
+end
+
+-- the Dwelling's floor teleports
+function T.useFloor(player, floor)
+	if T.level(player) < floor.level then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Your crystal shield is too weak to go deeper. You need shield level %d.", floor.level)) -- ours
+		return nil
+	end
+	return floor.to
+end
+
+local function crewList(st)
+	local out = {}
+	for cid in pairs(st and st.crew or {}) do
+		local p = T.player(cid)
+		if p then
+			out[#out + 1] = p
+		end
+	end
+	return out
+end
+
+local function removeAll(player, ids)
+	for _, id in ipairs(ids) do
+		local n = player:getItemCount(id)
+		if n > 0 then
+			player:removeItem(id, n)
+		end
+	end
+end
+
+local function kick(task, player, text)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, text)
+	T.leaveTask(player, task)
+end
+
+local function addHeat(task, player, n)
+	local cid = player:getId()
+	local h = math.max(0, (T.taskHeat[cid] or 0) + n)
+	T.taskHeat[cid] = h
+	if h >= task.heatLimit then
+		kick(task, player, "The heat is too much for you! You have to leave.") -- ours (EN: kicked out at the limit)
+		return true
+	end
+	return false
+end
+T.addHeat = addHeat
+
+local function countAlive(st, name)
+	local n = 0
+	for _, mid in ipairs(st.monsters) do
+		local c = Creature(mid)
+		if c and c:getName() == name then
+			n = n + 1
+		end
+	end
+	return n
+end
+
+local function spawnIn(st, name, box)
+	local p = freeIn(box)
+	local m = p and Game.createMonster(name, p, false, true)
+	if m then
+		st.monsters[#st.monsters + 1] = m:getId()
+	end
+	return m
+end
+
+-- Lava Fishing (GNOPS Member; EN: 10 minutes, 15 data crystals, 25 splinters, heat 200)
+T.fishing = {
+	key = "fishing", level = 3, reward = 25, time = 600, heatLimit = 200, goal = 10,
+	leverRoom = { x1 = 32528, y1 = 31081, x2 = 32541, y2 = 31091, z = 15 }, leverCenter = Position(32534, 31086, 15),
+	lever = Position(32536, 31084, 15),
+	room = { x1 = 32482, y1 = 31073, x2 = 32512, y2 = 31100, z = 15 }, floor = { x1 = 32484, y1 = 31076, x2 = 32510, y2 = 31098, z = 15 },
+	arrival = Position(32495, 31081, 15), out = Position(32082, 31466, 12), exit = Position(32506, 31079, 15),
+	cooler = Position(32484, 31080, 15), coolerCooldown = 40, coolBy = 60,
+	heatEvery = 2, fireEvery = 6, fireMax = 4, fireLife = 20, lavaTouch = 50, eruptEvery = 25, eruptWarn = 10, eruptHeat = 50,
+	fishChance = 0.6, spotRest = 10, pillarTime = 6,
+}
+T.fishing.spots = {} -- the lava squares with flames (found at startup)
+
+function T.fishing.dropItems(player)
+	removeAll(player, { T.rod, T.goo })
+end
+
+function T.fishing.cleanup(st)
+	for cid in pairs(st.crew) do
+		local p = T.player(cid)
+		if p then
+			T.fishing.dropItems(p)
+		end
+	end
+	for _, g in ipairs(st.goo or {}) do
+		local t = Tile(g)
+		local it = t and t:getItemById(T.goo)
+		if it then
+			it:remove()
+		end
+	end
+end
+
+function T.fishingLever(player)
+	local crew = T.gather(player, T.fishing)
+	if crew then
+		T.fishingStart(crew)
+	end
+	return true
+end
+
+function T.fishingStart(crew)
+	local task = T.fishing
+	local st = T.startTask(task, crew, task.arrival)
+	local now = os.time()
+	st.data, st.nextHeat, st.nextFire, st.nextErupt, st.erupt, st.coolerReady, st.spotRest, st.touch, st.goo = 0, now + task.heatEvery, now + 3, now + task.eruptEvery, nil, now, {}, {}, {}
+	st.fireBorn = {}
+	for _, p in ipairs(crew) do
+		T.taskHeat[p:getId()] = 0
+		p:addItem(T.rod, 1)
+	end
+	for _ = 1, 2 do
+		spawnIn(st, "Glowing Lava", task.floor)
+	end
+	T.taskMessage(task, "Fish data crystals with sticky elemental goo on the flames in the lava. Beware the heat!") -- ours
+	return st
+end
+
+-- a dead instable fire leaves goo, a dead magma fiend a stone pillar for a moment
+function T.fishingDied(creature)
+	local st = T.fishing.state
+	if not st then
+		return
+	end
+	local pos = creature:getPosition()
+	if creature:getName() == "Instable Fire" then
+		Game.createItem(T.goo, 1, pos)
+		st.goo[#st.goo + 1] = Position(pos.x, pos.y, pos.z)
+	elseif creature:getName() == "Magma Fiend" then
+		local pillar = Game.createItem(T.pillar, 1, pos)
+		if pillar then
+			local pid = pos
+			addEvent(function()
+				local t = Tile(pid)
+				local it = t and t:getItemById(T.pillar)
+				if it then
+					it:remove()
+				end
+			end, T.fishing.pillarTime * 1000)
+		end
+	end
+end
+
+function T.useCooler(player, now)
+	local task = T.fishing
+	local st = task.state
+	if not st or not st.crew[player:getId()] then
+		return false
+	end
+	now = now or os.time()
+	if now < st.coolerReady then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The gnomish supercooler is not ready yet.") -- ours
+		return true
+	end
+	st.coolerReady = now + task.coolerCooldown
+	local t = Tile(task.cooler)
+	local machine = t and t:getItemById(T.supercooler)
+	if machine then
+		machine:transform(T.supercoolerOff)
+		addEvent(function()
+			local tt = Tile(task.cooler)
+			local m = tt and tt:getItemById(T.supercoolerOff)
+			if m then
+				m:transform(T.supercooler)
+			end
+		end, task.coolerCooldown * 1000)
+	end
+	local cooled = 0
+	for x = task.cooler.x + 1, task.room.x2 do
+		local p = Position(x, task.cooler.y, task.cooler.z)
+		p:sendMagicEffect(CONST_ME_ICEAREA)
+	end
+	for _, p in ipairs(crewList(st)) do
+		local pos = p:getPosition()
+		if pos.y == task.cooler.y and pos.z == task.cooler.z and pos.x > task.cooler.x then
+			T.taskHeat[p:getId()] = math.max(0, (T.taskHeat[p:getId()] or 0) - task.coolBy)
+			cooled = cooled + 1
+		end
+	end
+	return true, cooled
+end
+
+function T.fish(player, toPosition, roll, now)
+	local task = T.fishing
+	local st = task.state
+	if not st or not st.crew[player:getId()] then
+		return false
+	end
+	local key = toPosition.x * 100000 + toPosition.y
+	if not task.spots[key] then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "There is nothing to fish here. Look for the flames on the lava.") -- ours
+		return true
+	end
+	if dist(player:getPosition(), toPosition) > 3 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are too far away.") -- ours
+		return true
+	end
+	if player:getItemCount(T.goo) < 1 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You need sticky elemental goo as bait.") -- ours
+		return true
+	end
+	now = now or os.time()
+	if now < (st.spotRest[key] or 0) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The flames here are too weak right now. Try another spot.") -- ours
+		return true
+	end
+	player:removeItem(T.goo, 1)
+	st.spotRest[key] = now + task.spotRest
+	toPosition:sendMagicEffect(CONST_ME_HITBYFIRE)
+	if (roll or math.random()) < task.fishChance then
+		st.data = st.data + 1
+		for _, p in ipairs(crewList(st)) do
+			p:setIcon("family-thth-data", CreatureIconCategory_Quests, CreatureIconQuests_GreenBall, st.data)
+		end
+		T.taskMessage(task, string.format("A data crystal has been recovered! (%d of %d)", st.data, task.goal)) -- BR (count ours)
+		if st.data >= task.goal then
+			T.endTask(task, true)
+			return "won"
+		end
+		return "crystal"
+	end
+	local m = Game.createMonster("Magma Fiend", player:getPosition(), true, true)
+	if m then
+		st.monsters[#st.monsters + 1] = m:getId()
+	end
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Something else took the bait!") -- ours
+	return "fiend"
+end
+
+local PROTECT = { [2128] = true, [2129] = true, [14879] = true } -- magic walls and the magma fiends' pillars
+
+function T.fishingTick(now)
+	local task = T.fishing
+	local st = task.state
+	if not st then
+		return
+	end
+	local crew = crewList(st)
+	if now >= st.nextHeat then
+		st.nextHeat = now + task.heatEvery
+		for _, p in ipairs(crew) do
+			if addHeat(task, p, 1) and not task.state then
+				return
+			end
+		end
+	end
+	if not task.state then
+		return
+	end
+	-- instable fires come and go
+	for i = #st.fireBorn, 1, -1 do
+		local f = st.fireBorn[i]
+		if now >= f.gone then
+			local c = Creature(f.id)
+			if c then
+				c:getPosition():sendMagicEffect(CONST_ME_POFF)
+				c:remove()
+			end
+			table.remove(st.fireBorn, i)
+		end
+	end
+	if now >= st.nextFire then
+		st.nextFire = now + task.fireEvery
+		if countAlive(st, "Instable Fire") < task.fireMax then
+			local m = spawnIn(st, "Instable Fire", task.floor)
+			if m then
+				st.fireBorn[#st.fireBorn + 1] = { id = m:getId(), gone = now + task.fireLife }
+			end
+		end
+	end
+	-- the glowing lavas' touch
+	for _, mid in ipairs(st.monsters) do
+		local c = Creature(mid)
+		if c and c:getName() == "Glowing Lava" then
+			local cp = c:getPosition()
+			for _, p in ipairs(crew) do
+				if dist(cp, p:getPosition()) <= 1 and now >= (st.touch[p:getId()] or 0) then
+					st.touch[p:getId()] = now + 5
+					p:getPosition():sendMagicEffect(CONST_ME_FIREAREA)
+					p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The glowing lava burns you!") -- ours
+					if addHeat(task, p, task.lavaTouch) and not task.state then
+						return
+					end
+				end
+			end
+		end
+	end
+	-- the eruptions
+	if not st.erupt and now >= st.nextErupt then
+		st.erupt = { from = math.random(2) == 1 and "north" or "west", at = now + task.eruptWarn }
+		T.taskMessage(task, "A LAVA ERRUPTION IS BUILDING UP IN THE " .. st.erupt.from:upper() .. "!") -- BR
+	elseif st.erupt and now >= st.erupt.at then
+		local from = st.erupt.from
+		st.erupt, st.nextErupt = nil, now + task.eruptEvery
+		for _, p in ipairs(crewList(st)) do
+			local pos = p:getPosition()
+			local q = from == "north" and Position(pos.x, pos.y - 1, pos.z) or Position(pos.x - 1, pos.y, pos.z)
+			local covered = false
+			local t = Tile(q)
+			for _, it in ipairs(t and t:getItems() or {}) do
+				if PROTECT[it:getId()] then
+					covered = true
+				end
+			end
+			if covered then
+				q:sendMagicEffect(CONST_ME_BLOCKHIT)
+			else
+				pos:sendMagicEffect(CONST_ME_FIREAREA)
+				if addHeat(task, p, task.eruptHeat) and not task.state then
+					return
+				end
+			end
+		end
+	end
+end
+
+-- The Lost Structure (GNOPS Member; EN: 10 minutes, 30 splinters, heat 800, stonesmashers 20 s hot, gone 60 s cold)
+T.lost = {
+	key = "lost", level = 4, reward = 30, time = 600, heatLimit = 800,
+	leverRoom = { x1 = 32455, y1 = 31100, x2 = 32463, y2 = 31105, z = 15 }, leverCenter = Position(32459, 31102, 15),
+	lever = Position(32456, 31100, 15), exit = Position(32459, 31105, 15),
+	room = { x1 = 32440, y1 = 31066, x2 = 32470, y2 = 31106, z = 15 },
+	arrival = Position(32459, 31102, 15), out = Position(32068, 31478, 13), teleport = Position(32067, 31479, 13),
+	douser = Position(32462, 31103, 15),
+	goal = { x1 = 32460, y1 = 31068, x2 = 32468, y2 = 31077, z = 15 },
+	areas = {
+		{ x1 = 32458, y1 = 31088, x2 = 32460, y2 = 31099, z = 15 }, { x1 = 32446, y1 = 31086, x2 = 32460, y2 = 31088, z = 15 },
+		{ x1 = 32446, y1 = 31074, x2 = 32448, y2 = 31088, z = 15 }, { x1 = 32446, y1 = 31074, x2 = 32466, y2 = 31076, z = 15 },
+	},
+	stones = {
+		{ 32458, 31096 }, { 32459, 31096 }, { 32460, 31096 }, { 32458, 31092 }, { 32459, 31092 }, { 32460, 31092 },
+		{ 32455, 31086 }, { 32455, 31087 }, { 32455, 31088 }, { 32449, 31086 }, { 32449, 31087 }, { 32449, 31088 },
+		{ 32446, 31084 }, { 32447, 31084 }, { 32448, 31084 }, { 32446, 31079 }, { 32447, 31079 }, { 32448, 31079 },
+		{ 32452, 31074 }, { 32452, 31075 }, { 32452, 31076 }, { 32457, 31074 }, { 32457, 31075 }, { 32457, 31076 },
+	},
+	walls = {
+		{ 32453, 31086 }, { 32453, 31087 }, { 32453, 31088 }, { 32446, 31082 }, { 32447, 31082 }, { 32448, 31082 },
+		{ 32460, 31074 }, { 32460, 31075 }, { 32460, 31076 },
+	},
+	holes = { { 32456, 31094 }, { 32451, 31090 }, { 32444, 31081 }, { 32455, 31072 } },
+	hot = 20, coldLife = 60, lavalingEvery = 12, lavalingMax = 4, fuse = 8, firelingFuse = 5, burnHeat = 8, blast = 2,
+}
+
+function T.lost.dropItems(player)
+	removeAll(player, { T.fiery, T.cold })
+end
+
+function T.lost.cleanup(st)
+	for cid in pairs(st.crew) do
+		local p = T.player(cid)
+		if p then
+			T.lost.dropItems(p)
+		end
+	end
+end
+
+-- the stones and the basaltwalls come back for every try
+function T.lostReset()
+	local task = T.lost
+	for _, s in ipairs(task.stones) do
+		local pos = Position(s[1], s[2], task.room.z)
+		local t = Tile(pos)
+		if t and not t:getItemById(T.sulphur) then
+			Game.createItem(T.sulphur, 1, pos)
+		end
+	end
+end
+
+function T.lostLever(player)
+	local crew = T.gather(player, T.lost)
+	if crew then
+		T.lostStart(crew)
+	end
+	return true
+end
+
+function T.lostStart(crew)
+	local task = T.lost
+	T.lostReset()
+	local st = T.startTask(task, crew, task.arrival)
+	local now = os.time()
+	st.hot, st.cold, st.burning, st.nextLavaling, st.fuses, st.goalSince = {}, {}, {}, now + 5, {}, nil
+	for _, w in ipairs(task.walls) do
+		local m = Game.createMonster("Basaltwall", Position(w[1], w[2], task.room.z), false, true)
+		if m then
+			st.monsters[#st.monsters + 1] = m:getId()
+		end
+	end
+	for _, p in ipairs(crew) do
+		T.taskHeat[p:getId()] = 0
+		p:addItem(T.fiery, 1) -- EN: five appear next to the entrance; ours: one for each of you
+		st.hot[p:getId()] = now + task.hot
+	end
+	T.taskMessage(task, "Break your way north to the lost structure. Keep your stonesmasher glowing!") -- ours
+	return st
+end
+
+local function isStone(id)
+	return id and id >= 36595 and id <= 36597
+end
+
+function T.smash(player, item, target, toPosition, now)
+	local task = T.lost
+	local st = task.state
+	if not st or not st.crew[player:getId()] then
+		return false
+	end
+	now = now or os.time()
+	local cid = player:getId()
+	if item:getId() == T.fiery then
+		local t = Tile(toPosition)
+		for _, it in ipairs(t and t:getItems() or {}) do
+			if isStone(it:getId()) then
+				it:remove()
+				toPosition:sendMagicEffect(CONST_ME_EXPLOSIONAREA)
+				return "stone"
+			end
+		end
+		return false
+	end
+	-- a cold stonesmasher on a fireling glows again
+	if type(target) == "userdata" and target.isCreature and target:isCreature() and target:getName() == "Fireling" then
+		item:transform(T.fiery)
+		st.hot[cid], st.cold[cid] = now + task.hot, nil
+		toPosition:sendMagicEffect(CONST_ME_FIREAREA)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your stonesmasher glows again!") -- ours
+		return "reignite"
+	end
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your stonesmasher is too cold. Heat it on a fireling.") -- ours
+	return true
+end
+
+local function onHole(pos, task)
+	for _, h in ipairs(task.holes) do
+		if pos.x == h[1] and pos.y == h[2] and pos.z == task.room.z then
+			return true
+		end
+	end
+	return false
+end
+
+-- a creature turns into another one where it stands
+local function morph(st, c, name)
+	local pos = c:getPosition()
+	local hp = c:getHealth()
+	c:remove()
+	local m = Game.createMonster(name, pos, false, true)
+	if m then
+		st.monsters[#st.monsters + 1] = m:getId()
+		if name == "Fireling" then
+			m:setHealth(math.max(1, math.min(hp, m:getMaxHealth())))
+		end
+		pos:sendMagicEffect(CONST_ME_FIREAREA)
+	end
+	return m
+end
+T.morph = morph
+
+function T.explode(st, pos)
+	local task = T.lost
+	for dx = -task.blast, task.blast do
+		for dy = -task.blast, task.blast do
+			Position(pos.x + dx, pos.y + dy, pos.z):sendMagicEffect(CONST_ME_FIREAREA)
+		end
+	end
+	local broke = 0
+	for _, mid in ipairs(st.monsters) do
+		local c = Creature(mid)
+		if c and c:getName() == "Basaltwall" and dist(c:getPosition(), pos) <= task.blast then
+			c:remove()
+			broke = broke + 1
+		end
+	end
+	for _, p in ipairs(crewList(st)) do
+		if dist(p:getPosition(), pos) <= task.blast and p:getPosition().z == pos.z then
+			doTargetCombatHealth(0, p, COMBAT_FIREDAMAGE, -300, -500, CONST_ME_HITBYFIRE)
+			local cid = p:getId()
+			st.burning[cid] = true
+			local cold = p:getItemById(T.cold, true)
+			if cold then
+				cold:transform(T.fiery) -- EN: being hit by an explosion heats it too
+				st.hot[cid], st.cold[cid] = os.time() + task.hot, nil
+			end
+			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are on fire! Douse the flames at the gnomish fire douser.") -- ours
+		end
+	end
+	if broke > 0 then
+		T.taskMessage(task, "The explosion shattered the basaltwall!") -- ours
+	end
+	return broke
+end
+
+function T.lostTick(now)
+	local task = T.lost
+	local st = task.state
+	if not st then
+		return
+	end
+	local crew = crewList(st)
+	for _, p in ipairs(crew) do
+		local cid = p:getId()
+		local ppos = p:getPosition()
+		if st.burning[cid] and ppos == task.douser then
+			st.burning[cid] = nil
+			ppos:sendMagicEffect(CONST_ME_ICEATTACK)
+			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The douser puts out the flames.") -- ours
+		end
+		if addHeat(task, p, st.burning[cid] and task.burnHeat or 1) and not task.state then
+			return
+		end
+		if not task.state then
+			return
+		end
+		-- the stonesmasher cools and crumbles
+		if st.hot[cid] and now >= st.hot[cid] then
+			local it = p:getItemById(T.fiery, true)
+			if it then
+				it:transform(T.cold)
+				p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your stonesmasher has lost its heat.") -- ours
+			end
+			st.hot[cid], st.cold[cid] = nil, now
+		elseif st.cold[cid] and now >= st.cold[cid] + task.coldLife then
+			local it = p:getItemById(T.cold, true)
+			if it then
+				it:remove()
+				p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your stonesmasher crumbled to dust.") -- ours
+			end
+			st.cold[cid] = nil
+		end
+	end
+	-- the goal
+	local there = false
+	for _, p in ipairs(crew) do
+		if inBox(p:getPosition(), task.goal) then
+			there = true
+		end
+	end
+	if there then
+		st.goalSince = st.goalSince or now
+		if now >= st.goalSince + 5 then
+			T.taskMessage(task, "You reached the lost structure!") -- ours
+			T.endTask(task, true)
+			return "won"
+		end
+	else
+		st.goalSince = nil
+	end
+	-- the creatures
+	for _, mid in ipairs(st.monsters) do
+		local c = Creature(mid)
+		if c then
+			local name, pos = c:getName(), c:getPosition()
+			if name == "Lavaling" then
+				if c:getHealth() < c:getMaxHealth() / 2 then
+					morph(st, c, "Fireling")
+				elseif onHole(pos, task) then
+					local m = morph(st, c, "Instable Lavaling")
+					if m then
+						st.fuses[m:getId()] = now + task.fuse
+					end
+				end
+			elseif name == "Fireling" then
+				if onHole(pos, task) then
+					morph(st, c, "Deadly Heat")
+				else
+					local nearWall = false
+					for _, wid in ipairs(st.monsters) do
+						local w = Creature(wid)
+						if w and w:getName() == "Basaltwall" and dist(w:getPosition(), pos) <= 1 then
+							nearWall = true
+						end
+					end
+					if nearWall and not st.fuses[mid] then
+						st.fuses[mid] = now + task.firelingFuse
+					elseif not nearWall then
+						st.fuses[mid] = nil
+					end
+				end
+			elseif name == "Deadly Heat" and dist(pos, task.douser) <= 1 then
+				pos:sendMagicEffect(CONST_ME_ICEATTACK)
+				c:remove()
+			end
+		end
+	end
+	for mid, at in pairs(st.fuses) do
+		local c = Creature(mid)
+		if not c then
+			st.fuses[mid] = nil
+		elseif now >= at then
+			local pos = c:getPosition()
+			st.fuses[mid] = nil
+			c:remove()
+			T.explode(st, pos)
+		end
+	end
+	if now >= st.nextLavaling then
+		st.nextLavaling = now + task.lavalingEvery
+		if countAlive(st, "Lavaling") < task.lavalingMax and #crew > 0 then
+			local ppos = crew[math.random(#crew)]:getPosition()
+			for _ = 1, 10 do
+				local box = task.areas[math.random(#task.areas)]
+				local p = freeIn(box)
+				if p and dist(p, ppos) >= 3 and dist(p, ppos) <= 9 then
+					local m = Game.createMonster("Lavaling", p, false, true)
+					if m then
+						st.monsters[#st.monsters + 1] = m:getId()
+					end
+					break
+				end
+			end
+		end
+	end
+end
+
+-- The Mega Magmaoid (GNOPS Member; EN: 10 minutes, 40 splinters, four Magmaoids, two Massive, then the boss)
+T.mega = {
+	key = "mega", level = 5, reward = 40, time = 600,
+	leverRoom = { x1 = 32526, y1 = 31147, x2 = 32541, y2 = 31161, z = 15 }, leverCenter = Position(32533, 31154, 15),
+	lever = Position(32534, 31150, 15),
+	room = { x1 = 32490, y1 = 31146, x2 = 32511, y2 = 31165, z = 15 },
+	arena = { x1 = 32492, y1 = 31148, x2 = 32509, y2 = 31163, z = 15 },
+	corners = {
+		{ x1 = 32492, y1 = 31148, x2 = 32499, y2 = 31154, z = 15 }, { x1 = 32502, y1 = 31148, x2 = 32509, y2 = 31154, z = 15 },
+		{ x1 = 32492, y1 = 31157, x2 = 32499, y2 = 31163, z = 15 }, { x1 = 32502, y1 = 31157, x2 = 32509, y2 = 31163, z = 15 },
+	},
+	arrival = Position(32500, 31156, 15), out = Position(32069, 31489, 14), exit = Position(32500, 31164, 15),
+	healerEvery = 15, healerMax = 3, healEvery = 3, healBy = 400, bossHeal = 800,
+	specialEvery = 20, specialWarn = 3, specialDamage = 3000, specialRange = 5, deathBlast = 1500, deathRange = 3,
+}
+
+function T.mega.cleanup(st)
+	for _, v in ipairs(st.vortexes or {}) do
+		local t = Tile(v)
+		local it = t and t:getItemById(T.vortex)
+		if it then
+			it:remove()
+		end
+	end
+end
+
+function T.megaLever(player)
+	local crew = T.gather(player, T.mega)
+	if crew then
+		T.megaStart(crew)
+	end
+	return true
+end
+
+function T.megaStart(crew)
+	local task = T.mega
+	local st = T.startTask(task, crew, task.arrival)
+	local now = os.time()
+	st.stage, st.left, st.vortexes, st.nextHealer, st.nextHeal, st.nextSpecial, st.special = 1, 4, {}, now + 8, now + task.healEvery, 0, nil
+	for _, c in ipairs(task.corners) do
+		spawnIn(st, "Magmaoid", c)
+	end
+	T.taskMessage(task, "Kill the magmaoids, and then the Mega Magmaoid!") -- ours
+	return st
+end
+
+function T.megaDied(creature)
+	local task = T.mega
+	local st = task.state
+	if not st then
+		return
+	end
+	local name, pos = creature:getName(), creature:getPosition()
+	if name == "Magmaoid" or name == "Massive Magmaoid" then
+		local v = Game.createItem(T.vortex, 1, pos)
+		if v then
+			st.vortexes[#st.vortexes + 1] = Position(pos.x, pos.y, pos.z)
+		end
+		st.left = st.left - 1
+		if st.left <= 0 then
+			if st.stage == 1 then
+				st.stage, st.left = 2, 2
+				spawnIn(st, "Massive Magmaoid", task.corners[1])
+				spawnIn(st, "Massive Magmaoid", task.corners[4])
+				T.taskMessage(task, "The ground shakes! Massive magmaoids rise from the lava!") -- ours
+			elseif st.stage == 2 then
+				st.stage, st.left = 3, 1
+				local boss = Game.createMonster("The Mega Magmaoid", task.arrival, true, true)
+				if boss then
+					st.monsters[#st.monsters + 1] = boss:getId()
+					st.boss = boss:getId()
+				end
+				st.nextSpecial = os.time() + task.specialEvery
+				T.taskMessage(task, "The Mega Magmaoid has awoken!") -- ours
+			end
+		end
+		return st.stage
+	end
+	if name == "The Mega Magmaoid" then
+		for _, p in ipairs(crewList(st)) do
+			if dist(p:getPosition(), pos) <= task.deathRange then
+				doTargetCombatHealth(0, p, COMBAT_FIREDAMAGE, -task.deathBlast, -task.deathBlast, CONST_ME_FIREAREA)
+			end
+		end
+		for dx = -task.deathRange, task.deathRange do
+			for dy = -task.deathRange, task.deathRange do
+				Position(pos.x + dx, pos.y + dy, pos.z):sendMagicEffect(CONST_ME_FIREAREA)
+			end
+		end
+		local token = st.token
+		addEvent(function()
+			if task.state and task.state.token == token then
+				T.endTask(task, true)
+			end
+		end, 2000)
+		return "won"
+	end
+end
+
+function T.megaTick(now)
+	local task = T.mega
+	local st = task.state
+	if not st then
+		return
+	end
+	local magma = {}
+	for _, mid in ipairs(st.monsters) do
+		local c = Creature(mid)
+		if c then
+			local n = c:getName()
+			if n == "Magmaoid" or n == "Massive Magmaoid" or n == "The Mega Magmaoid" then
+				magma[#magma + 1] = c
+				-- the red vortices heal whoever stands on them (EN/BR: 100%)
+				for _, v in ipairs(st.vortexes) do
+					if c:getPosition() == v then
+						c:addHealth(c:getMaxHealth())
+						v:sendMagicEffect(CONST_ME_MAGIC_RED)
+					end
+				end
+			end
+		end
+	end
+	-- the healers (Blasting Flames, then Excess Heat with the boss)
+	local healer = st.stage == 3 and "Excess Heat" or "Blasting Flame"
+	if now >= st.nextHealer then
+		st.nextHealer = now + task.healerEvery
+		if countAlive(st, healer) < (st.stage == 3 and 2 or task.healerMax) then
+			spawnIn(st, healer, task.arena)
+		end
+	end
+	if now >= st.nextHeal then
+		st.nextHeal = now + task.healEvery
+		for _, mid in ipairs(st.monsters) do
+			local h = Creature(mid)
+			if h and (h:getName() == "Blasting Flame" or h:getName() == "Excess Heat") then
+				for _, c in ipairs(magma) do
+					if dist(c:getPosition(), h:getPosition()) <= 3 then
+						c:addHealth(c:getName() == "The Mega Magmaoid" and task.bossHeal or task.healBy)
+						c:getPosition():sendMagicEffect(CONST_ME_HITBYFIRE)
+					end
+				end
+			end
+		end
+	end
+	-- the boss's shared blast
+	local boss = st.boss and Creature(st.boss)
+	if boss then
+		if not st.special and now >= st.nextSpecial then
+			st.special = now + task.specialWarn
+			boss:say("THE MEGA MAGMAOID GATHERS ITS HEAT!", TALKTYPE_MONSTER_YELL) -- ours
+		elseif st.special and now >= st.special then
+			st.special, st.nextSpecial = nil, now + task.specialEvery
+			local bpos = boss:getPosition()
+			local hit = {}
+			for _, p in ipairs(crewList(st)) do
+				if dist(p:getPosition(), bpos) <= task.specialRange and p:getPosition().z == bpos.z then
+					hit[#hit + 1] = p
+				end
+			end
+			local each = #hit > 0 and math.floor(task.specialDamage / #hit) or 0
+			for _, p in ipairs(hit) do
+				doTargetCombatHealth(0, p, COMBAT_FIREDAMAGE, -each, -each, CONST_ME_FIREAREA)
+			end
+			return each
+		end
+	end
 end
 
 -- ---------------------------------------------------------------- quest log
@@ -1366,5 +2199,39 @@ function T.setup()
 	end
 	clear(T.scout.teleport)
 	clear(T.wax.teleport)
+	clear(T.lost.teleport)
+	clear(T.fishing.exit)
+	clear(T.mega.exit)
+	for _, f in ipairs(T.floors) do
+		clear(f.pos)
+	end
+	-- the levers and the supercooler our map lacks
+	for _, lever in ipairs({ T.fishing.lever, T.mega.lever }) do
+		local t = Tile(lever)
+		if t and not t:getItemById(T.lever) then
+			local it = Game.createItem(T.lever, 1, lever)
+			if it then
+				it:setActionId(48822)
+			end
+		end
+	end
+	local ct = Tile(T.fishing.cooler)
+	if ct and not ct:getItemById(T.supercooler) then
+		local it = Game.createItem(T.supercooler, 1, T.fishing.cooler)
+		if it then
+			it:setActionId(48822)
+		end
+	end
+	-- the fishing spots: lava with flames in the fishing room
+	local b = T.fishing.room
+	for x = b.x1, b.x2 do
+		for y = b.y1, b.y2 do
+			local t = Tile(Position(x, y, b.z))
+			local g = t and t:getGround()
+			if g and (g:getId() == 21477 or g:getId() == 21490 or g:getId() == 21491) and (t:getItemById(2123) or t:getItemById(2124) or t:getItemById(2125) or t:getItemById(2119) or t:getItemById(2120)) then
+				T.fishing.spots[x * 100000 + y] = true
+			end
+		end
+	end
 	return cleared
 end
