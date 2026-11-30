@@ -27,7 +27,15 @@
 -- 12000, Mega 40000; EN 15000/?/104000), the boss's shared blast 3000 (Tibia 5000) and death blast 1500 (EN 2500).
 -- Ours where no wiki tells: spawn rhythms, the room heat's rise, the fishing chance, the healers' amounts, attacks.
 --
--- Loaded from lib/others/load.lua. Part 4 (the Brainstealer) comes later.
+-- Part 4 (2026-11-30): The Brainstealer (the upstream boss and boss lever, our lever item, shield level 6, 15 minutes
+-- BR): its madness (BR: a countdown that hits a share of your life; EN: it spreads to who stands next to you), and at
+-- half and a quarter of its health two Mental-Nexus that only the Fleeting Thoughts can wound, healed fully by any
+-- player next to them (EN); the report to Gnomevisor (shield level 7, an eldritch casket, Some Like It Hot), more
+-- caskets for 75 splinters, their contents (EN list; equal chances ours), the Shellodon for an eldritch crystal.
+-- Ours: the madness numbers (+3 on the boss's target every 4 s, -1 and 1% of the life per point every 3 s, +1 from a
+-- neighbour), the nexus wounds (5 a second), the Fleeting Thoughts' health and attacks.
+--
+-- Loaded from lib/others/load.lua.
 
 FamilyTooHot = {
 	TOPIC = 5501,
@@ -36,6 +44,7 @@ FamilyTooHot = {
 	pick = 36715, wax = 36712, firewood = 36722, blister = 36711,
 	rod = 36605, goo = 36617, fiery = 36599, cold = 36600, sulphur = 36595, lavaHole = 36584, douser = 36839,
 	supercooler = 36603, supercoolerOff = 36604, pillar = 14879, vortex = 19803, lever = 36709,
+	crystal = 36835, shellodon = 183, casketPrice = 75,
 	-- places
 	crypt = { x1 = 32590, y1 = 31838, x2 = 32616, y2 = 31864, z = 9 },
 	bars = { Position(32600, 31865, 9), Position(32601, 31865, 9), Position(32602, 31865, 9) },
@@ -70,6 +79,7 @@ FamilyTooHot = {
 		{ x1 = 32480, y1 = 31072, x2 = 32545, y2 = 31100, z = 15 }, -- Lava Fishing
 		{ x1 = 32438, y1 = 31066, x2 = 32470, y2 = 31107, z = 15 }, -- The Lost Structure (ours)
 		{ x1 = 32488, y1 = 31144, x2 = 32545, y2 = 31166, z = 15 }, -- Mega Magmaoid
+		{ x1 = 32488, y1 = 31115, x2 = 32542, y2 = 31134, z = 15 }, -- The Brainstealer
 	},
 	-- the Dwelling's floors, by shield level (EN: level 4 the third floor, 5 the Mega Magmaoid, 6 the Brainstealer)
 	floors = {
@@ -467,12 +477,56 @@ function T.gnomevisor(npc, creature, message, npcHandler)
 	if MsgContains(message, "layer") then
 		return say(npcHandler, npc, creature, "Since the ancient teleporter that take you to our research missions, take a toll on everyone that uses them, make sure you harvested enough energy to use them.") -- BR
 	end
+	if MsgContains(message, "doing") then
+		if q ~= 6 or not T.kv(player):get("brainstealer") then
+			return false
+		end
+		T.set(player, "Questline", 7)
+		T.giveShield(player, 7)
+		player:addItem(T.casket, 1)
+		player:addAchievement("Some Like It Hot")
+		return say(npcHandler, npc, creature, {
+			"There was such a mind-bending monster down there? This was the reason for this madness and the incidences! Thank you for killing it. As a token of our sincere gratitude I made your crystal shield very long lasting. It's the best I can do. ...",
+			"Furthermore I want you take another eldritch casket for your deeds. If you like to have more of them I can give them to you for a small contribution to my expenses of seventy-five crystal splinters each.",
+		}) -- BR
+	end
+	if MsgContains(message, "casket") then
+		if q < 7 then
+			return say(npcHandler, npc, creature, "Eldritch caskets are rare. Maybe one day I can spare some for you.") -- ours
+		end
+		local have = T.get(player, "Splinters")
+		if have < T.casketPrice then
+			return say(npcHandler, npc, creature, string.format("An eldritch casket costs seventy-five crystal splinters. You have %d.", have)) -- ours
+		end
+		T.set(player, "Splinters", have - T.casketPrice)
+		player:addItem(T.casket, 1)
+		return say(npcHandler, npc, creature, "Here is your eldritch casket. Thank you for your contribution!") -- ours (BR/EN: 75 splinters)
+	end
+	if MsgContains(message, "crystal") or MsgContains(message, "shellodon") or MsgContains(message, "mount") then
+		if q < 7 then
+			return false
+		end
+		if player:hasMount(T.shellodon) then
+			return say(npcHandler, npc, creature, "You already have a shellodon.") -- ours
+		end
+		if player:getItemCount(T.crystal) < 1 then
+			return say(npcHandler, npc, creature, "Bring me an eldritch crystal and I will give you a shellodon to ride.") -- ours (EN: deliver an eldritch crystal)
+		end
+		player:removeItem(T.crystal, 1)
+		player:addMount(T.shellodon)
+		player:addAchievement("Shell We Take a Ride")
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		return say(npcHandler, npc, creature, "Splendid! This shellodon is yours now. Take good care of it!") -- ours
+	end
 	if MsgContains(message, "shield") then
 		local level = T.level(player)
 		if level == 0 then
 			return say(npcHandler, npc, creature, "You do not have a crystal shield yet.") -- ours
 		end
 		local cost = T.cost[level + 1]
+		if level == 6 then
+			return say(npcHandler, npc, creature, "Your crystal shield is at level 6. Only the end of this madness down there could make it last any longer.") -- ours
+		end
 		if not cost then
 			return say(npcHandler, npc, creature, string.format("Your crystal shield is at level %d. I cannot upgrade it any further with crystal splinters.", level)) -- ours
 		end
@@ -1364,6 +1418,7 @@ function T.waxTick(now)
 end
 
 function T.taskTick(now)
+	T.brainTick(now)
 	T.scoutTick(now)
 	T.waxTick(now)
 	T.fishingTick(now)
@@ -2159,6 +2214,208 @@ function T.megaTick(now)
 	end
 end
 
+-- the eldritch casket (EN: one of these; equal chances are ours)
+T.casketLoot = {
+	{ 3038, 1 }, { 16125, 3 }, { 16126, 3 }, { 16127, 3 }, { 16120, 3 }, { 16119, 3 }, { 16121, 3 },
+	{ 36838, 1 }, { 36835, 1 }, { 36837, 1 },
+}
+
+function T.openCasket(player, item, roll)
+	local pick = T.casketLoot[roll or math.random(#T.casketLoot)]
+	item:remove(1)
+	player:addItem(pick[1], pick[2])
+	player:getPosition():sendMagicEffect(CONST_ME_CRAPS)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You found %d %s in the eldritch casket.", pick[2], ItemType(pick[1]):getName())) -- ours
+	return pick[1]
+end
+
+-- The Brainstealer (BR/EN); the boss, its lever and the 15 minutes are the upstream BossLever
+T.brain = {
+	arena = { x1 = 32490, y1 = 31117, x2 = 32506, y2 = 31132, z = 15 },
+	lever = Position(32529, 31122, 15),
+	nexusSpots = { Position(32498, 31119, 15), Position(32498, 31130, 15) },
+	thresholds = { 0.5, 0.25 },
+	madTarget = 3, madEvery = 4, madTick = 3, madPercent = 1, spread = 5, nexusWound = 5,
+}
+T.brainState = nil
+
+local function brainBoss()
+	local b = T.brain.arena
+	local center = Position(math.floor((b.x1 + b.x2) / 2), math.floor((b.y1 + b.y2) / 2), b.z)
+	for _, c in ipairs(Game.getSpectators(center, false, false, 9, 9, 9, 9)) do
+		if c:getName() == "The Brainstealer" and inBox(c:getPosition(), b) then
+			return c
+		end
+	end
+end
+T.brainBoss = brainBoss
+
+local function brainPlayers()
+	local b = T.brain.arena
+	local out = {}
+	local center = Position(math.floor((b.x1 + b.x2) / 2), math.floor((b.y1 + b.y2) / 2), b.z)
+	for _, c in ipairs(Game.getSpectators(center, false, true, 9, 9, 9, 9)) do
+		if inBox(c:getPosition(), b) then
+			out[#out + 1] = c
+		end
+	end
+	for cid in pairs(T.brainExtra or {}) do -- the self-test's fake players
+		local p = T.player(cid)
+		if p then
+			out[#out + 1] = p
+		end
+	end
+	return out
+end
+T.brainPlayers = brainPlayers
+
+function T.brainStart(boss)
+	T.brainState = { boss = boss:getId(), phase = 0, nexus = {}, madness = {}, nextMad = 0, nextTick = 0 }
+	return T.brainState
+end
+
+-- the boss's health: immortal at half and a quarter while a Mental-Nexus lives
+function T.brainHealth(boss, damage)
+	if damage >= 0 then
+		return damage
+	end
+	local st = T.brainState
+	if not st or st.boss ~= boss:getId() then
+		st = T.brainStart(boss)
+	end
+	local max = boss:getMaxHealth()
+	for i, share in ipairs(T.brain.thresholds) do
+		local line = math.floor(max * share)
+		if st.phase < i and boss:getHealth() + damage <= line then
+			st.phase = i
+			st.nexus = {}
+			for _, spot in ipairs(T.brain.nexusSpots) do
+				local m = Game.createMonster("Mental-Nexus", spot, true, true)
+				if m then
+					st.nexus[#st.nexus + 1] = m:getId()
+				end
+			end
+			for _ = 1, 2 do
+				local p = freeIn(T.brain.arena)
+				if p then
+					Game.createMonster("Fleeting Thought", p, false, true)
+				end
+			end
+			boss:say("THE BRAINSTEALER SHIELDS ITS MIND!", TALKTYPE_MONSTER_YELL) -- ours
+			return -(boss:getHealth() - line)
+		end
+	end
+	for _, nid in ipairs(st.nexus) do
+		if Creature(nid) then
+			return 0 -- EN: immortal until both Mental-Nexus are dead
+		end
+	end
+	return damage
+end
+
+function T.brainDied(boss)
+	for _, p in ipairs(brainPlayers()) do
+		T.kv(p):set("brainstealer", true)
+		p:removeIcon("family-thth-madness")
+		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The voices in your head fall silent. Report to Gnomevisor!") -- ours
+	end
+	local st = T.brainState
+	for _, nid in ipairs(st and st.nexus or {}) do
+		local n = Creature(nid)
+		if n then
+			n:remove()
+		end
+	end
+	T.brainState = nil
+end
+
+function T.brainTick(now)
+	local boss = brainBoss()
+	if not boss then
+		T.brainState = nil
+		return
+	end
+	local st = T.brainState
+	if not st or st.boss ~= boss:getId() then
+		st = T.brainStart(boss)
+	end
+	local players = brainPlayers()
+	-- the madness: the boss's target goes mad, it spreads to neighbours and hurts
+	if now >= st.nextMad then
+		st.nextMad = now + T.brain.madEvery
+		local target = boss:getTarget()
+		if target and target:isPlayer() then
+			st.madness[target:getId()] = (st.madness[target:getId()] or 0) + T.brain.madTarget
+		end
+	end
+	if now >= st.nextTick then
+		st.nextTick = now + T.brain.madTick
+		local add = {}
+		for _, p in ipairs(players) do
+			local m = st.madness[p:getId()] or 0
+			if m >= T.brain.spread then
+				for _, q in ipairs(players) do
+					if q:getId() ~= p:getId() and dist(q:getPosition(), p:getPosition()) <= 1 then
+						add[q:getId()] = 1
+					end
+				end
+			end
+		end
+		for _, p in ipairs(players) do
+			local cid = p:getId()
+			local m = (st.madness[cid] or 0) + (add[cid] or 0)
+			if m > 0 then
+				local dmg = math.max(1, math.floor(p:getMaxHealth() * m * T.brain.madPercent / 100))
+				doTargetCombatHealth(0, p, COMBAT_DEATHDAMAGE, -dmg, -dmg, CONST_ME_MORTAREA)
+				m = m - 1
+			end
+			st.madness[cid] = m
+			if m > 0 then
+				p:setIcon("family-thth-madness", CreatureIconCategory_Quests, CreatureIconQuests_RedCross, m)
+			else
+				p:removeIcon("family-thth-madness")
+			end
+		end
+	end
+	-- the Mental-Nexus
+	for i = #st.nexus, 1, -1 do
+		local n = Creature(st.nexus[i])
+		if not n then
+			table.remove(st.nexus, i)
+		else
+			local npos = n:getPosition()
+			local healed = false
+			for _, p in ipairs(players) do
+				if dist(p:getPosition(), npos) <= 1 then
+					healed = true
+				end
+			end
+			if healed then
+				n:setHealth(n:getMaxHealth())
+				npos:sendMagicEffect(CONST_ME_ENERGYHIT)
+			else
+				for _, c in ipairs(Game.getSpectators(npos, false, false, 1, 1, 1, 1)) do
+					if c:getName() == "Fleeting Thought" then
+						local hp = n:getHealth() - T.brain.nexusWound
+						npos:sendMagicEffect(CONST_ME_DRAWBLOOD)
+						if hp <= 0 then
+							npos:sendMagicEffect(CONST_ME_MORTAREA)
+							n:remove()
+							table.remove(st.nexus, i)
+							if #st.nexus == 0 then
+								boss:say("ITS MIND LIES OPEN AGAIN!", TALKTYPE_MONSTER_YELL) -- ours
+							end
+						else
+							n:setHealth(hp)
+						end
+						break
+					end
+				end
+			end
+		end
+	end
+end
+
 -- ---------------------------------------------------------------- quest log
 
 function T.describeStory(player)
@@ -2169,9 +2426,10 @@ function T.describeStory(player)
 		[3] = "The crypt is open again. Look for the entrance Gnomystery suspects: go north through the crypt to the big crack.",
 		[4] = "You found a hidden place full of diremaws. Tell Gnomystery the news.",
 		[5] = "Gnomystery's people found the hub behind the crypt. Talk to Gnomevisor there.",
-		[6] = "Gnomevisor gave you a crystal shield.",
+		[6] = "Gnomevisor gave you a crystal shield. Somewhere deep below, something is causing the madness.",
+		[7] = "You vanquished the Brainstealer. The voices inside your head are silenced and your crystal shield protects you from the heat. Gnomevisor sells eldritch caskets for 75 crystal splinters and trades the Shellodon for an eldritch crystal.",
 	}
-	return text[q] or text[6]
+	return text[q] or text[7]
 end
 
 function T.describeShield(player)
@@ -2206,7 +2464,7 @@ function T.setup()
 		clear(f.pos)
 	end
 	-- the levers and the supercooler our map lacks
-	for _, lever in ipairs({ T.fishing.lever, T.mega.lever }) do
+	for _, lever in ipairs({ T.fishing.lever, T.mega.lever, T.brain.lever }) do
 		local t = Tile(lever)
 		if t and not t:getItemById(T.lever) then
 			local it = Game.createItem(T.lever, 1, lever)

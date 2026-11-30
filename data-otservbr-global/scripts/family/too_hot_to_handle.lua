@@ -1,4 +1,4 @@
--- Gaia Family server: Too Hot to Handle Quest, parts 1-3 (2026-11-29): objects, teleports, timers. Ours, not upstream.
+-- Gaia Family server: Too Hot to Handle Quest, parts 1-4 (2026-11-29/30): objects, teleports, timers. Ours, not upstream.
 -- Rules and sources: data-otservbr-global/lib/others/family_too_hot.lua. The NPCs call FamilyTooHot from their files.
 --
 -- * The crypt: the bars, the tools coffin, the brush, chisel and replacement marbles, the crack.
@@ -7,6 +7,8 @@
 -- * Protective layers from the warzone creatures; the Treasure Digging and Swarm Madness missions (Warzone 7),
 --   Gnome Scouting and Waxworker (Warzone 8, rooms ours: tools/family/otbm/too_hot_rooms.py), Lava Fishing,
 --   The Lost Structure (cave ours) and the Mega Magmaoid (Warzone 9), the Dwelling's floors by shield level.
+-- * The Brainstealer's madness and Mental-Nexus (its lever: quests/too_hot_to_handle_quest/the_brainstealer.lua),
+--   the eldritch casket.
 --
 -- Switch: Family.tooHot (false = no quest).
 
@@ -111,6 +113,18 @@ function warzone9.onUse(player, item, fromPosition, target, toPosition, isHotkey
 end
 warzone9:id(T.rod, T.fiery, T.cold)
 warzone9:register()
+
+-- the eldritch casket
+local casket = Action()
+function casket.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not on() then
+		return false
+	end
+	T.openCasket(player, item)
+	return true
+end
+casket:id(T.casket)
+casket:register()
 
 -- the gnome shovel
 local shovel = Action()
@@ -256,6 +270,29 @@ function megaDeath.onDeath(creature)
 end
 megaDeath:register()
 
+local brainHealth = CreatureEvent("FamilyTooHotBrainHealth")
+function brainHealth.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	if not on() or primaryType == COMBAT_HEALING then
+		return primaryDamage, primaryType, secondaryDamage, secondaryType
+	end
+	local total = -(math.abs(primaryDamage) + math.abs(secondaryDamage))
+	local allowed = T.brainHealth(creature, total)
+	if allowed ~= total then
+		return math.abs(allowed), primaryType, 0, secondaryType
+	end
+	return primaryDamage, primaryType, secondaryDamage, secondaryType
+end
+brainHealth:register()
+
+local brainDeath = CreatureEvent("FamilyTooHotBrainDeath")
+function brainDeath.onDeath(creature)
+	if on() then
+		T.brainDied(creature)
+	end
+	return true
+end
+brainDeath:register()
+
 local swarm = CreatureEvent("FamilyTooHotSwarm")
 function swarm.onDeath(creature)
 	if on() then
@@ -299,6 +336,11 @@ function startup.onStartup()
 	local sw = MonsterType("Toxic Swarm")
 	if sw then
 		sw:registerEvent("FamilyTooHotSwarm")
+	end
+	local brain = MonsterType("The Brainstealer")
+	if brain then
+		brain:registerEvent("FamilyTooHotBrainHealth")
+		brain:registerEvent("FamilyTooHotBrainDeath")
 	end
 	logger.info("[Family] Too Hot to Handle: {} teleports taken over", cleared)
 	return true

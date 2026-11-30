@@ -16,6 +16,16 @@ local config = {
 		to = Position(32506, 31132, 15),
 	},
 	exit = Position(32536, 31122, 15),
+	-- FAMILY: Too Hot to Handle part 4 (2026-11-30): 15 minutes (BR) and only with crystal shield level 6 (BR/EN);
+	-- the lever item and the fight's mechanics are in lib/others/family_too_hot.lua (FamilyTooHot.brain).
+	timeToDefeat = 15 * 60,
+	onUseExtra = function(player)
+		if FamilyTooHot and Family and Family.tooHot and FamilyTooHot.level(player) < 6 then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your crystal shield is too weak to face what lies beyond. You need shield level 6.")
+			return false
+		end
+		return true
+	end,
 }
 
 local lever = BossLever(config)
