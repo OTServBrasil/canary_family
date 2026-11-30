@@ -1,10 +1,11 @@
--- Gaia Family server: Too Hot to Handle Quest, part 1 (2026-11-29): objects, teleports, timers. Ours, not upstream.
+-- Gaia Family server: Too Hot to Handle Quest, parts 1-2 (2026-11-29): objects, teleports, timers. Ours, not upstream.
 -- Rules and sources: data-otservbr-global/lib/others/family_too_hot.lua. The NPCs call FamilyTooHot from their files.
 --
 -- * The crypt: the bars, the tools coffin, the brush, chisel and replacement marbles, the crack.
 -- * The teleport east of the crack (the diremaw room, then the hub) and the hub's three portals.
 -- * Every second: the crystal shield, the heat and the sanitizers for players in the warzones.
--- * Protective layers from the warzone creatures; the Treasure Digging and Swarm Madness missions.
+-- * Protective layers from the warzone creatures; the Treasure Digging and Swarm Madness missions (Warzone 7),
+--   Gnome Scouting and Waxworker (Warzone 8, rooms ours: tools/family/otbm/too_hot_rooms.py).
 --
 -- Switch: Family.tooHot (false = no quest).
 
@@ -36,6 +37,12 @@ function objects.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return T.swarmLever(player)
 	elseif p == T.treasure.chest then
 		return T.treasureChest(player)
+	elseif p == T.scout.lever then
+		return T.scoutLever(player)
+	elseif p == T.wax.lever then
+		return T.waxLever(player)
+	elseif p == T.wax.wood then
+		return T.takeWood(player)
 	end
 	for _, b in ipairs(T.bars) do
 		if p == b then
@@ -48,6 +55,9 @@ objects:position(T.coffin)
 objects:position(T.treasure.lever)
 objects:position(T.swarm.lever)
 objects:position(T.treasure.chest)
+objects:position(T.scout.lever)
+objects:position(T.wax.lever)
+objects:position(T.wax.wood)
 for _, b in ipairs(T.bars) do
 	objects:position(b)
 end
@@ -63,6 +73,17 @@ function tools.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 end
 tools:id(T.brush, T.chisel, T.marble)
 tools:register()
+
+-- the Waxworker's firewood, wax and gnome pick
+local waxwork = Action()
+function waxwork.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not on() or not toPosition or toPosition.x == CONTAINER_POSITION then
+		return false
+	end
+	return T.waxUse(player, item, toPosition)
+end
+waxwork:id(T.firewood, T.wax, T.pick)
+waxwork:register()
 
 -- the gnome shovel
 local shovel = Action()
@@ -115,6 +136,17 @@ function steps.onStepIn(creature, item, position, fromPosition)
 		T.leaveTask(player, T.treasure)
 		return true
 	end
+	for _, task in ipairs({ T.scout, T.wax }) do
+		if position == task.teleport then
+			if not T.enterRoom(player, task) then
+				back(player, fromPosition)
+			end
+			return true
+		elseif position == task.exit then
+			T.roomExit(player, task)
+			return true
+		end
+	end
 	for _, l in ipairs(T.swarm.links) do
 		if position == l.pos then
 			T.swarmPortal(player, position)
@@ -130,6 +162,10 @@ for _, portal in ipairs(T.portals) do
 	steps:position(portal.pos)
 end
 steps:position(T.treasure.exit)
+for _, task in ipairs({ T.scout, T.wax }) do
+	steps:position(task.teleport)
+	steps:position(task.exit)
+end
 for _, l in ipairs(T.swarm.links) do
 	steps:position(l.pos)
 end
@@ -144,6 +180,12 @@ function layer.onDeath(creature, corpse, lastHitKiller, mostDamageKiller)
 	return true
 end
 layer:register()
+
+local explorer = CreatureEvent("FamilyTooHotExplorer")
+function explorer.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	return T.explorerHealth(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+end
+explorer:register()
 
 local swarm = CreatureEvent("FamilyTooHotSwarm")
 function swarm.onDeath(creature)
@@ -161,6 +203,7 @@ function think.onThink(interval)
 		return true
 	end
 	local now = os.time()
+	T.taskTick(now)
 	for _, player in ipairs(Game.getPlayers()) do
 		T.tickPlayer(player, now)
 		T.diremawCheck(player)

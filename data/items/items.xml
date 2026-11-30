@@ -67986,7 +67986,17 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	<item fromid="36709" toid="36710" article="a" name="lever">
 		<attribute key="primarytype" value="machines (objects)"/>
 	</item>
-	<item fromid="36712" toid="36713" article="a" name="pieces of eldritch wax">
+	<item id="36711" article="a" name="black blister">
+		<!-- FAMILY: Too Hot to Handle (2026-11-29): unnamed in Canary and the client; BR calls them black blisters. Where the Waxworker's wax is picked -->
+	</item>
+	<item id="36712" article="a" name="pieces of eldritch wax">
+		<attribute key="weight" value="150"/>
+		<!-- FAMILY: Too Hot to Handle (2026-11-29): "the Wax disappears quickly from the ground and from your inventory" (EN); 20 seconds is ours -->
+		<attribute key="showduration" value="1"/>
+		<attribute key="duration" value="20"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="36713" article="a" name="pieces of eldritch wax">
 		<attribute key="weight" value="150"/>
 	</item>
 	<item id="36715" article="a" name="gnome pick">
