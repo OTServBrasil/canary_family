@@ -56,6 +56,15 @@ FamilyNewspaper = {
 		["Svargrond"] = Position(32254, 31140, 7), -- inside the west entrance, by the north wall
 		["Yalahar"] = Position(32796, 31249, 7), -- inside the east entrance (Redward is east, upstairs)
 	},
+	-- Since 2026-12-01 (asked by Rodrigo): one more seller in the Adventurers'
+	-- Guild, in the reward shrine room (floor 6) with the family depot lockers,
+	-- on its free west side opposite the Blue Valley sphere. Ours: Tibia has
+	-- no newspaper seller there (the Gaia Times itself is ours). Kepar, Tibia's
+	-- own banker of the guild, already stands on the same floor.
+	guildSeller = true,
+	extraSpots = {
+		{ name = "Adventurers' Guild", position = Position(32197, 32304, 6) },
+	},
 }
 
 local cfg = FamilyNewspaper
@@ -66,6 +75,17 @@ end
 local MARK = "family-newspaper-day"
 local cityLife = FamilyCityLife or {}
 local cities = cityLife.cities or {}
+
+-- Every seller: one per city (at its depot spot) plus the extra spots.
+local sellerPlaces = {}
+for _, city in ipairs(cities) do
+	sellerPlaces[#sellerPlaces + 1] = { name = city.name, spot = cfg.depotSpots[city.name], fallback = city.center }
+end
+if cfg.guildSeller then
+	for _, extra in ipairs(cfg.extraSpots or {}) do
+		sellerPlaces[#sellerPlaces + 1] = { name = extra.name, spot = extra.position, fallback = extra.position }
+	end
+end
 
 -- ---------------------------------------------------------------------------
 -- Dates: the "newspaper day" runs from 06:00 to 06:00.
@@ -554,8 +574,8 @@ local function createSellerType(cityName)
 	npcType:register(npcConfig)
 end
 
-for _, city in ipairs(cities) do
-	createSellerType(city.name)
+for _, place in ipairs(sellerPlaces) do
+	createSellerType(place.name)
 end
 
 -- ---------------------------------------------------------------------------
@@ -690,16 +710,16 @@ local newspaperSellers = GlobalEvent("FamilyNewspaperSellers")
 
 function newspaperSellers.onStartup()
 	local placed = 0
-	for _, city in ipairs(cities) do
-		local spot = cfg.depotSpots[city.name]
+	for _, city in ipairs(sellerPlaces) do
+		local spot = city.spot
 		local npc = spot and Game.createNpc(sellerName(city.name), spot, false)
-		if not npc then
+		if not npc and (spot or city.fallback) then
 			-- The square is taken (a city walker?) or the city has no spot:
 			-- the nearest free square instead.
-			npc = Game.createNpc(sellerName(city.name), spot or city.center, true)
+			npc = Game.createNpc(sellerName(city.name), spot or city.fallback, true)
 			if npc and spot then
 				local p = npc:getPosition()
-				logger.warn("[Family] newspaper: {} depot square taken, seller at {},{},{}", city.name, p.x, p.y, p.z)
+				logger.warn("[Family] newspaper: {} seller square taken, seller at {},{},{}", city.name, p.x, p.y, p.z)
 			end
 		end
 		if npc then
@@ -715,7 +735,7 @@ function newspaperSellers.onStartup()
 			logger.warn("[Family] newspaper: no free tile for the {} seller", city.name)
 		end
 	end
-	logger.info("[Family] newspaper: {} sellers at the depots, {} gold per {} (new edition at {})", placed, cfg.price, cfg.title, string.format("%02d:00", cfg.dayStartHour))
+	logger.info("[Family] newspaper: {} sellers placed, {} gold per {} (new edition at {})", placed, cfg.price, cfg.title, string.format("%02d:00", cfg.dayStartHour))
 	if #strollers > 0 then
 		local counts = {}
 		for _, s in ipairs(strollers) do

@@ -208,4 +208,5 @@ FamilyChangelog = {
 	{ "2026-11-28", "Wild horses (Thais): three wild horses now always graze near the Troll Cave entrance, ready for your sugar oats. A tamed horse is replaced five minutes later; the Horse Station groups still come too." },
 	{ "2026-11-28", "Market: every mount taming item is now for sale too: golden fir cone, four-leaf clover, golem wrench, the Lion's Heart, slug drug, control unit, wind-up key and toy ball." },
 	{ "2026-11-28", "Market: sugar oats for the wild horses are for sale now too." },
+	{ "2026-12-01", "Adventurers' Guild: a newspaper seller now stands in the reward shrine room, next to the depot lockers. Kepar, the guild's banker, is on the same floor for your bank business." },
 }
