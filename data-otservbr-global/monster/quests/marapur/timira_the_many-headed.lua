@@ -134,4 +134,7 @@ mType.onAppear = function(monster, creature)
 	end
 end
 
+-- FAMILY: Within the Tides, Coastal Concerns: the kill redeems Timira (scripts/family/within_the_tides.lua)
+monster.events = { "FamilyTidesTimiraDeath" }
+
 mType:register(monster)

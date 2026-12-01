@@ -3180,6 +3180,10 @@ Storage = {
 				GoldenHand = 47862,
 				Message = 47863,
 				BronzeHand = 47864,
+				Coastal = 47865, -- Coastal Concerns: 1 Nilavarna, 2 Dhira's ingredients, 3 cure given, 4 kill task, 5 Timira, 6 water lily
+				CoastalKills = 47866,
+				TimiraRedeemed = 47867,
+				MoonMint = 47868, -- plant used (os.time)
 			},
 		},
 		U13_10 = { -- update 13.10 - Reserved Storages 47901 - 47951

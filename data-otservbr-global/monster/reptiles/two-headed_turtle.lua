@@ -121,4 +121,7 @@ monster.immunities = {
 	{ type = "bleed", condition = false },
 }
 
+-- FAMILY: Within the Tides, Coastal Concerns: Nilavarna's 300 kills (scripts/family/within_the_tides.lua)
+monster.events = { "FamilyTidesReefKill" }
+
 mType:register(monster)

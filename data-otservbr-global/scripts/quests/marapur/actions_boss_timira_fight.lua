@@ -1,9 +1,11 @@
 local timiraFightConfig = {
 	chestEquipmentChance = 200, -- with modifier x4 and lootRate x3 it gives 3,6% for equipment
 	getLootRandomModifier = 4, -- for more info check getLootRandom function in functions.lua
-	bucketsRequiredPerPlayerInFight = 2,
-	corruptedWaterUsePerPlayerInFight = 2,
-	secondsDelayForUseCorruptedWater = 8,
+	-- FAMILY: Within the Tides (Rodrigo 2026-12-01): 4 buckets per player (TibiaWiki EN), 5 uses of the
+	-- corrupted water per player (TibiaWiki BR: 5 solo, 10 for a group), each player once every 30 s (EN)
+	bucketsRequiredPerPlayerInFight = 4,
+	corruptedWaterUsePerPlayerInFight = 5,
+	secondsDelayForUseCorruptedWater = 30,
 	chestPossibleValuables = {
 		"crystal coin",
 		"amber",
@@ -350,6 +352,12 @@ function corruptedWater.onUse(player, item, fromPosition, target, toPosition, is
 			return true
 		end
 		player:setIcon("timira-secondStage", CreatureIconCategory_Quests, CreatureIconQuests_RedShield, 1)
+		-- FAMILY: a successful use costs health and mana (TibiaWiki EN; the 10% is ours)
+		if Family and Family.withinTheTides then
+			player:addHealth(-math.floor(player:getMaxHealth() * 0.1))
+			player:addMana(-math.floor(player:getMaxMana() * 0.1))
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+		end
 		addEvent(function(playerUid)
 			local player = Player(playerUid)
 			if player then

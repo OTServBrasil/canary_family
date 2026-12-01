@@ -260,3 +260,179 @@ function T.describe(player)
 	end
 	return "Tarun wonders where the asuri disappear to. Explore the Asura Palace once more and find out."
 end
+
+-- Part 2 (2026-12-01): Coastal Concerns.
+--   * Nilavarna (BR 33729,32824,6) "mission", "yes": the sick beavers, talk to Dhira (BR); Dhira (BR
+--     33726,32861,7) "mission": moon mint from the Fading Isles and a coral branch of the Great Pearl Fan
+--     Reef (BR/EN; Dhira first works too, with EN's "Would you help?"). The moon mint plants give a moon
+--     mint; the coral branch is Foam Stalker loot (EN/BR creature pages). In the Silvertides laboratory the
+--     coral branch on the mortar gives coral powder, the moon mint and the coral powder in the refiner of
+--     magic give the cure (BR/EN; the messages are ours). Dhira takes the cure (BR/EN).
+--   * Nilavarna: 300 foam stalkers and two-headed turtles (both wikis), counted for everyone who hurt
+--     them; then Timira the Many-Headed (EN/BR lines). Her fight is upstream's encounter with Rodrigo's
+--     numbers (scripts/quests/marapur/actions_boss_timira_fight.lua); when she dies she appears as the NPC
+--     Timira for a minute (EN/BR transcript). Nilavarna's report gives the Colourful Water Lily (BR/EN).
+--   * Beaver Breakout (Rodrigo: the mini world change, chance ours): on 1 server start in 3, five Giant
+--     Beavers run loose around their pen in Silvertides (BR: "soltos em Silvertides"), and only then the
+--     water lily tames one: the Giant Beaver mount and Beaver Away (both wikis; the lily is used up and the
+--     beaver goes with you, ours, like other taming).
+-- Ours: Nilavarna's and Dhira's in-between lines, the lab messages, the moon mint wait, the corrupted
+-- water's 10% health and mana, Timira's minute, the NPC looks, the breakout chance and squares.
+T.NILAVARNA_TEXT = {
+	start = {
+		"We don't have many visitors here in Marapur. But we are always excited to learn more about the world out there. And as you asked: Yes, there is something that worries me. Would you help?",
+	},
+	accept = {
+		"Your assistance is highly appreciated. Well, listen: We are keeping giant beavers as a kind of helpers and workers. They play a vital role in the harvesting and transportation of lily pads, star leaf and other plants we rely on. ...",
+		"But now, many of them are sick and we need a cure. Please talk to their keeper Dhira. He will know more.",
+	},
+	kills = {
+		"As I said, there is another problem. There are creatures living beneath this island who are more dangerous than parders or moas. Foam stalkers, a kind of elemental beasts, and huge two-headed turtles. ...",
+		"Usually they stay in the reef caves of the Great Pearl Fan Reef. But lately they appear at the surface now and then. They already raided some small fishing stations and I'm afraid it won't stop there. ...",
+		"Please dive down into the reef and get rid of some of them.",
+	},
+	timira = {
+		"Great! You rendered a great favour to our island. But there is one last thing. There is a naga who is - or rather was - a highly regarded philosopher and poet amongst the mountain folk and the coastal nagas alike. ...",
+		"Her name is Timira. Not a mountain naga and not a coast naga either. She feels dedicated to both of our kind and somehow it works. Well, worked. She became an esteemed counsellor to even maharani Saraki and myself. ...",
+		"Her wise advice really helped to soothe the tensions between Moonfall and Silvertides. But I'm afraid, this is also the reason of her downfall. She changed, you know. She suddenly became irascible and aggressive, and even her looks changed. ...",
+		"She developed more and more animalistic, even beastly aspects, quite like the nagas who defile the sunken temple these days. Therefore I'm sure that the asuri are behind it. ...",
+		"There is no other explanation for Timira's sudden change. But we can't give up on her. Please, try to save her! She secluded herself in a cave underneath the Emerald Gardens.",
+	},
+	redeemed = {
+		"Timira could be redeemed? You did not have to kill her? Praise to the Moon Goddess ... and to you of course. Now, Timira can once again further the relations of mountain folk and coast folk. ...",
+		"Please take this as a sign of our gratitude. This is a flower our beavers appreciate as a kind of delicacy. One of them might follow you if you offer it.",
+	},
+}
+T.DHIRA_TEXT = {
+	ask = {
+		"Yes, to be honest, there is something: We are keeping giant beavers as a kind of helpers and workers. They play a vital role in the harvesting and transportation of lily pads, star leaf and other plants we rely on. ...",
+		"But now, many of them are sick and we need a cure. Would you help?",
+	},
+	sent = {
+		"Ha, our gracious raja did not forget me and sent some help! Wonderful. Well, I already know what kind of ingredients are needed to brew a cure. But to get them is the difficult task. First, you have to find moon mint, a very rare herb. ...",
+		"It grows in only some few places on these isles. I'm not completely sure, where exactly, though. But you should search the Fading Isles, I guess. ...",
+		"The second ingredient is a kind of coral that only grows in the Great Pearl Fan Reef. But caution: the foam stalkers don't like it if someone tries to take their corals away. ...",
+		"Feel free to use the alchemy laboratory here in Silvertides to brew the cure.",
+	},
+	yes = {
+		"Thank you! I already know what kind of ingredients are needed to brew a cure. But to get them ist the difficult task. First, you have to find moon mint, a very rare herb. ...",
+		"It grows in only some few places on these isles. I'm not completely sure, where exactly, though. But you should search the Fading Isles, I guess. ...",
+		"The second ingredient is a kind of coral that only grows in the Great Pearl Fan Reef. But caution: the foam stalkers don't like it if someone tries to take their corals away. ...",
+		"Feel free to use the alchemy laboratory here in Silvertides to brew the cure.",
+	},
+	thanks = "Thank you! With this elixir, our poor beavers will soon be cured.",
+}
+T.ITEM.moonMintPlant = 39131
+T.ITEM.moonMint = 39132
+T.ITEM.coralBranch = 39406
+T.ITEM.coralPowder = 39397
+T.ITEM.cure = 39398
+T.ITEM.waterLily = 39548
+T.KILL_TASK = 300
+T.KILL_CREATURES = { ["foam stalker"] = true, ["two-headed turtle"] = true }
+T.LAB_FROM = Position(33768, 32853, 7)
+T.LAB_TO = Position(33776, 32855, 7)
+T.MORTAR_IDS = { 34365, 34366 }
+T.REFINER_IDS = { 34336, 34337, 34338, 34339, 34340, 34341, 34342 }
+T.TIMIRA_NPC_POS = Position(33816, 32704, 9)
+T.BEAVER_MOUNT = 201
+T.BREAKOUT_CHANCE = 3 -- one server start in three (ours)
+T.BREAKOUT_SPOTS = {
+	Position(33720, 32849, 7),
+	Position(33731, 32849, 7),
+	Position(33720, 32863, 7),
+	Position(33731, 32860, 7),
+	Position(33716, 32863, 7),
+}
+T.MINT_WAIT = 10 * 60 -- ours
+
+function T.coastal(player)
+	return T.get(player, "Coastal")
+end
+
+function T.inLab(pos)
+	return pos.z == T.LAB_FROM.z and pos.x >= T.LAB_FROM.x and pos.x <= T.LAB_TO.x and pos.y >= T.LAB_FROM.y and pos.y <= T.LAB_TO.y
+end
+
+-- Nilavarna's mission talk (Coastal Concerns). Returns the lines to say and whether a "yes" is awaited.
+function T.nilavarnaMission(player)
+	local c = T.coastal(player)
+	if c == 0 then
+		return T.NILAVARNA_TEXT.start, "start"
+	elseif c <= 2 then
+		return { "Please talk to Dhira, the keeper of our beavers. He will know more about the cure." }, nil
+	elseif c == 3 then
+		T.set(player, "Coastal", 4)
+		T.set(player, "CoastalKills", 0)
+		return T.NILAVARNA_TEXT.kills, nil
+	elseif c == 4 then
+		return { "Did you already kill some foam stalkers and two-headed turtles?" }, "kills"
+	elseif c == 5 then
+		if T.get(player, "TimiraRedeemed") >= 1 then
+			T.set(player, "Coastal", 6)
+			player:addItem(T.ITEM.waterLily, 1)
+			return T.NILAVARNA_TEXT.redeemed, nil
+		end
+		return { "Please, try to save Timira! She secluded herself in a cave underneath the Emerald Gardens." }, nil
+	end
+	return { "Thank you again for all you did for our island." }, nil
+end
+
+function T.nilavarnaYes(player, topic)
+	if topic == "start" then
+		T.set(player, "Coastal", 1)
+		return T.NILAVARNA_TEXT.accept
+	elseif topic == "kills" then
+		local done = T.get(player, "CoastalKills")
+		if done < T.KILL_TASK then
+			return { string.format("You have killed %d of them so far. Please get rid of %d more.", done, T.KILL_TASK - done) }
+		end
+		T.set(player, "Coastal", 5)
+		return T.NILAVARNA_TEXT.timira
+	end
+	return nil
+end
+
+function T.dhiraMission(player)
+	local c = T.coastal(player)
+	if c == 0 then
+		return T.DHIRA_TEXT.ask, "help"
+	elseif c == 1 then
+		T.set(player, "Coastal", 2)
+		return T.DHIRA_TEXT.sent, nil
+	elseif c == 2 then
+		if player:removeItem(T.ITEM.cure, 1) then
+			T.set(player, "Coastal", 3)
+			return { T.DHIRA_TEXT.thanks }, nil
+		end
+		return { "Please bring me moon mint from the Fading Isles and a coral branch from the Great Pearl Fan Reef, and brew the cure in our laboratory." }, nil
+	end
+	return { "Our beavers are recovering, thanks to you." }, nil
+end
+
+function T.dhiraYes(player)
+	if T.coastal(player) == 0 then
+		T.set(player, "Coastal", 2)
+		return T.DHIRA_TEXT.yes
+	end
+	return nil
+end
+
+function T.describeCoastal(player)
+	local c = T.coastal(player)
+	if c >= 6 then
+		return "Timira was redeemed and Nilavarna gave you a colourful water lily. Giant beavers love them; when they run loose around Silvertides, one of them might follow you."
+	elseif c == 5 then
+		if T.get(player, "TimiraRedeemed") >= 1 then
+			return "You redeemed Timira. Tell raja Nilavarna about it."
+		end
+		return "Nilavarna asked you to save Timira, a philosopher who became aggressive and beastly. She hides in a cave underneath the Emerald Gardens."
+	elseif c == 4 then
+		return string.format("Nilavarna asked you to kill foam stalkers and two-headed turtles in the Great Pearl Fan Reef: %d of %d.", math.min(T.get(player, "CoastalKills"), T.KILL_TASK), T.KILL_TASK)
+	elseif c == 3 then
+		return "Dhira thanked you for the cure. Raja Nilavarna has another problem."
+	elseif c == 2 then
+		return "Dhira needs moon mint from the Fading Isles and a coral branch from the foam stalkers of the Great Pearl Fan Reef. Grind the coral in the mortar and brew the cure in the refiner of magic of the Silvertides laboratory."
+	end
+	return "Raja Nilavarna of Silvertides asked you to help with the sick giant beavers. Their keeper Dhira knows more."
+end

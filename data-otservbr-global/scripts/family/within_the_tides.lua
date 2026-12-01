@@ -421,3 +421,172 @@ portal:type("stepin")
 portal:position(T.PORTAL)
 portal:position(T.PORTAL_BACK)
 portal:register()
+
+-- Part 2: Coastal Concerns (lib/others/family_within_the_tides.lua).
+
+-- The moon mint plants of the Fading Isles.
+local mint = Action()
+function mint.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.coastal(player) ~= 2 or T.has(player, T.ITEM.moonMint) or T.has(player, T.ITEM.cure) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have no use for this herb right now.")
+		return true
+	end
+	if T.get(player, "MoonMint") + T.MINT_WAIT > os.time() then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The moon mint has not grown again yet.")
+		return true
+	end
+	player:addItem(T.ITEM.moonMint, 1)
+	T.set(player, "MoonMint", os.time())
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You harvest some moon mint.")
+	toPosition:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	return true
+end
+mint:id(T.ITEM.moonMintPlant)
+mint:register()
+
+-- The Silvertides laboratory: the coral branch in the mortar, the moon mint and the coral powder in the
+-- refiner of magic (any order; the refiner keeps the first ingredient for that player).
+local function isOne(list, id)
+	for _, v in ipairs(list) do
+		if v == id then
+			return true
+		end
+	end
+	return false
+end
+
+local lab = Action()
+function lab.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not target or not target.getId or not T.inLab(toPosition) then
+		return false
+	end
+	local tid = target:getId()
+	local id = item:getId()
+	if id == T.ITEM.coralBranch and isOne(T.MORTAR_IDS, tid) then
+		item:remove(1)
+		player:addItem(T.ITEM.coralPowder, 1)
+		toPosition:sendMagicEffect(CONST_ME_POFF)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You grind the coral branch into a fine powder.")
+		return true
+	end
+	if (id == T.ITEM.moonMint or id == T.ITEM.coralPowder) and isOne(T.REFINER_IDS, tid) then
+		local store = player:kv():scoped("family-tides")
+		local key = id == T.ITEM.moonMint and "refiner-mint" or "refiner-powder"
+		local other = id == T.ITEM.moonMint and "refiner-powder" or "refiner-mint"
+		if store:get(key) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The refiner of magic already holds this ingredient.")
+			return true
+		end
+		item:remove(1)
+		toPosition:sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		if store:get(other) then
+			store:set(other, false)
+			player:addItem(T.ITEM.cure, 1)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The ingredients mix and bubble. You fill the cure for sick beavers into a flask.")
+		else
+			store:set(key, true)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You put the " .. ItemType(id):getName() .. " into the refiner of magic. It still needs another ingredient.")
+		end
+		return true
+	end
+	return false
+end
+lab:id(T.ITEM.coralBranch, T.ITEM.moonMint, T.ITEM.coralPowder)
+lab:register()
+
+-- Nilavarna's 300 foam stalkers and two-headed turtles count for everyone who hurt them.
+local reef = CreatureEvent("FamilyTidesReefKill")
+function reef.onDeath(creature)
+	if not enabled() or not T.KILL_CREATURES[creature:getName():lower()] then
+		return true
+	end
+	for pid, _ in pairs(creature:getDamageMap()) do
+		local player = Player(pid)
+		if player and T.coastal(player) == 4 then
+			local n = T.get(player, "CoastalKills") + 1
+			T.set(player, "CoastalKills", n)
+			if n == T.KILL_TASK then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have killed enough foam stalkers and two-headed turtles. Report to Nilavarna.")
+			end
+		end
+	end
+	return true
+end
+reef:register()
+
+-- Timira the Many-Headed redeemed: every fighter on that step, and the philosopher appears for a minute.
+local timira = CreatureEvent("FamilyTidesTimiraDeath")
+function timira.onDeath(creature)
+	if not enabled() then
+		return true
+	end
+	for pid, _ in pairs(creature:getDamageMap()) do
+		local player = Player(pid)
+		if player and T.coastal(player) >= 5 then
+			T.set(player, "TimiraRedeemed", 1)
+		end
+	end
+	local npc = Game.createNpc("Timira", T.TIMIRA_NPC_POS, false, true)
+	if npc then
+		T.TIMIRA_NPC_POS:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		local id = npc:getId()
+		addEvent(function()
+			local n = Npc(id)
+			if n then
+				n:getPosition():sendMagicEffect(CONST_ME_POFF)
+				n:remove()
+			end
+		end, 60 * 1000)
+	end
+	return true
+end
+timira:register()
+
+-- Beaver Breakout: on some server starts the giant beavers run loose around Silvertides.
+T.breakout = false
+local breakout = GlobalEvent("FamilyTidesBeaverBreakout")
+function breakout.onStartup()
+	if not enabled() then
+		return true
+	end
+	T.breakout = math.random(T.BREAKOUT_CHANCE) == 1
+	if T.breakout then
+		for _, pos in ipairs(T.BREAKOUT_SPOTS) do
+			Game.createMonster("Giant Beaver", pos, false, true)
+		end
+		logger.info("[Family] Beaver Breakout: the giant beavers of Silvertides are loose today")
+	end
+	return true
+end
+breakout:register()
+
+-- The colourful water lily tames a giant beaver during the Beaver Breakout.
+local lily = Action()
+function lily.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if not target or not target.isCreature or not target:isCreature() or target:getName() ~= "Giant Beaver" then
+		return false
+	end
+	if player:hasMount(T.BEAVER_MOUNT) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You already have a giant beaver.")
+		return true
+	end
+	if not T.breakout then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The giant beaver sniffs at the water lily but stays in its pen.")
+		return true
+	end
+	item:remove(1)
+	player:addMount(T.BEAVER_MOUNT)
+	player:addAchievement("Beaver Away")
+	target:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	target:remove()
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You tamed a giant beaver.")
+	return true
+end
+lily:id(T.ITEM.waterLily)
+lily:register()
