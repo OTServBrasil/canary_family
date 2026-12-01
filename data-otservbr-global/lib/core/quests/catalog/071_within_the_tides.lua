@@ -1,0 +1,21 @@
+-- FAMILY: Within the Tides (ours, 2026-12-01): upstream had no quest log for it. Texts ours
+-- (lib/others/family_within_the_tides.lua, FamilyTides.describe). Mission id 11306.
+local S = Storage.Quest.U12_90.WithinTheTides
+
+return {
+	name = "Within the Tides",
+	startStorageId = S.Questline,
+	startStorageValue = 1,
+	missions = {
+		{
+			name = "Of Feathers and Flowers",
+			storageId = S.Questline,
+			missionId = 11306,
+			startValue = 1,
+			endValue = 6,
+			description = function(player)
+				return FamilyTides and FamilyTides.describe(player) or ""
+			end,
+		},
+	},
+}

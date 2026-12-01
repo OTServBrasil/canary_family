@@ -2120,8 +2120,16 @@
 	<monster centerx="32937" centery="32679" centerz="2" radius="1">
 		<monster name="Hellspawn" x="0" y="1" z="2" spawntime="90" />
 	</monster>
-	<monster centerx="32955" centery="32679" centerz="2" radius="4">
-		<monster name="The Flaming Orchid" x="0" y="0" z="2" spawntime="60" />
+	<monster centerx="32923" centery="32678" centerz="8" radius="2">
+		<monster name="Vicious Lich" x="-1" y="0" z="8" spawntime="90" />
+		<monster name="Vicious Lich" x="2" y="1" z="8" spawntime="90" />
+	</monster>
+	<monster centerx="32961" centery="32672" centerz="7" radius="2">
+		<monster name="Greater Energy Elemental" x="-2" y="0" z="7" spawntime="90" />
+		<monster name="Greater Energy Elemental" x="3" y="0" z="7" spawntime="90" />
+	</monster>
+	<monster centerx="32944" centery="32660" centerz="8" radius="2">
+		<monster name="Solitary Frost Dragon" x="0" y="0" z="8" spawntime="90" />
 	</monster>
 	<monster centerx="33379" centery="32679" centerz="2" radius="3">
 		<monster name="Cobra Vizier" x="-2" y="-1" z="2" spawntime="60" />
@@ -7091,7 +7099,7 @@
 	</monster>
 	<monster centerx="32959" centery="32672" centerz="4" radius="3">
 		<monster name="Midnight Asura" x="3" y="-1" z="4" spawntime="90" />
-		<monster name="Destroyer" x="1" y="2" z="4" spawntime="60" />
+		<monster name="Greater Fire Elemental" x="1" y="2" z="4" spawntime="60" />
 	</monster>
 	<monster centerx="33085" centery="32672" centerz="4" radius="1">
 		<monster name="Energy Elemental" x="-1" y="1" z="4" spawntime="90" />
@@ -7112,7 +7120,7 @@
 		<monster name="Dawnfire Asura" x="0" y="0" z="4" spawntime="90" />
 	</monster>
 	<monster centerx="32959" centery="32677" centerz="4" radius="1">
-		<monster name="Destroyer" x="0" y="0" z="4" spawntime="60" />
+		<monster name="Greater Fire Elemental" x="0" y="0" z="4" spawntime="60" />
 	</monster>
 	<monster centerx="32952" centery="32679" centerz="4" radius="3">
 		<monster name="Midnight Asura" x="-1" y="-2" z="4" spawntime="90" />
@@ -12004,7 +12012,8 @@
 		<monster name="Hellspawn" x="2" y="0" z="5" spawntime="90" />
 	</monster>
 	<monster centerx="32938" centery="32686" centerz="5" radius="3">
-		<monster name="Destroyer" x="-3" y="1" z="5" spawntime="60" />
+		<monster name="Vile Destroyer" x="-3" y="1" z="5" spawntime="60" />
+		<monster name="Vile Destroyer" x="-2" y="-1" z="5" spawntime="60" />
 	</monster>
 	<monster centerx="32945" centery="32686" centerz="5" radius="1">
 		<monster name="Dawnfire Asura" x="0" y="0" z="5" spawntime="90" />
@@ -70049,7 +70058,7 @@
 		<monster name="Smuggler" x="2" y="1" z="8" spawntime="90" />
 	</monster>
 	<monster centerx="32945" centery="32672" centerz="8" radius="3">
-		<monster name="Hydra" x="0" y="2" z="8" spawntime="90" />
+		<monster name="Cave Hydra" x="0" y="2" z="8" spawntime="90" />
 	</monster>
 	<monster centerx="30988" centery="32673" centerz="8" radius="3">
 		<monster name="Hellspawn" x="-2" y="3" z="8" spawntime="90" />
@@ -70225,11 +70234,10 @@
 		<monster name="Smuggler" x="-2" y="2" z="8" spawntime="90" />
 	</monster>
 	<monster centerx="32938" centery="32679" centerz="8" radius="3">
-		<monster name="Lich" x="-1" y="-3" z="8" spawntime="90" />
-		<monster name="Hydra" x="-2" y="2" z="8" spawntime="90" />
+		<monster name="Cave Hydra" x="-2" y="2" z="8" spawntime="90" />
 	</monster>
 	<monster centerx="32945" centery="32679" centerz="8" radius="3">
-		<monster name="Hydra" x="-3" y="-3" z="8" spawntime="90" />
+		<monster name="Cave Hydra" x="-3" y="-3" z="8" spawntime="90" />
 	</monster>
 	<monster centerx="33022" centery="32679" centerz="8" radius="3">
 		<monster name="Terramite" x="-3" y="2" z="8" spawntime="90" />

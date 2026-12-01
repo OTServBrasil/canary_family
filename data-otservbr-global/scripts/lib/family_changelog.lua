@@ -209,4 +209,5 @@ FamilyChangelog = {
 	{ "2026-11-28", "Market: every mount taming item is now for sale too: golden fir cone, four-leaf clover, golem wrench, the Lion's Heart, slug drug, control unit, wind-up key and toy ball." },
 	{ "2026-11-28", "Market: sugar oats for the wild horses are for sale now too." },
 	{ "2026-12-01", "Adventurers' Guild: a newspaper seller now stands in the reward shrine room, next to the depot lockers. Kepar, the guild's banker, is on the same floor for your bank business." },
+	{ "2026-12-01", "Within the Tides, part 1: ask Tarun about the asuri. The Asura Palace has its 12.90 creatures and the three princesses (The Flaming Orchid, The Moonlight Aster, The Winter Bloom), whose rooms open after their key creatures. Gilmak Copperbeard sits in his cell, the feathers find the three treasure chambers, the hands make the Asuri Talisman and the portal in the Kha'zeel Mountains takes you to Marapur. Carpets fly there only after that." },
 }

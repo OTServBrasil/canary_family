@@ -63,6 +63,42 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local theLostBrotherStorage = player:getStorageValue(Storage.Quest.U10_80.TheLostBrotherQuest)
+	-- FAMILY: Within the Tides, Of Feathers and Flowers (lib/others/family_within_the_tides.lua; lines TibiaWiki BR/EN,
+	-- the in-between lines ours)
+	local T = FamilyTides
+	if T and Family.withinTheTides and MsgContains(message, "asuri") then
+		local stage = T.stage(player)
+		if theLostBrotherStorage < 3 then
+			npcHandler:say("Those vile demons took my brother. Please find out what happened to him first.", npc, creature)
+		elseif stage < 1 then
+			npcHandler:say({
+				"I'm still mourning my lost brother, it's true. His untimely death still saddens me and makes me angry at the same time. I can't stop thinking about thoses vile demons who took his life. So I started watching them - from afar, of course. ...",
+				"I guess they regularly visit some far away place. Perhaps they originally hail from there. Sometimes they are leaving the palace and are returning days or weeks later. And sometimes they don't. Return, of course. ...",
+				"But I don't know, where they go exactly. At some point they just disappear right in front of my eyes. Perhaps they use a spell you can only trigger with something found in the palace? I'm not sure. And I don't dare to go there. ...",
+				"But you, my brave friend, you have already been there and returned alive - other than my poor, unlucky brother. Perhaps you can go there again and find out more. Do you want to lift another of this foul palace's secrets?",
+			}, npc, creature)
+			npcHandler:setTopic(playerId, 20)
+		elseif stage == 1 then
+			npcHandler:say("I really wonder what those demons are up to. Search the palace, perhaps you find something.", npc, creature)
+		elseif stage == 2 then
+			npcHandler:say("Nagas? I've heard some stories about those mysterious creatures. But I have no idea, where those hidden treasure chambers could be. Perhaps someone inside the palace has overheard something. If someone in there was lucky enough to survive, that is.", npc, creature)
+			T.advance(player, 3)
+		elseif stage < 6 then
+			npcHandler:say("Perhaps someone inside the palace has overheard something about those treasure chambers.", npc, creature)
+		else
+			npcHandler:say("So the asuri go to the home of the nagas! Take care on that island, my friend.", npc, creature)
+		end
+		return true
+	elseif npcHandler:getTopic(playerId) == 20 then
+		if MsgContains(message, "yes") and T then
+			npcHandler:say("Great! I really wonder what those demons are up to.", npc, creature)
+			T.advance(player, 1)
+		else
+			npcHandler:say("As you wish.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+		return true
+	end
 	if MsgContains(message, "mission") then
 		if theLostBrotherStorage < 1 then
 			npcHandler:say({

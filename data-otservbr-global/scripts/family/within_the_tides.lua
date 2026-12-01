@@ -1,0 +1,423 @@
+-- Gaia Family server: Within the Tides Quest, part 1 (2026-12-01). The world side of
+-- lib/others/family_within_the_tides.lua (FamilyTides): the palace's key creatures and princesses, the
+-- Ornate Case, the treasure chambers, the hands and the talisman, the Marapur portal.
+local T = FamilyTides
+
+local function enabled()
+	return Family.withinTheTides and T ~= nil
+end
+
+-- Startup: the Ornate Case, the crack into the Greater Energy Elementals' room (BR screenshot), the
+-- chambers' exit portals (ours), the Marapur portals' squares get no map destination.
+local startup = GlobalEvent("FamilyTidesStartup")
+function startup.onStartup()
+	if not enabled() then
+		return true
+	end
+	local function place(pos, id, aid)
+		local tile = Tile(pos)
+		if not tile then
+			logger.warn("[Family] Within the Tides: no square at {} {} {}", pos.x, pos.y, pos.z)
+			return nil
+		end
+		local item = tile:getItemById(id) or Game.createItem(id, 1, pos)
+		if item and aid then
+			item:setActionId(aid)
+		end
+		return item
+	end
+	place(T.ORNATE_CASE, T.ITEM.ornateCase)
+	place(T.GEE_CRACK, T.ITEM.crack)
+	for _, c in pairs(T.CHAMBERS) do
+		place(c.exit, T.ITEM.forcefield, T.AID.exit)
+	end
+	return true
+end
+startup:register()
+
+-- Kills of the six key creatures count for everyone who hurt them (scripts of the monster files).
+local kill = CreatureEvent("FamilyTidesKill")
+function kill.onDeath(creature)
+	if not enabled() then
+		return true
+	end
+	local name = creature:getName():lower()
+	if not T.KEY_CREATURES[name] then
+		return true
+	end
+	for pid, _ in pairs(creature:getDamageMap()) do
+		local player = Player(pid)
+		if player then
+			T.addKill(player, name)
+		end
+	end
+	return true
+end
+kill:register()
+
+-- A princess dies: her feather for every fighter who still needs one, the boss wait, the achievement.
+local bossDeath = CreatureEvent("FamilyTidesBossDeath")
+function bossDeath.onDeath(creature, corpse)
+	if not enabled() then
+		return true
+	end
+	local key
+	for k, b in pairs(T.BOSSES) do
+		if b.name == creature:getName() then
+			key = k
+		end
+	end
+	if not key then
+		return true
+	end
+	local b = T.BOSSES[key]
+	local feathers = 0
+	for pid, _ in pairs(creature:getDamageMap()) do
+		local player = Player(pid)
+		if player then
+			T.setBossWait(player, key)
+			if T.needsFeather(player, b.feather) then
+				feathers = feathers + 1
+			end
+			if b.achievement then
+				player:addAchievement(b.achievement)
+			end
+		end
+	end
+	if corpse and corpse:isContainer() then
+		for _ = 1, feathers do
+			corpse:addItem(b.feather, 1)
+		end
+	end
+	return true
+end
+bossDeath:register()
+
+local function bossIn(b)
+	local spectators = Game.getSpectators(b.spawn, false, false, 8, 8, 8, 8)
+	for _, c in ipairs(spectators) do
+		if c:isMonster() and c:getName() == b.name and T.inRoom(c:getPosition(), b) then
+			return c
+		end
+	end
+	return nil
+end
+
+local function playersIn(b)
+	local out = {}
+	for _, c in ipairs(Game.getSpectators(b.spawn, false, true, 8, 8, 8, 8)) do
+		if T.inRoom(c:getPosition(), b) then
+			out[#out + 1] = c
+		end
+	end
+	return out
+end
+
+-- The sealed doors of the three princesses: out always, in after the kills and the boss wait.
+local function useDoor(key, player)
+	local b = T.BOSSES[key]
+	local pos = player:getPosition()
+	if T.inRoom(pos, b) then
+		player:teleportTo(b.outside)
+		b.outside:sendMagicEffect(CONST_ME_TELEPORT)
+		return true
+	end
+	if T.bossWait(player, key) > os.time() then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("%s will not show herself to you again before %s.", b.name, os.date("%d %b %H:%M", T.bossWait(player, key))))
+		return true
+	end
+	local missing = T.missing(player, key)
+	if #missing > 0 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders. Still to defeat in the palace: " .. table.concat(missing, ", ") .. ".")
+		return true
+	end
+	T.resetKills(player, key)
+	player:teleportTo(b.inside)
+	b.inside:sendMagicEffect(CONST_ME_TELEPORT)
+	if not bossIn(b) then
+		local boss = Game.createMonster(b.name, b.spawn, false, true)
+		if boss then
+			boss:registerEvent("FamilyTidesBossDeath")
+			b.spawn:sendMagicEffect(CONST_ME_TELEPORT)
+		end
+	end
+	b.emptySince = nil
+	return true
+end
+
+for key, b in pairs(T.BOSSES) do
+	local door = Action()
+	function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+		if not enabled() then
+			return false
+		end
+		return useDoor(key, player)
+	end
+	door:position(b.door)
+	door:register()
+end
+
+-- A princess alone in her room goes away after 10 minutes (ours).
+local watch = GlobalEvent("FamilyTidesBossWatch")
+function watch.onThink(interval)
+	if not enabled() then
+		return true
+	end
+	for _, b in pairs(T.BOSSES) do
+		local boss = bossIn(b)
+		if boss and #playersIn(b) == 0 then
+			b.emptySince = b.emptySince or os.time()
+			if os.time() - b.emptySince >= 600 then
+				boss:remove()
+				b.emptySince = nil
+			end
+		else
+			b.emptySince = nil
+		end
+	end
+	return true
+end
+watch:interval(30000)
+watch:register()
+
+-- The Ornate Case: the asura leader's parchment.
+local case = Action()
+function case.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or item:getId() ~= T.ITEM.ornateCase then
+		return false
+	end
+	if T.stage(player) ~= 1 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The ornate case is empty.")
+		return true
+	end
+	local parchment = player:addItem(T.ITEM.parchment, 1)
+	if parchment then
+		parchment:setAttribute(ITEM_ATTRIBUTE_TEXT, T.PARCHMENT_TEXT)
+	end
+	T.advance(player, 2)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a parchment written by one of the asuri leaders.")
+	return true
+end
+case:position(T.ORNATE_CASE)
+case:register()
+
+-- The treasure chambers: flowers appear while someone with the right feather searches near the spot.
+local flowers = {}
+local function showFlower(c, pos)
+	local tile = Tile(pos)
+	if not tile or tile:getTopCreature() or not tile:getGround() then
+		return
+	end
+	if c.appear and (tile:hasFlag(TILESTATE_BLOCKSOLID) or tile:hasFlag(TILESTATE_FLOORCHANGE)) then
+		return
+	end
+	local item = Game.createItem(c.flowerId, 1, pos)
+	if not item then
+		return
+	end
+	item:setActionId(T.AID.flower)
+	pos:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	local key = pos.x .. ":" .. pos.y .. ":" .. pos.z
+	flowers[key] = true
+	addEvent(function()
+		local t = Tile(pos)
+		local f = t and t:getItemById(c.flowerId)
+		if f and f:getActionId() == T.AID.flower then
+			f:remove()
+		end
+		flowers[key] = nil
+	end, c.appear and 3000 or 15000)
+end
+
+local search = GlobalEvent("FamilyTidesFlowers")
+function search.onThink(interval)
+	if not enabled() then
+		return true
+	end
+	for _, player in ipairs(Game.getPlayers()) do
+		local pos = player:getPosition()
+		for _, c in pairs(T.CHAMBERS) do
+			if pos.z == c.spot.z and pos:getDistance(c.spot) <= c.radius and T.stage(player) >= 1 and T.has(player, c.feather) then
+				if c.appear then
+					if math.random(100) <= 50 then
+						local p = Position(c.spot.x + math.random(-2, 2), c.spot.y + math.random(-2, 2), c.spot.z)
+						if not flowers[p.x .. ":" .. p.y .. ":" .. p.z] then
+							showFlower(c, p)
+						end
+					end
+				elseif not flowers[c.spot.x .. ":" .. c.spot.y .. ":" .. c.spot.z] then
+					showFlower(c, c.spot)
+				end
+			end
+		end
+	end
+	return true
+end
+search:interval(2000)
+search:register()
+
+local flower = Action()
+function flower.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	for _, c in pairs(T.CHAMBERS) do
+		if item:getId() == c.flowerId and T.has(player, c.feather) then
+			player:getPosition():sendMagicEffect(CONST_ME_POFF)
+			player:teleportTo(c.land)
+			c.land:sendMagicEffect(CONST_ME_TELEPORT)
+			return true
+		end
+	end
+	return true
+end
+flower:aid(T.AID.flower)
+flower:register()
+
+-- The chambers' sealed doors (open for who carries the chamber's feather or already holds its part),
+-- chests and exits.
+for part, c in pairs(T.CHAMBERS) do
+	if c.door then
+		local door = Action()
+		function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+			if not enabled() then
+				return false
+			end
+			local pos = player:getPosition()
+			local inside = (c.doorIn.x - c.door.x) * (pos.x - c.door.x) > 0
+			if inside then
+				player:teleportTo(c.doorOut)
+			elseif T.has(player, c.feather) or T.hasPart(player, part) then
+				player:teleportTo(c.doorIn)
+			else
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")
+				return true
+			end
+			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			return true
+		end
+		door:position(c.door)
+		door:register()
+	end
+
+	local chest = Action()
+	function chest.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+		if not enabled() then
+			return false
+		end
+		local taken = T.get(player, c.storage)
+		if T.stage(player) < 1 or T.hasPart(player, part) or (taken > 0 and os.time() < taken + T.CHEST_WAIT) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The chest is empty.")
+			return true
+		end
+		local got = player:addItem(c.item, 1)
+		if not got then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have no room for what lies in the chest.")
+			return true
+		end
+		T.set(player, c.storage, os.time())
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found " .. ItemType(c.item):getArticle() .. " " .. ItemType(c.item):getName() .. ".")
+		return true
+	end
+	chest:position(c.chest)
+	chest:register()
+end
+
+local exit = MoveEvent()
+function exit.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player then
+		return true
+	end
+	for _, c in pairs(T.CHAMBERS) do
+		if position == c.exit then
+			player:teleportTo(c.exitTo)
+			c.exitTo:sendMagicEffect(CONST_ME_TELEPORT)
+			return true
+		end
+	end
+	player:teleportTo(fromPosition, true)
+	return true
+end
+exit:type("stepin")
+exit:aid(T.AID.exit)
+exit:register()
+
+-- Sir Valorcrest's coffin: the Bronze Hand, after his handwritten message (EN, BR).
+local coffin = Action()
+function coffin.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	local taken = T.get(player, "BronzeHand")
+	if not T.has(player, T.ITEM.message) or T.hasPart(player, "bronze") or (taken > 0 and os.time() < taken + T.CHEST_WAIT) then
+		return false
+	end
+	if not player:addItem(T.ITEM.bronze, 1) then
+		return true
+	end
+	T.set(player, "BronzeHand", os.time())
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a bronze hand.")
+	return true
+end
+coffin:position(T.COFFIN)
+coffin:register()
+
+-- Silver on Golden, then Bronze on both (BR).
+local hands = Action()
+function hands.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not target or not target.getId then
+		return false
+	end
+	local a, b = item:getId(), target:getId()
+	local function pair(x, y)
+		return (a == x and b == y) or (a == y and b == x)
+	end
+	if pair(T.ITEM.silver, T.ITEM.golden) then
+		item:remove(1)
+		target:remove(1)
+		player:addItem(T.ITEM.silverGolden, 1)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		return true
+	elseif pair(T.ITEM.bronze, T.ITEM.silverGolden) then
+		item:remove(1)
+		target:remove(1)
+		player:addItem(T.ITEM.talisman, 1)
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The artefact is now complete. You may use it to pass the portal to the secret naga island.")
+		T.advance(player, 5)
+		return true
+	end
+	return false
+end
+hands:id(T.ITEM.silver, T.ITEM.golden, T.ITEM.bronze, T.ITEM.silverGolden)
+hands:register()
+
+-- The Marapur portal (talisman needed) and the way back.
+local portal = MoveEvent()
+function portal.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player or not enabled() then
+		return true
+	end
+	if position == T.PORTAL then
+		if not T.has(player, T.ITEM.talisman) then
+			player:teleportTo(fromPosition, true)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The portal does not react to you.")
+			return true
+		end
+		player:teleportTo(T.ARRIVAL)
+		T.ARRIVAL:sendMagicEffect(CONST_ME_TELEPORT)
+		if T.advance(player, 6) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your questlog has been updated.")
+		end
+	else
+		player:teleportTo(T.PORTAL_OUT)
+		T.PORTAL_OUT:sendMagicEffect(CONST_ME_TELEPORT)
+	end
+	return true
+end
+portal:type("stepin")
+portal:position(T.PORTAL)
+portal:position(T.PORTAL_BACK)
+portal:register()

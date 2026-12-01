@@ -3173,6 +3173,14 @@ Storage = {
 					ThePrimalMenaceKilled = 47855,
 				},
 			},
+			-- FAMILY: Within the Tides (2026-12-01; lib/others/family_within_the_tides.lua); 47860-47899 of this block.
+			WithinTheTides = {
+				Questline = 47860, -- Of Feathers and Flowers: 1 Tarun, 2 parchment, 3 Tarun's report, 4 Gilmak, 5 talisman, 6 Marapur
+				SilverHand = 47861, -- chest taken (os.time)
+				GoldenHand = 47862,
+				Message = 47863,
+				BronzeHand = 47864,
+			},
 		},
 		U13_10 = { -- update 13.10 - Reserved Storages 47901 - 47951
 			CradleOfMonsters = {

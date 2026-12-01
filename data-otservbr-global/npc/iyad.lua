@@ -83,7 +83,9 @@ addTravelKeyword("femor hills", "the Femor Hills", 60, Position(32536, 31837, 4)
 addTravelKeyword("hills", "the Femor Hills", 60, Position(32536, 31837, 4))
 addTravelKeyword("edron", "Edron", 60, Position(33193, 31784, 3))
 addTravelKeyword("issavi", "Issavi", 100, Position(33957, 31515, 0))
-addTravelKeyword("marapur", "Marapur", 70, Position(33805, 32767, 2))
+addTravelKeyword("marapur", "Marapur", 70, Position(33805, 32767, 2), function(player) -- FAMILY: Marapur only after Of Feathers and Flowers (TibiaWiki BR)
+	return Family.withinTheTides and FamilyTides and FamilyTides.stage(player) < 6
+end)
 
 -- Basic
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a licensed c...carpet pilot. I can {transport} you t...to a warm p...place." })

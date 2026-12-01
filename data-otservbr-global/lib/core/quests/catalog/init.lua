@@ -69,6 +69,7 @@ local questModules = {
 	"068_shadows_of_yalahar", -- FAMILY: Shadows of Yalahar Quest (Telas, the Golem Servant)
 	"069_a_pirates_death_to_me", -- FAMILY: A Pirate's Death to Me (Smaralda, the ghost ship)
 	"070_too_hot_to_handle", -- FAMILY: Too Hot to Handle (the crypt, the crystal shield, Warzone 7)
+	"071_within_the_tides", -- FAMILY: Within the Tides (Of Feathers and Flowers)
 }
 
 local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")

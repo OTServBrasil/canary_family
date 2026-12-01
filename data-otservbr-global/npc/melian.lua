@@ -66,6 +66,10 @@ addTravelKeyword("edron", "Edron", 60, Position(33193, 31784, 3))
 addTravelKeyword("kazordoon", "Kazordoon", 70, Position(32588, 31941, 0))
 addTravelKeyword("kazor", "Kazordoon", 70, Position(32588, 31941, 0))
 addTravelKeyword("issavi", "Issavi", 100, Position(33957, 31515, 0))
+-- FAMILY: Marapur only after Of Feathers and Flowers (TibiaWiki BR); the refusal answers first
+keywordHandler:addKeyword({ "marapur" }, StdModule.say, { npcHandler = npcHandler, text = "Never heard about a place like this." }, function(player)
+	return Family.withinTheTides and FamilyTides and FamilyTides.stage(player) < 6
+end)
 addTravelKeyword("marapur", "Marapur", 70, Position(33805, 32767, 2))
 
 -- Basic
