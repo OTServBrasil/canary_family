@@ -640,7 +640,9 @@ T.TALK.Tarisu = function(player, msg, topic)
 end
 
 T.TALK.Vrisaki = function(player, msg, topic)
-	if msg == "flower" then
+	if msg == "naga eggs" then
+		return T.vrisakiEggs(player)
+	elseif msg == "flower" then
 		return "Coral Vow is a very rare flower that grows only high up in the mountains. You have to search for it high above sea level."
 	elseif msg == "damselfly" then
 		return "We consider them as a kind of holy animals and good omens for lovers. They are very rare on this island but you can always find some at the fountain on the cliff at the southernmost part of the mountains across the bridge."
@@ -813,4 +815,268 @@ function T.describeObservatory(player)
 		return "You repaired the water wheel. Tell Udu."
 	end
 	return "Udu's observatory does not work. Something blocks the water-powered mechanisms in the cave beneath the rock spire."
+end
+
+-- Part 4: Mountainous Matters II (the stolen naga eggs) and the extras (TibiaWiki BR quest page and EN spoiler):
+--   * Saraki (BR 33722,32764,4) "mission": the asuri stole eggs, talk to Kaumudi (BR 33704,32765,7) "mission", who sends
+--     you to Vrisaki "naga eggs": she gives the icicle chisel. The parder fur (Parder loot), the canary feather (Candra's
+--     birdcage 33727,32822,4, after Star-Crossed Lovers) and an ice flower (the chisel on an ice cube; pretty, beautiful
+--     or marvelous, EN) go into the stony face next to her (33776,32733,2; BR messages). Vrisaki "naga eggs" again: the
+--     vision. The gemmed lotus brooch on the clinker wall of the sunken temple (33627,32775,9; EN 131.91|128.8 is the
+--     square in front of it), then the wall lets you in; the big stone (33627-33628,32769,9) hides the bag with naga
+--     eggs. Kaumudi: the Naga Nest. Saraki: Timira's story; "mission" again once Timira is redeemed (EN).
+--   * The naga boats (BR): after every mission, each boat takes you to the next landing clockwise.
+--   * Timira gives each fighter a naga basin the first time (EN: a guaranteed drop on the first kill).
+-- Ours: the in-between lines, the chisel's chances, the birdcage, wall, stone and boat messages, NPC looks.
+T.ITEM.parderFur = 39418
+T.ITEM.canaryFeather = 39571
+T.ITEM.iceCube = 7441
+T.ITEM.chisel = 39578
+T.ITEM.marvelousFlowers = 39579
+T.ITEM.beautifulFlowers = 39580
+T.ITEM.prettyFlower = 39581
+T.ITEM.punyFlower = 39582
+T.ITEM.eggBag = 39577
+T.ITEM.nagaNest = 39568
+T.ITEM.nagaBasin = 39755
+T.ITEM.stonyFace = 39549
+T.ITEM.birdcage = 39572
+T.ITEM.templeWall = 39574
+T.ITEM.boat = 39756
+
+T.STONY_FACE = Position(33776, 32733, 2)
+T.BIRDCAGE = Position(33727, 32822, 4)
+T.TEMPLE_WALL = Position(33627, 32775, 9)
+T.TEMPLE_OUTSIDE = Position(33627, 32776, 9)
+T.TEMPLE_INSIDE = Position(33627, 32774, 9)
+T.EGG_STONES = { Position(33627, 32769, 9), Position(33628, 32769, 9) }
+-- Boats (BR): the boat square and the pier it lands you on; each boat takes you to the next pier.
+T.BOATS = {
+	{ name = "Silvertides", boat = Position(33789, 32868, 7), pier = Position(33790, 32867, 7) },
+	{ name = "Fading Isles", boat = Position(33633, 32770, 7), pier = Position(33634, 32770, 7) },
+	{ name = "Naga Cemetery", boat = Position(33777, 32660, 7), pier = Position(33777, 32661, 7) },
+	{ name = "Emerald Gardens", boat = Position(33903, 32759, 7), pier = Position(33904, 32760, 7) },
+}
+-- The chisel (ours: the wikis give no chances): puny, pretty, beautiful, marvelous.
+T.CARVINGS = {
+	{ chance = 25, id = 39582, text = "You are carving a tiny flower sculpture out of the ice. It looks a bit puny, though." },
+	{ chance = 25, id = 39581, text = "You are carving a pretty flower sculpture out of the ice." },
+	{ chance = 25, id = 39580, text = "You are carving a beautiful flower sculpture out of the ice." },
+	{ chance = 25, id = 39579, text = "You are carving a marvelous flower sculpture out of the ice." },
+}
+-- Stony face offerings (BR messages).
+T.OFFERINGS = {
+	[39418] = { bit = 1, text = "You put the piece of parder fur into the stone face's mouth." },
+	[39571] = { bit = 2, text = "You put the canary feather into the stone face's mouth and its eyes begin to glow." },
+	[39581] = { bit = 4, text = "You put the ice flowers into the stone face's mouth." },
+	[39580] = { bit = 4, text = "You put the ice flowers into the stone face's mouth." },
+	[39579] = { bit = 4, text = "You put the ice flowers into the stone face's mouth." },
+}
+
+function T.complete(player)
+	return T.stage(player) >= 6 and T.coastal(player) >= 6 and T.get(player, "Lovers") >= 4 and T.get(player, "Udu") >= 5 and T.get(player, "Eggs") >= 8
+end
+
+T.TALK.Saraki = function(player, msg, topic)
+	if msg ~= "mission" then
+		return nil
+	end
+	local e = T.get(player, "Eggs")
+	if e == 0 then
+		T.set(player, "Eggs", 1)
+		return {
+			"I wanted to ask you for help with Timira. But something terrible happened, that has a higher priority right now. The asuri stole some of our eggs! Please help us to find and save them. ...",
+			"Talk to Kaumudi, the hatch-mother who was in charge of the eggs. I hope to the Moon Goddess that she knows more.",
+		}
+	elseif e < 6 then
+		return "Please help Kaumudi to find our stolen eggs. She is in the mountains, north-west of Moonfall."
+	elseif e == 6 then
+		T.set(player, "Eggs", 7)
+		return {
+			"You saved our stolen eggs! Our precious babies! I have no adequate words to express how happy we are! But there is still this other problem I told you about, right? Timira. ...",
+			"She is - or should I say was - a highly regarded philosopher and poet amongst the mountain folk and the coastal nagas alike. Yes, you heard me right. She is not a mountain naga and not a coast naga either. ...",
+			"She chose to feel dedicated to both of our kind. A brave decision but somehow it worked. Over the years she became an esteemed counsellor to coast and mountain folk alike. ...",
+			"Even raja Nilavarna and my humble self sought her advice which was always wise and long-sighted. She really helped to soothe the tensions between Moonfall and Silvertides. ...",
+			"And I fear, this is the exact reason for the misfortune that has befallen her. She ... changed. She suddenly became irascible and aggressive, and even her looks changed. ...",
+			"She developed more and more animalistic, even beastly aspects, quite like the nagas who defile the sunken temple these days. Therefore I'm sure that the asuri are behind it. ...",
+			"There is no other explanation for Timira's sudden change. Please, could you look after her and perhaps help her? Save her, maybe? She secluded herself in a cave underneath the Emerald Gardens.",
+		}
+	elseif e == 7 then
+		if T.get(player, "TimiraRedeemed") ~= 1 then
+			return "Please look after Timira. She secluded herself in a cave underneath the Emerald Gardens. Raja Nilavarna knows more about her."
+		end
+		T.set(player, "Eggs", 8)
+		return "You redeemed her! That's really good news for Moonfall and Silvertides alike. Now, Timira can once again further the relations of mountain folk and coast folk."
+	end
+	return "Moonfall will not forget what you did for us, two-leg. May Amati guide your ways."
+end
+
+T.TALK.Kaumudi = function(player, msg, topic)
+	if msg ~= "mission" then
+		return nil
+	end
+	local e = T.get(player, "Eggs")
+	if e == 0 then
+		return "I care for the eggs of Moonfall's nagas. It is a lot of work, two-leg."
+	elseif e == 1 then
+		T.set(player, "Eggs", 2)
+		return {
+			"The Moon Goddess be praised, the maharani sent help! Yes, it's true, some of our eggs were stolen. What kind of monster could do such a cruel thing? Well, I'm afraid, I know all too well: The asuri have them! ...",
+			"I'm quite sure about this. But unfortunately I have no idea where the eggs could be right now. Perhaps, the mountain spirits might help. You should talk to our shaman Vrisaki.",
+		}
+	elseif e < 5 then
+		return "Perhaps the mountain spirits might help. You should talk to our shaman Vrisaki."
+	elseif e == 5 then
+		if not player:removeItem(T.ITEM.eggBag, 1) then
+			return "Did you find our eggs? Please, bring them back to me!"
+		end
+		T.set(player, "Eggs", 6)
+		player:addItem(T.ITEM.nagaNest, 1)
+		return {
+			"You saved our precious babies! Thank you so much! I'm so happy I can't even ... But wait ... what's this? One of the nests began to hatch whilst in your care. Well, that will be ... interesting. ...",
+			"You have to know, naga hatchlings get imprinted on the first person they see after hatching from their eggs. In this case ... you. I'm afraid they won't accept anyone else anymore. ...",
+			"You are their hatch-mother now ... uhm, caretaker if you like. Please, take good care of our little ones, my friend.",
+		}
+	end
+	return "Please, take good care of our little ones, my friend."
+end
+
+function T.vrisakiEggs(player)
+	local e = T.get(player, "Eggs")
+	if e < 2 then
+		return "Naga eggs? Our hatch-mother Kaumudi cares for them. Talk to her or to the maharani if you want to know more."
+	elseif e == 2 then
+		T.set(player, "Eggs", 3)
+		player:addItem(T.ITEM.chisel, 1)
+		return {
+			"The mountain spirits could know where the eggs are. But the asuri are powerful and even the spirits are cautious if it comes to those demons. We need something to strengthen the spirits so that they must not fear to spy on the asuri. ...",
+			"Bring the fur of a parder as a sign of protection against the frostflower asuri's cold. Bring the glowing feather of a dawn canary as a sign of protection against the midnight asuri's darkness. ...",
+			"And finally, you have to carve a flower sculpture out of an ice cube as a sign of resistance against the dawnfire asuri's flames. You can create such a delicate sculpture only with an icicle chisle, though. ...",
+			"Here, take mine. With the spirits' help I can craft myself another one.",
+		}
+	elseif e == 3 then
+		if not T.has(player, T.ITEM.chisel) then
+			player:addItem(T.ITEM.chisel, 1)
+			return "You lost the icicle chisel? Here, take another one. Give the fur, the feather and the ice flower to the stony face next to me."
+		end
+		return "Give the fur of a parder, the feather of a dawn canary and a flower carved out of an ice cube to the stony face next to me."
+	end
+	if e == 4 then
+		T.set(player, "Eggs", 5)
+	end
+	return "The mountain spirits are powerful enough now. Wait ... let me focus ... Yes, they are sending me a vision. The stolen eggs are in a secret room deep down in the sunken temple of the Moon Goddess."
+end
+
+function T.describeEggs(player)
+	local e = T.get(player, "Eggs")
+	if e >= 8 then
+		return "You saved the stolen naga eggs and Timira. Moonfall and Silvertides are grateful. The naga boats take you around Marapur."
+	elseif e == 7 then
+		return "Saraki asked you to look after Timira, who secluded herself in a cave underneath the Emerald Gardens. Once she is redeemed, tell Saraki."
+	elseif e == 6 then
+		return "You brought the eggs back to Kaumudi and became the caretaker of a naga nest. Report to Saraki."
+	elseif e == 5 then
+		return "The stolen eggs are in a secret room deep down in the sunken temple of the Moon Goddess. The gemmed lotus brooch may open it. Bring the eggs to Kaumudi."
+	elseif e == 4 then
+		return "The mountain spirits are strengthened. Talk to Vrisaki about the naga eggs."
+	elseif e == 3 then
+		return string.format("Strengthen the mountain spirits: put the fur of a parder (%s), a canary feather (%s) and an ice flower carved with the icicle chisel (%s) into the stony face next to Vrisaki.", hasBit(player, "EggOffers", 1) and "done" or "open", hasBit(player, "EggOffers", 2) and "done" or "open", hasBit(player, "EggOffers", 4) and "done" or "open")
+	elseif e == 2 then
+		return "Kaumudi has no idea where the eggs are. Ask the shaman Vrisaki about the naga eggs."
+	end
+	return "The asuri stole some of Moonfall's eggs. Talk to Kaumudi, the hatch-mother."
+end
+
+-- Saraki's other words (TibiaWiki BR transcript).
+T.SARAKI_LORE = {
+	{ "job", "I'm the mountain nagas' maharani. You would call it queen, I guess." },
+	{ "name", "My name is Saraki." },
+	{ "asuri", {
+		"The asuri once lived in Marapur, but were expelled and banished from there. Since then they have been trying to return several times. Sometimes a few of them succeed, but they are usually quickly driven away by our warriors and shamans. ...",
+		"At the moment they apparently try to wreak havoc from the shadows by influencing nagas with dark magic so that they become increasingly animalistic and attack their fellows.",
+	} },
+	{ "son", "His name is Nihaka. A good child, really, but he has some crazy ideas lately." },
+	{ "crazy", {
+		"He's in love. Of course he is, he's a young man and it is quite normal for him to look for a mate. But it's Candra, a young coastal woman, he lost his heart to. ...",
+		"Don't get me wrong: I have nothing against this young woman and highly respect her father Nilavarna. But a mountain naga and a coastal naga - that's perhaps not the best idea. ...",
+		"Besides, he even talked about marriage! That's really the crazy idea of a lovestruck child. You have to know, two-leg, that nagas don't form families in the same way that you usually do.",
+	} },
+	{ "coast", {
+		"The coastal nagas live in Silvertides and on the surroundings isles. At the beginning of the period we call 'the Rising', they still made great efforts to push the water back and keep it away from the island. ...",
+		"In the meantime, however, they have accepted that the water and the land coalesce more and more. They regard it as a part of their lives and even a part of themselves. ...",
+		"Their connection to water and the sea is incomparably stronger than ours here in Moonfall. Their buildings are now either submerged completely or rise out of the water only partially. ...",
+		"Nevertheless, these buildings are often still used, and the coastal nagas travel back and forth between them on small boats. There are also paths laid across the water, often made of large lily pads. ...",
+		"They are floating on the waves easily and at the same time they are stable enough for a naga to glide over them as if on solid ground.",
+	} },
+	{ "families", {
+		"Female nagas lay eggs, but they do not take care of them themselves. Instead, they give them to larger nests for breeding. There, brood helpers take care of the eggs and also of the small nagas when they hatch. ...",
+		"Our hatchlings become independent quite quickly and reach the stage of a somewhat six-year-old human child after only one year. Then they are sent back to their parents, who take care of their education. ...",
+		"Or to one of the parents in case they are no longer in a relationship. Which happens quite often, because we rarely form longer, monogamous relationships. Hence my displeasure about my son's thoughts about a marriage. ...",
+		"The crazy idea of two adolescents - and with someone from the other culture at that. On the other hand ... Hm, such a union could indeed strengthen the cohesion of the nagas as a whole again. ...",
+		"I guess, if our shaman Vrisaki would give her blessing I would consent to this marriage. Feel free to talk about it with my son, that will do no harm, I guess.",
+	} },
+	{ "silvertides", "Silvertides is the city of the coast folk. You can find it in the south of Marapur, on one of the larger islands." },
+	{ "moonfall", "This is our city here in the Stardance Mountains. We built it thousands of years ago. It got its name after a story which is very well kown amongst the nagas." },
+	{ "stardance", "A rather poetic name, yes. And with good reason. Of course, there is a story behind it." },
+	{ "story", {
+		"Since the beginning of our existence, we nagas have worshipped the moon goddess Amati. She always stood high in the sky, looking down on us benevolently and lighting up the nights. ...",
+		"Although we love the warmth of the suns, it is the moon that moves the sea, creating the tides. That can charge solid water with energy. That strengthens our magical powers. We think of the moon as a queen and the stars as her many maids. ...",
+		"But once, in her wanderings across the night sky, Amati took a misstep and fell. She plummeted down, right above Marapur and landed in the Stardance Mountains. Hurt and alone, she didn't know how to get back up into the sky. ...",
+		"And the stars missed her bitterly. Moon and stars shed many tears and mourned many nights - dark nights, without Amati's light in the sky. But then the stars decided to do something they had never done before: ...",
+		"They descended from the sky and surrounded the fallen moon. Here, in these mountains, they began a magical dance. And lo and behold, Amati was healed and, with the help of the stars, was able to rise into the sky again. ...",
+		"This is why the mountains in the centre of Marapur are called the Stardance Mountains and our city Moonfall. For it was at this very spot that Amati had fallen.",
+	} },
+	{ "rising", {
+		"That's what we call it, yes. The rising of the sea level and the flooding of Marapur began centuries ago. But it progresses very slowly, so we are not forced to flee. ...",
+		"The coast folk down there in Silvertides have strongly integrated the Rising into their culture and way of life. The so-called coastal nagas adapt to living with the water and take advantage of its benefits instead of resisting it. ...",
+		"We, the mountain nagas, live in the Stardance Mountains that have not yet been affected by the Rising. Because of this, there are some cultural differences, for example in terms of religious customs, diet and lifestyle.",
+	} },
+	{ "turtle", {
+		"The two-headed turtle has its name for a rather obvious reason: it has two heads. But otherwise it is a common, albeit very large, reptile. It is aquatic and lives mainly in the large reefs around and beneath Marapur. ...",
+		"Although it feeds mainly on plants and fish, it can become aggressive and dangerous if you intrude on its territory.",
+	} },
+	{ "moa", {
+		"Moas are large birds with a striking, colourful plumage. Because of their strong legs, with which they can move quickly on land, you might think that moas are incapable of flight. ...",
+		"In fact, however, they are good flyers and prefer to build their nests in the high mountainous areas of Marapur.",
+	} },
+	{ "parder", {
+		"The parder is a wild cat living here in Marapur. Its fur is of a dark ochreous ground-color, obliterated by a dark-brown blotched pattern on legs and flanks. A dark stripe also runs from the head across the neck and back. ...",
+		"Be careful, two-leg: Parders prey on humanoid bipeds.",
+	} },
+	{ "makara", "Makara are native to the waters of Marapur. They look like a cross between a hippopotamus and a seahorse, but are clearly comparable to the former in size. Many two-legs call it a quite unusual creature, as I heard." },
+	{ "foam stalker", {
+		"Foam stalkers are elemental water creatures. Here on Marapur they emerge from the spray of waterfalls cascading down from the mountains. ...",
+		"Since they cannot survive on land for long, they quickly retreat below sea level after their emergence and thus populate the reef caves beneath and around Marapur.",
+	} },
+	{ "amra", "If you want to send a letter or parcel to someone, ask Amra at the post office here in Moonfall." },
+	{ "asphota", "Asphota sells tools at the market of Silvertides." },
+	{ "candra", "She is the daughter of Nilavarna, the coastal nagas' raja. A very pretty girl and also polite and well educated. So yes, I can understand my son's feelings. But she is a coastal naga, after all, so I really don't know ..." },
+	{ "dhira", "I'm not quite sure, but I guess he is one of the coastal nagas' beaver keepers." },
+	{ "giri", "If you want to sell some gems, Giri is the one you should ask. You can find him at the market here in Moonfall." },
+	{ "haani", "She is a young two-leg from Issavi and is selling two-leg friendly furniture at the market here in Moonfall." },
+	{ "isika", "Isika sells ammunition at the market of Silvertides." },
+	{ "kaumudi", "Kaumudi is one of our hatch-mothers. That means she cares for the eggs of all of Moonfall's nagas. You have to know, two-leg, that nagas don't form families in the same way that you usually do." },
+	{ "nihaka", "Yes, that's my son you are talking about. A good child, really, but he has some crazy ideas lately." },
+	{ "nilavarna", "He is the raja of the coast folk. You would call him a king, I guess. A kind and patient man who takes his responsibilities very seriously. Despite our cultural differences I always appreciate his prudence." },
+	{ "nipuna", "Nipuna is selling wands and runes at the market of Silvertides." },
+	{ "sessek", "He is Sissek's brother and arrived together with him from Zao, a long time ago. He runs the tavern in the House of Rest and Wisdom here in Moonfall." },
+	{ "sissek", "He is a two-leg but a different kind of biped than you are. Scaly all over, like our lower bodies. He came here from Zao a long time ago. Until then we didn't know what a bank was. But he established one here in Moonfall." },
+	{ "sundara", "She is a gifted alchemist and is selling potions at the market here in Moonfall." },
+	{ "tarisu", "He is the coast folk's shaman. He is a powerful wave shaper and one of the wisest tide sages, according to what I have heard." },
+	{ "timira", "Timira is a very well known sage and philosopher amongst my people. But I'm afraid, I can't talk about her at the moment. It's a rather unfortunate story but one I can't discuss with everyone, I'm sorry." },
+	{ "udu", "She is our astronomer and has a laboratory slightly away from the city. She has vast knowledge about the night sky and the star constellations." },
+	{ "vrisaki", "She is our shaman. You can find her high up above Moonfall in the sanctum of the mountain spirits. Her wise advice is always guiding us safely through all imponderables." },
+	{ "ziyad", "He has a magic carpet with which he can fly through the air. If you ask him, he might be able to fly you to other islands or continents." },
+}
+
+function T.sarakiLore(message)
+	if MsgContains(message, "time") then
+		return "It is exactly " .. getFormattedWorldTime() .. "."
+	end
+	for _, e in ipairs(T.SARAKI_LORE) do
+		if MsgContains(message, e[1]) then
+			return e[2]
+		end
+	end
+	return nil
 end

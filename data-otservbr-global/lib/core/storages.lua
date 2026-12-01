@@ -3193,6 +3193,8 @@ Storage = {
 				KusumaKilled = 47875,
 				Charts = 47876, -- bits: 1 turtle, 2 crab, 4 rose
 				Flags = 47877, -- bits: 1 damselflies found dead, 2 pond melted, 4 wheel slowed, 8 kit given
+				Eggs = 47878, -- Mountainous Matters II: 1 Saraki, 2 Kaumudi, 3 Vrisaki's chisel, 4 spirits strengthened, 5 vision, 6 eggs returned, 7 Saraki's Timira, 8 done
+				EggOffers = 47879, -- bits: 1 parder fur, 2 canary feather, 4 ice flowers
 			},
 		},
 		U13_10 = { -- update 13.10 - Reserved Storages 47901 - 47951

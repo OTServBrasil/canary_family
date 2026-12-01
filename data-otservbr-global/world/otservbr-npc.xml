@@ -383,7 +383,7 @@
 		<npc name="Zaidal" x="0" y="0" z="5" spawntime="60" />
 	</npc>
 	<npc centerx="33794" centery="32756" centerz="5" radius="1">
-		<npc name="Sessek" x="0" y="0" z="5" spawntime="60" />
+		<npc name="Sissek" x="0" y="0" z="5" spawntime="60" />
 	</npc>
 	<npc centerx="33800" centery="32756" centerz="5" radius="1">
 		<npc name="Amra" x="0" y="0" z="5" spawntime="60" />
@@ -2168,6 +2168,15 @@
 	</npc>
 	<npc centerx="33721" centery="32769" centerz="3" radius="0">
 		<npc name="Nihaka" x="0" y="0" z="3" spawntime="60" />
+	</npc>
+	<npc centerx="33722" centery="32764" centerz="4" radius="0">
+		<npc name="Saraki" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33704" centery="32765" centerz="7" radius="0">
+		<npc name="Kaumudi" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="33811" centery="32850" centerz="7" radius="0">
+		<npc name="Jata" x="0" y="0" z="7" spawntime="60" />
 	</npc>
 	<npc centerx="32670" centery="32730" centerz="7" radius="1">
 		<npc name="Angus" x="0" y="0" z="7" spawntime="60" />

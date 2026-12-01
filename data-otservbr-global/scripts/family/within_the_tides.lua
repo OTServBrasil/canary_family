@@ -519,14 +519,25 @@ reef:register()
 
 -- Timira the Many-Headed redeemed: every fighter on that step, and the philosopher appears for a minute.
 local timira = CreatureEvent("FamilyTidesTimiraDeath")
-function timira.onDeath(creature)
+function timira.onDeath(creature, corpse)
 	if not enabled() then
 		return true
 	end
+	local basins = 0
 	for pid, _ in pairs(creature:getDamageMap()) do
 		local player = Player(pid)
 		if player and T.coastal(player) >= 5 then
 			T.set(player, "TimiraRedeemed", 1)
+		end
+		-- EN: a naga basin is a guaranteed drop the first time a character defeats her.
+		if player and player:kv():scoped("family-tides"):get("naga-basin") ~= 1 then
+			player:kv():scoped("family-tides"):set("naga-basin", 1)
+			basins = basins + 1
+		end
+	end
+	if basins > 0 and corpse and corpse.isContainer and corpse:isContainer() then
+		for _ = 1, basins do
+			corpse:addItem(T.ITEM.nagaBasin, 1)
 		end
 	end
 	local npc = Game.createNpc("Timira", T.TIMIRA_NPC_POS, false, true)
@@ -1043,3 +1054,175 @@ function broochChest.onUse(player, item, fromPosition, target, toPosition, isHot
 end
 broochChest:position(T.KUSUMA_CHEST)
 broochChest:register()
+
+-- Part 4: Mountainous Matters II (the stolen naga eggs), the naga boats, Timira's naga basin.
+
+-- The icicle chisel on an ice cube (EN/BR messages; chances ours).
+local chisel = Action()
+function chisel.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not target or type(target) ~= "userdata" or not target.isItem or not target:isItem() or target:getId() ~= T.ITEM.iceCube then
+		return false
+	end
+	local roll, sum = math.random(100), 0
+	for _, c in ipairs(T.CARVINGS) do
+		sum = sum + c.chance
+		if roll <= sum then
+			target:remove(1)
+			player:addItem(c.id, 1)
+			msg(player, c.text)
+			return true
+		end
+	end
+	return true
+end
+chisel:id(T.ITEM.chisel)
+chisel:register()
+
+-- Candra's birdcage: the dawn canary's feather (EN/BR: after Star-Crossed Lovers; the messages ours).
+local cage = Action()
+function cage.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.get(player, "Lovers") < 4 or T.get(player, "Eggs") ~= 3 or T.hasBit(player, "EggOffers", 2) or T.has(player, T.ITEM.canaryFeather) then
+		msg(player, "A dawn canary sings in the birdcage. It belongs to princess Candra.")
+		return true
+	end
+	player:addItem(T.ITEM.canaryFeather, 1)
+	item:getPosition():sendMagicEffect(CONST_ME_YELLOWENERGY)
+	msg(player, "Candra lets you take a glowing feather the dawn canary has shed.")
+	return true
+end
+cage:position(T.BIRDCAGE)
+cage:register()
+
+-- The stony face next to Vrisaki takes the three offerings (BR messages).
+local function offer(player, item)
+	if not enabled() or T.get(player, "Eggs") ~= 3 then
+		return false
+	end
+	local id = item:getId()
+	if id == T.ITEM.punyFlower then
+		msg(player, "This flower is too puny to please the mountain spirits.")
+		return true
+	end
+	local o = T.OFFERINGS[id]
+	if not o then
+		return false
+	end
+	if T.hasBit(player, "EggOffers", o.bit) then
+		msg(player, "The stony face already received this offering.")
+		return true
+	end
+	item:remove(1)
+	T.setBit(player, "EggOffers", o.bit)
+	T.STONY_FACE:sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	msg(player, o.text)
+	if T.get(player, "EggOffers") == 7 then
+		T.set(player, "Eggs", 4)
+	end
+	return true
+end
+for id, _ in pairs({ [T.ITEM.parderFur] = true, [T.ITEM.canaryFeather] = true, [T.ITEM.punyFlower] = true, [T.ITEM.prettyFlower] = true, [T.ITEM.beautifulFlowers] = true, [T.ITEM.marvelousFlowers] = true }) do
+	local a = Action()
+	function a.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+		if not target or not toPosition or toPosition ~= T.STONY_FACE then
+			return false
+		end
+		return offer(player, item)
+	end
+	a:id(id)
+	a:register()
+end
+
+-- The sunken temple's secret room: the brooch on the clinker wall, then the wall lets you in (EN); the big stone
+-- hides the eggs (BR/EN; messages ours).
+local function wallKv(player)
+	return player:kv():scoped("family-tides")
+end
+
+local broochUse = Action()
+function broochUse.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not toPosition or toPosition ~= T.TEMPLE_WALL then
+		return false
+	end
+	if T.get(player, "Eggs") < 5 then
+		msg(player, "Nothing happens.")
+		return true
+	end
+	wallKv(player):set("temple-wall", 1)
+	T.TEMPLE_WALL:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	msg(player, "The brooch fits into a lotus-shaped hollow in the wall. Something clicks inside the stone.")
+	return true
+end
+broochUse:id(T.ITEM.brooch)
+broochUse:register()
+
+local wall = Action()
+function wall.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if player:getPosition().y < T.TEMPLE_WALL.y then
+		player:teleportTo(T.TEMPLE_OUTSIDE)
+		T.TEMPLE_OUTSIDE:sendMagicEffect(CONST_ME_TELEPORT)
+		return true
+	end
+	if wallKv(player):get("temple-wall") ~= 1 then
+		msg(player, "There is a lotus-shaped hollow in this wall.")
+		return true
+	end
+	player:teleportTo(T.TEMPLE_INSIDE)
+	T.TEMPLE_INSIDE:sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+wall:position(T.TEMPLE_WALL)
+wall:register()
+
+local eggStone = Action()
+function eggStone.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.get(player, "Eggs") ~= 5 or T.has(player, T.ITEM.eggBag) then
+		msg(player, "There is nothing under the stone.")
+		return true
+	end
+	player:addItem(T.ITEM.eggBag, 1)
+	msg(player, "You find a bag with naga eggs hidden behind the big stone.")
+	return true
+end
+for _, p in ipairs(T.EGG_STONES) do
+	eggStone:position(p)
+end
+eggStone:register()
+
+-- The naga boats (BR): after the whole quest, each boat takes you to the next landing, clockwise.
+local boat = Action()
+function boat.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	local here
+	for i, b in ipairs(T.BOATS) do
+		if item:getPosition() == b.boat then
+			here = i
+		end
+	end
+	if not here then
+		return false
+	end
+	if not T.complete(player) then
+		msg(player, "Only those who helped both the coast folk and the mountain folk may use the naga boats.")
+		return true
+	end
+	local nextBoat = T.BOATS[here % #T.BOATS + 1]
+	player:teleportTo(nextBoat.pier)
+	nextBoat.pier:sendMagicEffect(CONST_ME_WATERSPLASH)
+	msg(player, "The naga boat takes you to " .. nextBoat.name .. ".")
+	return true
+end
+for _, b in ipairs(T.BOATS) do
+	boat:position(b.boat)
+end
+boat:register()
