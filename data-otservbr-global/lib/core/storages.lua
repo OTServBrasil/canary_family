@@ -3184,6 +3184,15 @@ Storage = {
 				CoastalKills = 47866,
 				TimiraRedeemed = 47867,
 				MoonMint = 47868, -- plant used (os.time)
+				Lovers = 47869, -- Star-Crossed Lovers: 1 Candra asked, 3 Kusuma, 4 done
+				Tarisu = 47870, -- 1 asked about the wedding, 2 omens named
+				Vrisaki = 47871, -- 1 asked about the wedding, 2 omens named
+				Udu = 47872, -- 1 access, 2 wheel repaired, 3 lens asked, 4 chart given, 5 chart complete
+				CandraOmens = 47873, -- bits: 1 blessed water, 2 moonshine pearl
+				NihakaOmens = 47874, -- bits: 1 coral vow flower, 2 damselfly
+				KusumaKilled = 47875,
+				Charts = 47876, -- bits: 1 turtle, 2 crab, 4 rose
+				Flags = 47877, -- bits: 1 damselflies found dead, 2 pond melted, 4 wheel slowed, 8 kit given
 			},
 		},
 		U13_10 = { -- update 13.10 - Reserved Storages 47901 - 47951

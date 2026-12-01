@@ -166,7 +166,7 @@ function T.has(player, itemId)
 	if player:getItemCount(itemId) > 0 then
 		return true
 	end
-	for slot = CONST_SLOT_FIRST, CONST_SLOT_LAST do
+	for slot = CONST_SLOT_FIRST or 1, CONST_SLOT_LAST or 10 do
 		local item = player:getSlotItem(slot)
 		if item and item:getId() == itemId then
 			return true
@@ -435,4 +435,382 @@ function T.describeCoastal(player)
 		return "Dhira needs moon mint from the Fading Isles and a coral branch from the foam stalkers of the Great Pearl Fan Reef. Grind the coral in the mortar and brew the cure in the refiner of magic of the Silvertides laboratory."
 	end
 	return "Raja Nilavarna of Silvertides asked you to help with the sick giant beavers. Their keeper Dhira knows more."
+end
+
+-- Part 3 (2026-12-01): Star-Crossed Lovers and the observatory (Mountainous Matters I).
+--   * Candra (BR 33729,32828,4) "mission", "yes": talk to Tarisu (BR 33799,32860,6) and Vrisaki (BR 33780,32734,2).
+--     Tarisu sends you to Dhira first (Coastal Concerns), Vrisaki to Udu (BR 33849,32788,2) first; once the cure is
+--     given / the observatory works, they name the omens (EN transcripts).
+--   * Udu "mission", "yes": her sealed door (33847,32785,4) opens; down by the water wheel (33842,32787,7) the lever
+--     north of it slows the wheel, a hammer repairs it (BR messages); the lens from the moa nest (33716,32777,2, BR);
+--     the celestial chart at night at the three spots (EN/BR messages; within 2 squares, ours).
+--   * The omens: blessed water (the pile of dry wood 33810,32760,6 gives a splint, the brightly burning flames
+--     33823,32777,6 light it, it melts the frozen pond 33789-33790,32670-32671,7, then the pond gives the water),
+--     the moonshine pearl (the large seashell 33889,32735,8 under the Emerald Gardens vortex; again after a minute, EN;
+--     the shimmering pearl of the temple seashell 33654,32762,8 only during the mission, EN), the coral vow flower
+--     (the Venerable Foam Stalker's spume next to the burnt flower 33738,32680,5) and a living damselfly (Nihaka
+--     "damselfly" gives the kit; the dead damselflies at the big naga statue 33703,32805,5; a juice squeezer on a
+--     mango, the flask on a honeycomb, the honeyed juice on the statue's water brings damselflies; the kit on one).
+--     Candra takes the water and the pearl, Nihaka (BR 33721,32769,3) the flower and the damselfly; the second of
+--     them tells of Kusuma (BR lines, both orders).
+--   * Kusuma: the sealed door 33717,32767,5 opens after that; the energy vein 33711,32771,5 takes you into her room
+--     (33711,32778,5) where she appears; the vein 33709,32777,5 takes you out (ours); the chest 33712,32777,5 holds
+--     the gemmed lotus brooch. Candra or Nihaka: the Lilypad Backpack and Wedding Planner (BR/EN).
+-- Ours: the in-between lines, door, lever and pond messages, the damselflies' number and minute, the flower's minute,
+-- the chart's 2 squares, the NPC looks, Kusuma's 20 h wait by our boss rule, the vein out.
+T.ITEM.glassLens = 39241
+T.ITEM.chart = 39136
+T.ITEM.splint = 39144
+T.ITEM.burningSplint = 39137
+T.ITEM.blessedWater = 39145
+T.ITEM.moonshinePearl = 39134
+T.ITEM.shimmeringPearl = 39135
+T.ITEM.spume = 39240
+T.ITEM.vowFlower = 39141
+T.ITEM.vowFlowerPlant = 39140
+T.ITEM.burntVowFlower = 39239
+T.ITEM.kitEmpty = 4863
+T.ITEM.kitDamselfly = 39340
+T.ITEM.mango = 5096
+T.ITEM.mangoJuice = 39338
+T.ITEM.honeyJuice = 39339
+T.ITEM.honeycomb = 5902
+T.ITEM.hammer = 3460
+T.ITEM.brooch = 39573
+T.ITEM.lilypadBackpack = 39754
+T.ITEM.woodPile = 39143
+T.ITEM.flames = 39138
+T.ITEM.waterWheel = 39542
+T.ITEM.wheelLever = 39512
+T.FROZEN_POND = { 39123, 39124, 39125, 39126 }
+T.SEASHELL_MOON = { full = 39128, empty = 39127 }
+T.SEASHELL_SHIMMER = { full = 39130, empty = 39129 }
+T.UDU_DOOR = Position(33847, 32785, 4)
+T.KUSUMA_DOOR = Position(33717, 32767, 5)
+T.KUSUMA_VEIN_IN = Position(33711, 32771, 5)
+T.KUSUMA_VEIN_OUT = Position(33709, 32777, 5)
+T.KUSUMA_ROOM_FROM = Position(33709, 32777, 5)
+T.KUSUMA_ROOM_TO = Position(33715, 32779, 5)
+T.KUSUMA_LAND = Position(33711, 32778, 5)
+T.KUSUMA_SPAWN = Position(33714, 32778, 5)
+T.KUSUMA_OUT = Position(33711, 32772, 5)
+T.KUSUMA_CHEST = Position(33712, 32777, 5)
+T.LENS_NEST = Position(33716, 32777, 2)
+T.STATUE_FROM = Position(33700, 32801, 5)
+T.STATUE_TO = Position(33706, 32807, 5)
+T.CHART_SPOTS = {
+	{ bit = 1, pos = Position(33716, 32677, 5), text = "You chart the Turtle constellation: Eight stars that form the shape of a two-headed turtle just over the Northern horizon." },
+	{ bit = 2, pos = Position(33876, 32818, 6), text = "You chart the Southern Crab constellation: Sixteen bright stars that form a crab appear low on the Southern horizon." },
+	{ bit = 4, pos = Position(33747, 32786, 2), text = "You chart the Smaller Rose constellation: Ten dim stars, rising from the Western horizon, form the shape of a rose." },
+}
+
+local function hasBit(player, key, bit)
+	return math.floor(T.get(player, key) / bit) % 2 == 1
+end
+T.hasBit = hasBit
+
+function T.setBit(player, key, bit)
+	if not hasBit(player, key, bit) then
+		T.set(player, key, T.get(player, key) + bit)
+	end
+end
+
+function T.isNight()
+	return getTibiaTimerDayOrNight and getTibiaTimerDayOrNight() == "night"
+end
+
+local function kusumaReport(player)
+	if T.get(player, "KusumaKilled") >= 1 then
+		T.set(player, "Lovers", 4)
+		player:addItem(T.ITEM.lilypadBackpack, 1)
+		player:addAchievement("Wedding Planner")
+		return true
+	end
+	return false
+end
+
+-- Each NPC: talk(player, message, topic) -> lines (string or table) or nil, next topic.
+T.TALK = {}
+
+T.TALK.Candra = function(player, msg, topic)
+	local l = T.get(player, "Lovers")
+	if topic == "help" then
+		if msg == "yes" then
+			T.set(player, "Lovers", 1)
+			return "Thank you! Perhaps a stranger can accomplish something we can't. I guess you should talk to our shaman Tarisu. His word carries weight in this matter. He might know what to do to convince my father."
+		end
+		return "Oh. I understand."
+	end
+	if msg == "nihaka" then
+		return "He is wonderful! Brave, handsome and always kind and understanding. A true prince, I tell you. I'm sure that I want be with him forever, really."
+	elseif msg == "pearl" then
+		return {
+			"There ist a special clam, the moonshine shell. It is unique and exists only once in the waters around this island. You can find it in an old temple, that sunk below sea level long ago. ...",
+			"We still consider it a sacred site and the moonshine shell rests in there, in a secret chamber. Inside the clam you will find the moonshine pearl.",
+		}
+	elseif msg ~= "mission" then
+		return nil
+	end
+	if l == 0 then
+		return {
+			"You know, in fact there is something ... It is a very personal matter, but I'm really desperate, so I will tell you about it. I'm in love with Nihaka. The problem is, he's not one of the coast folk, but he is a mountain naga. ...",
+			"The fact that his mother is the mountain nagas' maharani doesn't help, of course. Neither that my father is our raja. We want to marry but our parents are not happy about it. ...",
+			"We need their approval but they won't listen to us. Would you help us?",
+		}, "help"
+	elseif l == 3 then
+		if kusumaReport(player) then
+			return {
+				"You succeeded! You defeated Kusuma and convinced our parents by finding our omens. Now I can marry Nihaka and I'm sure that both of our people will benefit from this wedding, too. Thank you so much! You will get an invitation, promised! ...",
+				"And please take this as a small sign of our gratitude.",
+			}
+		end
+		return "Please, find Kusuma and get her out of the way. I'm sure she hides in a cave somewhere in the mountains."
+	elseif l >= 4 then
+		return "Thank you again! The wedding preparations are in full swing."
+	end
+	if T.get(player, "Tarisu") < 2 then
+		return "Please talk to our shaman Tarisu. He might know what to do to convince my father."
+	end
+	-- Candra's omens: the blessed water and the moonshine pearl
+	local gave = false
+	if not hasBit(player, "CandraOmens", 1) and player:removeItem(T.ITEM.blessedWater, 1) then
+		T.setBit(player, "CandraOmens", 1)
+		gave = true
+	end
+	if not hasBit(player, "CandraOmens", 2) and player:removeItem(T.ITEM.moonshinePearl, 1) then
+		T.setBit(player, "CandraOmens", 2)
+		gave = true
+	end
+	local mine = T.get(player, "CandraOmens") == 3
+	local his = T.get(player, "NihakaOmens") == 3
+	if mine and gave then
+		if his then
+			T.set(player, "Lovers", 3)
+			return {
+				"The moonshine pearl and the holy water! You found them. Thank you so much! But there is is one last thing. I wondered why all those problems with our omens showed up right now and at the same time. ...",
+				"Someone activley tried to sabotage our marriage, there is no other explanation. But nobody knew about all of this save you, Nihaka and me, our shamans, our parents ... and a friend of mine. Her name is Kusuma. ...",
+				"I made some inquiries and found out that ... It hurts so much but Kusuma isn't a friend and she's not even a naga. She's a disguised asura and betrayed my confidence to gain information about our wedding plans. ...",
+				"Please, find her and get her out of the way. I'm sure she hides in a cave somewhere in the mountains.",
+			}
+		end
+		return "The moonshine pearl and the holy water! You found them. Thank you so much! Please, find Nihaka's omens as well."
+	elseif mine then
+		return "You already brought my omens. Please, find Nihaka's omens as well."
+	elseif hasBit(player, "CandraOmens", 1) and not hasBit(player, "CandraOmens", 2) then
+		return "Yes, this ist the holy water! I hope you will find the pearl as well."
+	elseif hasBit(player, "CandraOmens", 2) then
+		return "The moonshine pearl! I hope you will find the holy water as well."
+	end
+	return "Please bring me a vial of holy water from the pond on our cemetery island and a moonshine pearl."
+end
+
+T.TALK.Tarisu = function(player, msg, topic)
+	if msg == "water" then
+		return "There is a blessed pond from which you have to take the water. You will find it on a small island in the north, a silent and holy place where we lay to rest our departed."
+	elseif msg == "pearl" then
+		return {
+			"There is a special clam, the moonshine shell. It is unique and exists only once in the waters around this island. You can find it in an old temple, that sunk below sea level long ago. ...",
+			"We still consider it a sacred site and the moonshine shell rests in there, in a secret chamber. Inside the clam you will find the moonshine pearl.",
+		}
+	elseif msg ~= "mission" then
+		return nil
+	end
+	if T.get(player, "Lovers") < 1 then
+		return "The tides are calm. I have nothing to ask of you."
+	end
+	local t = T.get(player, "Tarisu")
+	if t == 0 then
+		T.set(player, "Tarisu", 1)
+		return {
+			"I know the raja is quite doubtful concerning his daughter's romantic choices. But in fact, I believe both of our people could benefit from this wedding: the coast folk as well as the mountain nagas. Alright, I will help Candra. ...",
+			"But first I need your help as well. Some of our beavers are sick and need a cure. Please talk to their keeper Dhira, he can tell you more about the cure needed. ...",
+			"And perhaps you should also talk to Vrisaki, the mountain nagas' shaman. She also might have a word in this.",
+		}
+	elseif t == 1 then
+		if T.coastal(player) < 3 then
+			return "Please help Dhira with the cure for our beavers first."
+		end
+		T.set(player, "Tarisu", 2)
+		return {
+			"Thank you for your help with the beavers. Dhira told me that they are already recovering. Now, listen. Candra needs to prove that this marriage is not ill-fated. She has to present two things that we consider good omens for a wedding: ...",
+			"a vial of holy water from the pond on our cemetary island and a moonshine pearl.",
+		}
+	end
+	return "Candra needs a vial of holy water from the pond on our cemetery island and a moonshine pearl."
+end
+
+T.TALK.Vrisaki = function(player, msg, topic)
+	if msg == "flower" then
+		return "Coral Vow is a very rare flower that grows only high up in the mountains. You have to search for it high above sea level."
+	elseif msg == "damselfly" then
+		return "We consider them as a kind of holy animals and good omens for lovers. They are very rare on this island but you can always find some at the fountain on the cliff at the southernmost part of the mountains across the bridge."
+	elseif msg ~= "mission" then
+		return nil
+	end
+	local v = T.get(player, "Vrisaki")
+	if T.get(player, "Lovers") < 1 then
+		return "May the mountain spirits protect and guide you."
+	elseif v == 0 then
+		T.set(player, "Vrisaki", 1)
+		return {
+			"I know the maharani is quite doubtful concerning her son's romantic choices. But in fact, I believe both of our people could benefit from this wedding: the mountain folk as well as the coast nagas. Alright, I will help Nihaka. ...",
+			"But first I need your help as well. We mountain nagas operate a highly developed observatory. But something seems to be broken. Please talk to my sister Udu, our astronomer. She can tell you what's wrong with the observatory. ...",
+			"And perhaps you should also talk to Tarisu, the coast nagas' shaman. He also might have a word in this.",
+		}
+	elseif v == 1 then
+		if T.get(player, "Udu") < 5 then
+			return "Please help my sister Udu with the observatory first."
+		end
+		T.set(player, "Vrisaki", 2)
+		return "Thank you for your help with the observatory. Now, listen. Nihaka needs to prove that this marriage is not ill-fated. He has to present two things that we consider good omens for a wedding: a coral vow flower and a damselfly."
+	end
+	return "I think both of our people will benefit from this wedding."
+end
+
+T.TALK.Udu = function(player, msg, topic)
+	if msg == "turtle" then
+		return "Eight stars form the shape of a two-headed turtle. This constellation is most significant during summer and those born under it are known for generousity."
+	elseif msg == "crab" then
+		return "Sixteen bright stars that form the shape of a crab. This constellation is most significant during autumn and those born under it are believed to be highly independent."
+	elseif msg == "rose" then
+		return "Ten dim stars form the shape of a rose. The constellation represents one of our past rulers and is most significant on the spring equinox. Those born under it have unbridled passions."
+	end
+	local u = T.get(player, "Udu")
+	if topic == "assist" then
+		if msg == "yes" then
+			T.set(player, "Udu", 1)
+			return {
+				"Thank you! Well, my observatory isn't working properly right now. Something is wrong with the mechanisms that run this entire facility. You have to go down into the cave beneath this rock spire. ...",
+				"Something seems to block the water-powered mechanisms down there. The entrance is here in my house but I grant you access, of course.",
+			}
+		end
+		return "Oh. Perhaps another time."
+	end
+	if msg ~= "mission" then
+		return nil
+	end
+	if u == 0 then
+		return "Indeed, there is something. I need some help with my observatory. Would you perhaps take the time and assist me?", "assist"
+	elseif u == 1 then
+		return "Something seems to block the water-powered mechanisms in the cave beneath this rock spire."
+	elseif u == 2 then
+		T.set(player, "Udu", 3)
+		return "You fixed the water wheel, that's good. But I'm missing an important piece of my main telescope: the lens. A moa stole it, so perhaps you should search for it in one of their nests."
+	elseif u == 3 then
+		if not player:removeItem(T.ITEM.glassLens, 1) then
+			return "A moa stole the lens of my main telescope. Perhaps you should search for it in one of their nests."
+		end
+		T.set(player, "Udu", 4)
+		player:addItem(T.ITEM.chart, 1)
+		return {
+			"There it is! Well done, two-leg. But there is one last thing. I need some help with this celestial chart. It sill misses three important star constellations: the Turtle, the Southern Crab and the Smaller Rose. ...",
+			"Please chart them by visiting the proper sites on this island. You will spot the Turtle high in the mountains of the Murmuring Wilderness. You can chart the Southern Crab at the great statue in the Sparkling Lagoon. ...",
+			"And the best place to chart the Smaller Rose is the watchtower in Moonfall.",
+		}
+	elseif u == 4 then
+		if T.get(player, "Charts") ~= 7 then
+			if not T.has(player, T.ITEM.chart) then
+				player:addItem(T.ITEM.chart, 1)
+				return "You lost the celestial chart? Here is another one. Chart the Turtle, the Southern Crab and the Smaller Rose."
+			end
+			return "The chart still misses some of the three constellations: the Turtle, the Southern Crab and the Smaller Rose."
+		end
+		player:removeItem(T.ITEM.chart, 1)
+		T.set(player, "Udu", 5)
+		return "The chart is finally complete! Thank you so much for your help."
+	end
+	return "My observatory works again, thanks to you."
+end
+
+T.TALK.Nihaka = function(player, msg, topic)
+	local l = T.get(player, "Lovers")
+	if msg == "flower" then
+		return "Coral Vow is a very rare flower that grows only high up in the mountains of the Murmuring Wilderness. You have to search for it high above sea level."
+	elseif msg == "damselfly" then
+		if T.get(player, "Vrisaki") < 2 then
+			return nil
+		end
+		if hasBit(player, "Flags", 1) then
+			return {
+				"They are all dead? Terrible! I'm sure the asuri are behind it. But you have to catch one alive as a good omen. Perhaps there is a way to lure some more. Damselflies love honeyed mango juice. ...",
+				"If you pour some into the holy wells water, it might attract some more of them.",
+			}
+		end
+		if not T.has(player, T.ITEM.kitEmpty) and not T.has(player, T.ITEM.kitDamselfly) then
+			player:addItem(T.ITEM.kitEmpty, 1)
+		end
+		return "You have to catch one alive. Take this, it might help."
+	elseif msg ~= "mission" then
+		return nil
+	end
+	if l == 3 then
+		if kusumaReport(player) then
+			return {
+				"You succeeded! You defeated Kusuma and convinced our parents by finding our omens. Now I can marry Candra and I'm sure that both of our people will benefit from this wedding, too. Thank you so much! You will get an invitation, promised! ...",
+				"And please take this as a small sign of our gratitude.",
+			}
+		end
+		return "Please, find Kusuma and get her out of the way. I'm sure she hides in a cave somewhere in the mountains."
+	elseif l >= 4 then
+		return "Thank you again, my friend!"
+	elseif l < 1 or T.get(player, "Vrisaki") < 2 then
+		return "Greetings, two-leg. My bride and I hope for the blessing of our families."
+	end
+	local gave = false
+	if not hasBit(player, "NihakaOmens", 1) and player:removeItem(T.ITEM.vowFlower, 1) then
+		T.setBit(player, "NihakaOmens", 1)
+		gave = true
+	end
+	if not hasBit(player, "NihakaOmens", 2) and player:removeItem(T.ITEM.kitDamselfly, 1) then
+		T.setBit(player, "NihakaOmens", 2)
+		gave = true
+	end
+	local mine = T.get(player, "NihakaOmens") == 3
+	local hers = T.get(player, "CandraOmens") == 3
+	if mine and gave then
+		if hers then
+			T.set(player, "Lovers", 3)
+			return {
+				"The coral vow flower and a living damselfly! You found them. Thank you so much! But there is is one last thing. Candra and I, we wondered why all those problems with our omens showed up right now and at the same time. ...",
+				"Someone actively tried to sabotage our marriage, there is no other explanation. But nobody knew about all of this save you, Candra and me, our shamans, our parents ... and a friend of Candra. Her name is Kusuma. ...",
+				"Candra made some inquiries and found out that Kusuma isn't her friend and she's not even a naga. She's a disguised asura and betrayed my bride's confidence to gain information about our wedding plans. ...",
+				"Please, find her and get her out of the way. I'm sure she hides in a cave somewhere in the mountains.",
+			}
+		end
+		return "The coral vow flower and a living damselfly! You found them. Thank you so much! Please, find Candra's omens as well."
+	elseif mine then
+		return "You already brought my omens. Please, find Candra's omens as well."
+	end
+	return "Please, my friend, find a coral vow flower and catch a damselfly for me. I you bring them it will prove that the omens are in our favour."
+end
+
+function T.describeLovers(player)
+	local l = T.get(player, "Lovers")
+	if l >= 4 then
+		return "You defeated Kusuma and convinced the parents of Candra and Nihaka. The wedding of the coast folk's princess and the mountain folk's prince can take place."
+	elseif l == 3 then
+		return "Kusuma, a disguised asura, tried to sabotage the wedding. She hides in a cave in the mountains. Defeat her and report to Candra or Nihaka."
+	end
+	local parts = { "Candra of Silvertides and Nihaka of Moonfall want to marry. Their shamans Tarisu and Vrisaki may help to convince their parents." }
+	if T.get(player, "Tarisu") >= 2 then
+		parts[#parts + 1] = string.format("Candra's omens: holy water from the pond on the cemetery island (%s) and a moonshine pearl (%s).", hasBit(player, "CandraOmens", 1) and "delivered" or "missing", hasBit(player, "CandraOmens", 2) and "delivered" or "missing")
+	end
+	if T.get(player, "Vrisaki") >= 2 then
+		parts[#parts + 1] = string.format("Nihaka's omens: a coral vow flower (%s) and a living damselfly (%s).", hasBit(player, "NihakaOmens", 1) and "delivered" or "missing", hasBit(player, "NihakaOmens", 2) and "delivered" or "missing")
+	end
+	return table.concat(parts, " ")
+end
+
+function T.describeObservatory(player)
+	local u = T.get(player, "Udu")
+	if u >= 5 then
+		return "You repaired the water wheel, found the lens and completed Udu's celestial chart. The observatory of Moonfall works again."
+	elseif u == 4 then
+		return string.format("Chart three constellations at night: the Turtle high in the Murmuring Wilderness (%s), the Southern Crab at the great statue of the Sparkling Lagoon (%s), the Smaller Rose on the Moonfall watchtower (%s).", hasBit(player, "Charts", 1) and "done" or "open", hasBit(player, "Charts", 2) and "done" or "open", hasBit(player, "Charts", 4) and "done" or "open")
+	elseif u == 3 then
+		return "A moa stole the lens of Udu's telescope. Search the moa nests."
+	elseif u == 2 then
+		return "You repaired the water wheel. Tell Udu."
+	end
+	return "Udu's observatory does not work. Something blocks the water-powered mechanisms in the cave beneath the rock spire."
 end

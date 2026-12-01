@@ -590,3 +590,456 @@ function lily.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 end
 lily:id(T.ITEM.waterLily)
 lily:register()
+
+-- Part 3: Star-Crossed Lovers and the observatory.
+
+local function msg(player, text)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, text)
+end
+
+local function across(player, door, sideA, sideB)
+	local pos = player:getPosition()
+	if pos:getDistance(sideA) <= pos:getDistance(sideB) then
+		player:teleportTo(sideB)
+	else
+		player:teleportTo(sideA)
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+end
+
+-- Udu's sealed door to the cave beneath her rock spire.
+local uduDoor = Action()
+function uduDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.get(player, "Udu") < 1 then
+		msg(player, "The door seems to be sealed against unwanted intruders.")
+		return true
+	end
+	across(player, T.UDU_DOOR, Position(T.UDU_DOOR.x + 1, T.UDU_DOOR.y, T.UDU_DOOR.z), Position(T.UDU_DOOR.x - 1, T.UDU_DOOR.y, T.UDU_DOOR.z))
+	return true
+end
+uduDoor:position(T.UDU_DOOR)
+uduDoor:register()
+
+-- The water wheel: the lever slows it, a hammer repairs it (BR messages).
+local wheelLever = Action()
+function wheelLever.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or item:getId() ~= T.ITEM.wheelLever then
+		return false
+	end
+	if T.get(player, "Udu") ~= 1 then
+		return false
+	end
+	T.setBit(player, "Flags", 4)
+	msg(player, "The water wheel is spinning slower now.")
+	return true
+end
+wheelLever:position(Position(33843, 32784, 7))
+wheelLever:register()
+
+function T.useHammer(player, target)
+	if not enabled() or target:getId() ~= T.ITEM.waterWheel or T.get(player, "Udu") ~= 1 then
+		return false
+	end
+	if not T.hasBit(player, "Flags", 4) then
+		msg(player, "The water wheel is spinning too fast to work on it.")
+		return true
+	end
+	T.set(player, "Udu", 2)
+	target:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
+	msg(player, "You are repairing the water wheel.")
+	return true
+end
+
+-- The lens in the moa nest (BR 33716,32777,2).
+local nest = Action()
+function nest.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or T.get(player, "Udu") ~= 3 or T.has(player, T.ITEM.glassLens) then
+		return false
+	end
+	player:addItem(T.ITEM.glassLens, 1)
+	msg(player, "You have found a glass lens in the nest.")
+	return true
+end
+nest:position(T.LENS_NEST)
+nest:register()
+
+-- The celestial chart at night.
+local chart = Action()
+function chart.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.get(player, "Udu") ~= 4 then
+		msg(player, "The celestial chart shows the stars above Marapur.")
+		return true
+	end
+	local pos = player:getPosition()
+	for _, s in ipairs(T.CHART_SPOTS) do
+		if pos.z == s.pos.z and pos:getDistance(s.pos) <= 2 then
+			if T.hasBit(player, "Charts", s.bit) then
+				msg(player, "You have already charted this constellation.")
+			elseif not T.isNight() then
+				msg(player, "You cannot see the stars by day. Come back at night.")
+			else
+				T.setBit(player, "Charts", s.bit)
+				msg(player, s.text)
+			end
+			return true
+		end
+	end
+	msg(player, "You cannot see any of the missing constellations from here.")
+	return true
+end
+chart:id(T.ITEM.chart)
+chart:register()
+
+-- The blessed water: splint, flames, the frozen pond.
+local function omenWaterDue(player)
+	return T.get(player, "Tarisu") >= 2 and not T.hasBit(player, "CandraOmens", 1) and not T.has(player, T.ITEM.blessedWater)
+end
+
+local woodPile = Action()
+function woodPile.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or item:getId() ~= T.ITEM.woodPile then
+		return false
+	end
+	if not omenWaterDue(player) or T.has(player, T.ITEM.splint) or T.has(player, T.ITEM.burningSplint) then
+		msg(player, "You don't need any more wood.")
+		return true
+	end
+	player:addItem(T.ITEM.splint, 1)
+	msg(player, "You take a splint from the pile of dry wood.")
+	return true
+end
+woodPile:position(Position(33810, 32760, 6))
+woodPile:register()
+
+local splint = Action()
+function splint.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not target or not target.getId or target:getId() ~= T.ITEM.flames then
+		return false
+	end
+	item:remove(1)
+	player:addItem(T.ITEM.burningSplint, 1)
+	toPosition:sendMagicEffect(CONST_ME_HITBYFIRE)
+	msg(player, "The splint catches fire.")
+	return true
+end
+splint:id(T.ITEM.splint)
+splint:register()
+
+local function isPond(id)
+	for _, v in ipairs(T.FROZEN_POND) do
+		if v == id then
+			return true
+		end
+	end
+	return false
+end
+
+local burning = Action()
+function burning.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not target or not target.getId or not isPond(target:getId()) then
+		return false
+	end
+	item:remove(1)
+	T.setBit(player, "Flags", 2)
+	toPosition:sendMagicEffect(CONST_ME_HITBYFIRE)
+	msg(player, "The ice melts under the burning splint and the holy water of the pond lies open.")
+	return true
+end
+burning:id(T.ITEM.burningSplint)
+burning:register()
+
+local pond = Action()
+function pond.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if not T.hasBit(player, "Flags", 2) then
+		msg(player, "The pond is frozen. This must be the work of a frost flower asura.")
+		return true
+	end
+	if not omenWaterDue(player) then
+		msg(player, "The holy water of the pond glistens in the light.")
+		return true
+	end
+	player:addItem(T.ITEM.blessedWater, 1)
+	msg(player, "You fill a vial with blessed water from the pond.")
+	return true
+end
+for _, p in ipairs({ Position(33789, 32670, 7), Position(33790, 32670, 7), Position(33789, 32671, 7), Position(33790, 32671, 7) }) do
+	pond:position(p)
+end
+pond:register()
+
+-- The pearls: the moonshine pearl and, only during the mission, the temple's shimmering pearl (EN). The shells
+-- close for a minute (EN).
+local function shell(pos, def, pearl, due)
+	local a = Action()
+	function a.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+		if not enabled() then
+			return false
+		end
+		if item:getId() ~= def.full then
+			msg(player, "The large seashell is empty.")
+			return true
+		end
+		if not due(player) then
+			msg(player, "The large seashell holds a pearl, but you have no right to take it.")
+			return true
+		end
+		player:addItem(pearl, 1)
+		item:transform(def.empty)
+		addEvent(function()
+			local t = Tile(pos)
+			local s = t and t:getItemById(def.empty)
+			if s then
+				s:transform(def.full)
+			end
+		end, 60 * 1000)
+		msg(player, "You take the " .. ItemType(pearl):getName() .. " out of the large seashell.")
+		return true
+	end
+	a:position(pos)
+	a:register()
+end
+shell(Position(33889, 32735, 8), T.SEASHELL_MOON, T.ITEM.moonshinePearl, function(player)
+	return T.get(player, "Tarisu") >= 2 and not T.hasBit(player, "CandraOmens", 2) and not T.has(player, T.ITEM.moonshinePearl)
+end)
+shell(Position(33654, 32762, 8), T.SEASHELL_SHIMMER, T.ITEM.shimmeringPearl, function(player)
+	return T.get(player, "Tarisu") >= 2 and T.get(player, "Lovers") < 3 and not T.has(player, T.ITEM.shimmeringPearl)
+end)
+
+-- The coral vow flower: the spume next to the burnt flower lets a new one grow for a minute.
+local VOW_BURNT = Position(33738, 32680, 5)
+local spume = Action()
+function spume.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not toPosition or toPosition.x == 65535 then
+		return false
+	end
+	if toPosition.z ~= VOW_BURNT.z or toPosition:getDistance(VOW_BURNT) > 1 or toPosition == VOW_BURNT then
+		return false
+	end
+	local tile = Tile(toPosition)
+	if not tile or not tile:getGround() or tile:getItemById(T.ITEM.vowFlowerPlant) or tile:hasFlag(TILESTATE_BLOCKSOLID) then
+		return false
+	end
+	local spot = toPosition
+	item:remove(1)
+	Game.createItem(T.ITEM.vowFlowerPlant, 1, spot)
+	spot:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	msg(player, "A new coral vow flower sprouts from the foamy ground.")
+	addEvent(function()
+		local t = Tile(spot)
+		local f = t and t:getItemById(T.ITEM.vowFlowerPlant)
+		if f then
+			f:remove()
+		end
+	end, 60 * 1000)
+	return true
+end
+spume:id(T.ITEM.spume)
+spume:register()
+
+local vow = Action()
+function vow.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.get(player, "Vrisaki") < 2 or T.hasBit(player, "NihakaOmens", 1) or T.has(player, T.ITEM.vowFlower) then
+		msg(player, "The coral vow flower is beautiful.")
+		return true
+	end
+	item:remove()
+	player:addItem(T.ITEM.vowFlower, 1)
+	msg(player, "You pick the coral vow flower.")
+	return true
+end
+vow:id(T.ITEM.vowFlowerPlant)
+vow:register()
+
+-- The damselfly: mango juice, honeyed, poured into the statue's water; the kit on a living damselfly.
+local function damselflyDue(player)
+	return T.get(player, "Vrisaki") >= 2 and not T.hasBit(player, "NihakaOmens", 2) and not T.has(player, T.ITEM.kitDamselfly)
+end
+
+function T.squeezeMango(player, target)
+	if not enabled() or not target or target.itemid ~= T.ITEM.mango or not damselflyDue(player) then
+		return false
+	end
+	target:remove(1)
+	player:addItem(T.ITEM.mangoJuice, 1)
+	return true
+end
+
+local mangoJuice = Action()
+function mangoJuice.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not target or not target.getId or target:getId() ~= T.ITEM.honeycomb then
+		return false
+	end
+	item:remove(1)
+	target:remove(1)
+	player:addItem(T.ITEM.honeyJuice, 1)
+	return true
+end
+mangoJuice:id(T.ITEM.mangoJuice)
+mangoJuice:register()
+
+local function inStatue(pos)
+	return pos.z == T.STATUE_FROM.z and pos.x >= T.STATUE_FROM.x and pos.x <= T.STATUE_TO.x and pos.y >= T.STATUE_FROM.y and pos.y <= T.STATUE_TO.y
+end
+
+local honey = Action()
+function honey.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not toPosition or not inStatue(toPosition) then
+		return false
+	end
+	item:remove(1)
+	toPosition:sendMagicEffect(CONST_ME_WATERSPLASH)
+	msg(player, "The sweet smell of honeyed mango juice spreads over the water.")
+	local center = Position(33703, 32808, 5)
+	for i = 1, 3 do
+		local m = Game.createMonster("Emerald Damselfly", Position(center.x - 2 + i, center.y, center.z), true, true)
+		if m then
+			local id = m:getId()
+			addEvent(function()
+				local c = Creature(id)
+				if c then
+					c:remove()
+				end
+			end, 2 * 60 * 1000)
+		end
+	end
+	return true
+end
+honey:id(T.ITEM.honeyJuice)
+honey:register()
+
+-- Called from the butterfly kit script (actions_butterfly.lua), which owns item 4863.
+function T.useKit(player, item, target)
+	if not enabled() or not target or type(target) ~= "userdata" or not target.isCreature or not target:isCreature() or target:getName() ~= "Emerald Damselfly" then
+		return false
+	end
+	if not damselflyDue(player) then
+		return false
+	end
+	target:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	target:remove()
+	item:transform(T.ITEM.kitDamselfly)
+	msg(player, "You caught a living damselfly.")
+	return true
+end
+
+-- Someone killed all the damselflies (EN message), once, when you come to the statue for Nihaka's omen.
+local statue = GlobalEvent("FamilyTidesStatue")
+function statue.onThink(interval)
+	if not enabled() then
+		return true
+	end
+	for _, player in ipairs(Game.getPlayers()) do
+		local pos = player:getPosition()
+		if pos.z == 5 and pos.x >= 33698 and pos.x <= 33708 and pos.y >= 32800 and pos.y <= 32811 and T.get(player, "Vrisaki") >= 2 and not T.hasBit(player, "Flags", 1) then
+			T.setBit(player, "Flags", 1)
+			msg(player, "Someone has killed all the damselflies! Just some legs and eyes and broken wings are scattered here.")
+		end
+	end
+	return true
+end
+statue:interval(2000)
+statue:register()
+
+-- Kusuma: her sealed door, the energy veins, the chest.
+local kusumaDoor = Action()
+function kusumaDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.get(player, "Lovers") < 3 then
+		msg(player, "The door seems to be sealed against unwanted intruders.")
+		return true
+	end
+	across(player, T.KUSUMA_DOOR, Position(T.KUSUMA_DOOR.x, T.KUSUMA_DOOR.y - 1, T.KUSUMA_DOOR.z), Position(T.KUSUMA_DOOR.x, T.KUSUMA_DOOR.y + 1, T.KUSUMA_DOOR.z))
+	return true
+end
+kusumaDoor:position(T.KUSUMA_DOOR)
+kusumaDoor:register()
+
+local function inKusumaRoom(pos)
+	return pos.z == T.KUSUMA_ROOM_FROM.z and pos.x >= T.KUSUMA_ROOM_FROM.x and pos.x <= T.KUSUMA_ROOM_TO.x and pos.y >= T.KUSUMA_ROOM_FROM.y and pos.y <= T.KUSUMA_ROOM_TO.y
+end
+
+local function kusumaIn()
+	for _, c in ipairs(Game.getSpectators(T.KUSUMA_LAND, false, false, 5, 5, 3, 3)) do
+		if c:isMonster() and c:getName() == "Kusuma" and inKusumaRoom(c:getPosition()) then
+			return c
+		end
+	end
+end
+
+local vein = MoveEvent()
+function vein.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player or not enabled() then
+		return true
+	end
+	if position == T.KUSUMA_VEIN_OUT then
+		player:teleportTo(T.KUSUMA_OUT)
+		T.KUSUMA_OUT:sendMagicEffect(CONST_ME_ENERGYHIT)
+		return true
+	end
+	if T.get(player, "Lovers") < 3 then
+		player:teleportTo(fromPosition, true)
+		return true
+	end
+	player:teleportTo(T.KUSUMA_LAND)
+	T.KUSUMA_LAND:sendMagicEffect(CONST_ME_ENERGYHIT)
+	if not kusumaIn() and T.bossWait(player, "kusuma") <= os.time() then
+		local boss = Game.createMonster("Kusuma", T.KUSUMA_SPAWN, false, true)
+		if boss then
+			boss:registerEvent("FamilyTidesKusumaDeath")
+		end
+	end
+	return true
+end
+vein:type("stepin")
+vein:position(T.KUSUMA_VEIN_IN)
+vein:position(T.KUSUMA_VEIN_OUT)
+vein:register()
+
+local kusumaDeath = CreatureEvent("FamilyTidesKusumaDeath")
+function kusumaDeath.onDeath(creature)
+	if not enabled() then
+		return true
+	end
+	for pid, _ in pairs(creature:getDamageMap()) do
+		local player = Player(pid)
+		if player then
+			T.setBossWait(player, "kusuma")
+			if T.get(player, "Lovers") == 3 then
+				T.set(player, "KusumaKilled", 1)
+			end
+		end
+	end
+	return true
+end
+kusumaDeath:register()
+
+local broochChest = Action()
+function broochChest.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if T.get(player, "Lovers") < 3 or T.has(player, T.ITEM.brooch) then
+		msg(player, "The chest is empty.")
+		return true
+	end
+	player:addItem(T.ITEM.brooch, 1)
+	msg(player, "You have found a gemmed lotus brooch.")
+	return true
+end
+broochChest:position(T.KUSUMA_CHEST)
+broochChest:register()

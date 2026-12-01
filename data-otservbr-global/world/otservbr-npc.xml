@@ -2154,6 +2154,21 @@
 	<npc centerx="33726" centery="32861" centerz="7" radius="1">
 		<npc name="Dhira" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<npc centerx="33729" centery="32828" centerz="4" radius="0">
+		<npc name="Candra" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33799" centery="32860" centerz="6" radius="0">
+		<npc name="Tarisu" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="33780" centery="32734" centerz="2" radius="0">
+		<npc name="Vrisaki" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="33849" centery="32788" centerz="2" radius="0">
+		<npc name="Udu" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="33721" centery="32769" centerz="3" radius="0">
+		<npc name="Nihaka" x="0" y="0" z="3" spawntime="60" />
+	</npc>
 	<npc centerx="32670" centery="32730" centerz="7" radius="1">
 		<npc name="Angus" x="0" y="0" z="7" spawntime="60" />
 	</npc>

@@ -9,6 +9,11 @@ function juiceSqueezer.onUse(player, item, fromPosition, target, toPosition, isH
 		return true
 	end
 
+	-- FAMILY: Within the Tides, a flask of mango juice from a mango while Nihaka's damselfly is due (TibiaWiki EN)
+	if FamilyTides and FamilyTides.squeezeMango and FamilyTides.squeezeMango(player, target) then
+		return true
+	end
+
 	if table.contains(fruits, target.itemid) and player:removeItem(2874, 1, 0) then
 		target:remove(1)
 		-- FAMILY: coconut milk (fluid 15) from a coconut, fruit juice (14) from the other fruits, as in TibiaWiki BR/EN

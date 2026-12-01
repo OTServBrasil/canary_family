@@ -13,6 +13,7 @@ local LB = Storage.Quest.U10_80.TheLostBrotherQuest
 
 local function player(o)
 	local p = T.player(o)
+	rawset(p, "addAchievement", function(self, name) rawset(self, "achievement", name) return true end)
 	rawset(p, "kv", function(self)
 		local store = rawget(self, "kvstore") or {}
 		rawset(self, "kvstore", store)
@@ -132,5 +133,113 @@ T.check("Timira attacked (BR/EN)", has(tim:say(r, "attacked"), "Trapped in my ow
 T.check("Timira trapped (BR/EN)", has(tim:say(r, "trapped"), "I am forever in your debt!"))
 b = tim:say(r, "bye")
 T.check("Timira farewell (EN)", b == "Thank you again for saving me!", b)
+
+-- Part 3: Star-Crossed Lovers and the observatory.
+local candra = T.load("data-otservbr-global/npc/candra.lua")
+local tarisu = T.load("data-otservbr-global/npc/tarisu.lua")
+local vrisaki = T.load("data-otservbr-global/npc/vrisaki.lua")
+local udu = T.load("data-otservbr-global/npc/udu.lua")
+local nihaka = T.load("data-otservbr-global/npc/nihaka.lua")
+local w = player({})
+w.storage[S.Questline] = 6
+T.check("Candra greeting (EN/BR)", candra:say(w, "hi") == "Greetings, honourable stranger.")
+a = candra:say(w, "mission")
+T.check("Candra mission (EN/BR)", has(a, "I'm in love with Nihaka.") and has(a, "Would you help us?"), a)
+a = candra:say(w, "yes")
+T.check("Candra yes (EN/BR)", has(a, "talk to our shaman Tarisu") and w.storage[S.Lovers] == 1, a)
+T.check("Candra nihaka (EN)", has(candra:say(w, "nihaka"), "A true prince, I tell you."))
+candra:say(w, "bye")
+T.check("Tarisu greeting (EN/BR)", tarisu:say(w, "hi") == "May the tides always guide you safely.")
+a = tarisu:say(w, "mission")
+T.check("Tarisu first (EN/BR)", has(a, "Alright, I will help Candra.") and has(a, "talk to Vrisaki") and w.storage[S.Tarisu] == 1, a)
+a = tarisu:say(w, "mission")
+T.check("Tarisu waits for the cure (ours)", has(a, "Dhira"), a)
+w.storage[S.Coastal] = 3
+a = tarisu:say(w, "mission")
+T.check("Tarisu omens (EN/BR)", has(a, "Thank you for your help with the beavers.") and has(a, "a vial of holy water from the pond on our cemetary island and a moonshine pearl.") and w.storage[S.Tarisu] == 2, a)
+T.check("Tarisu water (EN)", has(tarisu:say(w, "water"), "a silent and holy place"))
+T.check("Tarisu pearl (EN)", has(tarisu:say(w, "pearl"), "moonshine shell"))
+tarisu:say(w, "bye")
+T.check("Vrisaki greeting (EN/BR)", vrisaki:say(w, "hi") == "May the mountain spirits protect and guide you.")
+a = vrisaki:say(w, "mission")
+T.check("Vrisaki first (EN/BR)", has(a, "Alright, I will help Nihaka.") and has(a, "my sister Udu") and w.storage[S.Vrisaki] == 1, a)
+a = vrisaki:say(w, "mission")
+T.check("Vrisaki waits for Udu (ours)", has(a, "Udu"), a)
+vrisaki:say(w, "bye")
+T.check("Udu greeting (EN/BR)", udu:say(w, "hi") == "Greetings, two-leg.")
+a = udu:say(w, "mission")
+T.check("Udu mission (EN/BR)", a == "Indeed, there is something. I need some help with my observatory. Would you perhaps take the time and assist me?", a)
+a = udu:say(w, "yes")
+T.check("Udu yes (EN/BR)", has(a, "You have to go down into the cave beneath this rock spire.") and has(a, "I grant you access, of course.") and w.storage[S.Udu] == 1, a)
+w.storage[S.Udu] = 2
+a = udu:say(w, "mission")
+T.check("Udu wheel fixed (EN/BR)", has(a, "You fixed the water wheel") and w.storage[S.Udu] == 3, a)
+a = udu:say(w, "mission")
+T.check("Udu without lens (ours)", has(a, "nests"), a)
+w.items[F.ITEM.glassLens] = 1
+a = udu:say(w, "mission")
+T.check("Udu lens (EN/BR)", has(a, "There it is! Well done, two-leg.") and has(a, "the watchtower in Moonfall.") and w.storage[S.Udu] == 4 and w.items[F.ITEM.chart] == 1, a)
+T.check("Udu turtle (EN)", has(udu:say(w, "turtle"), "two-headed turtle"))
+T.check("Udu crab (EN)", has(udu:say(w, "crab"), "highly independent"))
+T.check("Udu rose (EN)", has(udu:say(w, "rose"), "unbridled passions"))
+a = udu:say(w, "mission")
+T.check("Udu chart not done (ours)", has(a, "still misses"), a)
+w.storage[S.Charts] = 7
+a = udu:say(w, "mission")
+T.check("Udu chart complete (EN/BR)", a == "The chart is finally complete! Thank you so much for your help." and w.storage[S.Udu] == 5, a)
+udu:say(w, "bye")
+vrisaki:say(w, "hi")
+a = vrisaki:say(w, "mission")
+T.check("Vrisaki omens (EN/BR)", has(a, "a coral vow flower and a damselfly.") and w.storage[S.Vrisaki] == 2, a)
+T.check("Vrisaki flower (EN)", has(vrisaki:say(w, "flower"), "high above sea level"))
+T.check("Vrisaki damselfly (EN)", has(vrisaki:say(w, "damselfly"), "fountain on the cliff"))
+vrisaki:say(w, "bye")
+T.check("Nihaka greeting (EN/BR)", nihaka:say(w, "hi") == "Greetings, two-leg.")
+a = nihaka:say(w, "mission")
+T.check("Nihaka omens (EN)", has(a, "find a coral vow flower and catch a damselfly"), a)
+a = nihaka:say(w, "damselfly")
+T.check("Nihaka kit (EN)", a == "You have to catch one alive. Take this, it might help." and w.items[F.ITEM.kitEmpty] == 1, a)
+w.storage[S.Flags] = 1
+a = nihaka:say(w, "damselfly")
+T.check("Nihaka dead damselflies (EN)", has(a, "They are all dead? Terrible!") and has(a, "holy wells water"), a)
+-- Nihaka first, then Candra (BR order 2)
+w.items[F.ITEM.vowFlower] = 1
+w.items[F.ITEM.kitDamselfly] = 1
+a = nihaka:say(w, "mission")
+T.check("Nihaka first report (EN/BR)", a == "The coral vow flower and a living damselfly! You found them. Thank you so much! Please, find Candra's omens as well." and w.storage[S.NihakaOmens] == 3, a)
+nihaka:say(w, "bye")
+candra:say(w, "hi")
+w.items[F.ITEM.blessedWater] = 1
+a = candra:say(w, "mission")
+T.check("Candra holy water only (EN)", a == "Yes, this ist the holy water! I hope you will find the pearl as well.", a)
+w.items[F.ITEM.moonshinePearl] = 1
+a = candra:say(w, "mission")
+T.check("Candra second report: Kusuma (BR)", has(a, "The moonshine pearl and the holy water!") and has(a, "Her name is Kusuma.") and w.storage[S.Lovers] == 3, a)
+a = candra:say(w, "mission")
+T.check("Candra before Kusuma (ours)", has(a, "find Kusuma"), a)
+w.storage[S.KusumaKilled] = 1
+a = candra:say(w, "mission")
+T.check("Candra reward (EN/BR)", has(a, "You succeeded! You defeated Kusuma") and has(a, "small sign of our gratitude") and w.storage[S.Lovers] == 4 and w.items[F.ITEM.lilypadBackpack] == 1, a)
+T.check("Wedding Planner (BR)", rawget(w, "achievement") == "Wedding Planner")
+candra:say(w, "bye")
+
+-- The other order: Candra first, then Nihaka tells of Kusuma (BR)
+local v = player({})
+for k, val in pairs({ [S.Lovers] = 1, [S.Tarisu] = 2, [S.Vrisaki] = 2, [S.Udu] = 5 }) do v.storage[k] = val end
+v.items[F.ITEM.blessedWater] = 1
+v.items[F.ITEM.moonshinePearl] = 1
+candra:say(v, "hi")
+a = candra:say(v, "mission")
+T.check("Candra first report (BR)", a == "The moonshine pearl and the holy water! You found them. Thank you so much! Please, find Nihaka's omens as well.", a)
+candra:say(v, "bye")
+v.items[F.ITEM.vowFlower] = 1
+v.items[F.ITEM.kitDamselfly] = 1
+nihaka:say(v, "hi")
+a = nihaka:say(v, "mission")
+T.check("Nihaka second report: Kusuma (BR)", has(a, "Candra and I, we wondered why") and has(a, "Kusuma isn't her friend") and v.storage[S.Lovers] == 3, a)
+v.storage[S.KusumaKilled] = 1
+a = nihaka:say(v, "mission")
+T.check("Nihaka reward (BR)", has(a, "Now I can marry Candra") and v.items[F.ITEM.lilypadBackpack] == 1, a)
+nihaka:say(v, "bye")
 
 T.finish()

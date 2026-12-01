@@ -3,6 +3,10 @@
 -- no longer follows each step (2026-11-01).
 local explorerSocietyButterfly = Action()
 function explorerSocietyButterfly.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	-- FAMILY: Within the Tides uses the same kit on an Emerald Damselfly (2026-12-01).
+	if FamilyTides and FamilyTides.useKit and FamilyTides.useKit(player, item, target) then
+		return true
+	end
 	if target.itemid == 4992 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt) == 9 and FamilyExplorer.atQuestLine(player, 9) then
 		player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt, 10)
 		FamilyExplorer.setQuestLine(player, 10)

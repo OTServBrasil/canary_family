@@ -45,6 +45,10 @@ function hammer.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target or type(target) ~= "userdata" or not target:isItem() then
 		return false
 	end
+	-- FAMILY: Within the Tides, Udu's water wheel (scripts/family/within_the_tides.lua)
+	if FamilyTides and FamilyTides.useHammer and FamilyTides.useHammer(player, target) then
+		return true
+	end
 	-- Lay down the wood
 	local targetActionId = target:getActionId()
 	local position = Position(32571, 31508, 9)

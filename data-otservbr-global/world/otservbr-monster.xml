@@ -2131,6 +2131,9 @@
 	<monster centerx="32944" centery="32660" centerz="8" radius="2">
 		<monster name="Solitary Frost Dragon" x="0" y="0" z="8" spawntime="90" />
 	</monster>
+	<monster centerx="33763" centery="32776" centerz="9" radius="1">
+		<monster name="Venerable Foam Stalker" x="0" y="0" z="9" spawntime="300" />
+	</monster>
 	<monster centerx="33379" centery="32679" centerz="2" radius="3">
 		<monster name="Cobra Vizier" x="-2" y="-1" z="2" spawntime="60" />
 		<monster name="Cobra Scout" x="1" y="1" z="2" spawntime="60" />
