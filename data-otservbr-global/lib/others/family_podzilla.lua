@@ -219,7 +219,7 @@ function P.describe(player)
 		end
 		return "The demon root lets you hear the plant people. Talk to Two Lips: go through the green vortex north-west of Atui and up the ramp."
 	elseif q == 2 then
-		return "You reached the plant's inside on the expedition ship. Talk to Atui, north of the ship, and offer your help."
+		return "You reached the plant's inside on the expedition ship. Go down the stairs north of the ship and offer Atui your help."
 	end
 	return "Gunther saw a gigantic plant moving towards the mainland. Ask Captain Seahorse in Edron about Gunther to join the expedition."
 end
