@@ -66,16 +66,16 @@ monster.loot = {
 	{ name = "small emerald", chance = 10000 },
 	{ name = "soul orb", chance = 10000 },
 	{ name = "remains of a fish", chance = 10000 },
-	{ name = "twigs", chance = 10000 },
+	{ id = 3130, chance = 10000 }, -- twigs
 	{ name = "flotsam", chance = 10000 },
-	{ name = "staff", chance = 5000 },
+	{ id = 3289, chance = 5000 }, -- staff
 	{ name = "combat knife", chance = 5000 },
 	{ name = "halberd", chance = 5000 },
 	{ name = "spike sword", chance = 3000 },
 	{ name = "mercenary sword", chance = 2000 },
 	{ name = "tusk shield", chance = 2000 },
 	{ name = "orichalcum pearl", chance = 2000 },
-	{ name = "giant shimmering pearl", chance = 1000 },
+	{ id = 281, chance = 1000 }, -- giant shimmering pearl (green)
 	{ name = "glacier shoes", chance = 1000 },
 	{ name = "terra boots", chance = 1000 },
 }

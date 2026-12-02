@@ -187164,4 +187164,1208 @@
 	<monster centerx="32867" centery="32829" centerz="1" radius="2">
 		<monster name="Gorga" x="0" y="0" z="1" spawntime="450" />
 	</monster>
+	<!-- FAMILY: The Rise of Podzilla (2026-12-02): Podzilla had no creatures on our map. Rootthings in Podzilla Stalk (floors 8-9), quaras in Podzilla Bottom (floors 10-11), TibiaWiki BR area pages; the layout is ours. -->
+	<monster centerx="33826" centery="31977" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33876" centery="31978" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33900" centery="31978" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33868" centery="31979" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33908" centery="31979" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33834" centery="31980" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33809" centery="31983" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33846" centery="31983" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33823" centery="31985" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33876" centery="31986" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33892" centery="31986" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33900" centery="31986" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33865" centery="31987" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33835" centery="31988" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33856" centery="31989" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33884" centery="31990" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33808" centery="31991" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33843" centery="31991" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33818" centery="31993" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33892" centery="31994" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33866" centery="31995" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33905" centery="31995" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33833" centery="31996" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33851" centery="31997" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33884" centery="31998" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33808" centery="31999" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33825" centery="32001" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33836" centery="32004" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33844" centery="32005" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33874" centery="32005" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33885" centery="32006" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33893" centery="32006" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33808" centery="32007" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33818" centery="32009" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33826" centery="32009" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33834" centery="32012" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33842" centery="32013" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33870" centery="32013" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33894" centery="32014" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33860" centery="32016" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33902" centery="32016" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33812" centery="32017" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33820" centery="32019" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33833" centery="32020" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33910" centery="32020" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33859" centery="32024" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33896" centery="32024" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33810" centery="32025" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33822" centery="32027" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="32027" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33830" centery="32028" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33851" centery="32029" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33888" centery="32031" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33875" centery="32032" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33896" centery="32032" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33838" centery="32033" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33822" centery="32035" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33846" centery="32037" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33854" centery="32037" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33883" centery="32039" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33873" centery="32040" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33835" centery="32041" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33891" centery="32046" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33882" centery="32047" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33832" centery="32049" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33899" centery="32052" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33890" centery="32054" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33827" centery="32057" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33847" centery="32059" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33835" centery="32062" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33882" centery="32062" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33819" centery="32063" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33871" centery="32063" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33827" centery="32065" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33843" centery="32067" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33890" centery="32067" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33811" centery="32070" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33879" centery="32070" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33819" centery="32071" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="32071" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33827" centery="32075" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33845" centery="32075" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33889" centery="32075" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33853" centery="32076" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33803" centery="32077" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33811" centery="32078" centerz="8" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33861" centery="32079" centerz="8" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33832" centery="32083" centerz="8" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="33855" centery="31966" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33863" centery="31968" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33884" centery="31969" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33873" centery="31970" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33825" centery="31974" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33848" centery="31974" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33798" centery="31975" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33906" centery="31975" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33881" centery="31977" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33889" centery="31977" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33872" centery="31978" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33806" centery="31979" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33837" centery="31981" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33897" centery="31981" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33814" centery="31982" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33828" centery="31982" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33848" centery="31982" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33905" centery="31983" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33880" centery="31985" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33888" centery="31985" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33862" centery="31986" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33872" centery="31986" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33804" centery="31987" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33840" centery="31989" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33815" centery="31990" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33827" centery="31990" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33848" centery="31990" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33900" centery="31991" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33856" centery="31994" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33864" centery="31994" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33807" centery="31995" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33909" centery="31995" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33872" centery="31996" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33889" centery="31996" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33835" centery="31997" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33898" centery="31999" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33815" centery="32001" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33881" centery="32001" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33863" centery="32002" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33804" centery="32003" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33827" centery="32004" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33871" centery="32004" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33906" centery="32004" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33839" centery="32005" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33848" centery="32007" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33812" centery="32009" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33879" centery="32009" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33861" centery="32010" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33901" centery="32012" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33820" centery="32013" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33833" centery="32013" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33841" centery="32015" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33849" centery="32015" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33887" centery="32016" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33858" centery="32018" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33895" centery="32020" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33903" centery="32020" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33818" centery="32021" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33826" centery="32021" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33835" centery="32023" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33883" centery="32024" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33804" centery="32025" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33855" centery="32026" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33863" centery="32026" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33825" centery="32029" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33833" centery="32031" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33871" centery="32031" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33891" centery="32031" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33879" centery="32032" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33800" centery="32033" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33850" centery="32034" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33825" centery="32037" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33887" centery="32039" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33801" centery="32041" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33810" centery="32041" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33843" centery="32042" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33879" centery="32042" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33818" centery="32045" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33871" centery="32045" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33834" centery="32047" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33887" centery="32047" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33859" centery="32048" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33805" centery="32049" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33842" centery="32050" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33850" centery="32050" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33879" centery="32050" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33826" centery="32052" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33813" centery="32053" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="32053" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33834" centery="32055" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33858" centery="32056" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33803" centery="32057" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33875" centery="32058" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33821" centery="32060" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33847" centery="32060" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33811" centery="32061" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33866" centery="32061" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33909" centery="32061" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33885" centery="32063" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33855" centery="32064" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33839" centery="32066" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33874" centery="32066" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33893" centery="32066" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33847" centery="32068" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33901" centery="32068" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33806" centery="32069" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33863" centery="32069" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33909" centery="32069" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33827" centery="32070" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33814" centery="32073" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33835" centery="32074" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33871" centery="32076" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33896" centery="32076" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33805" centery="32077" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33860" centery="32077" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33823" centery="32078" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33851" centery="32079" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33879" centery="32079" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33888" centery="32079" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33815" centery="32081" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33831" centery="32082" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33842" centery="32082" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33868" centery="32084" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33859" centery="32085" centerz="9" radius="3">
+		<monster name="Rootthing Amber Shaper" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33850" centery="32087" centerz="9" radius="3">
+		<monster name="Rootthing Bug Tracker" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33884" centery="32087" centerz="9" radius="3">
+		<monster name="Rootthing Nutshell" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="33843" centery="31966" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33828" centery="31967" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33812" centery="31970" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33820" centery="31972" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33852" centery="31972" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33801" centery="31973" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33881" centery="31973" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33836" centery="31974" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33860" centery="31974" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33828" centery="31975" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33844" centery="31976" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33869" centery="31976" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33852" centery="31980" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33799" centery="31981" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33878" centery="31981" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33886" centery="31981" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33860" centery="31982" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33841" centery="31984" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33868" centery="31984" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33807" centery="31985" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33826" centery="31986" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33795" centery="31989" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33876" centery="31989" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33849" centery="31991" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33834" centery="31992" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="31992" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33803" centery="31993" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33820" centery="31994" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33811" centery="31995" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33875" centery="31997" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33853" centery="31999" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33885" centery="31999" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33834" centery="32000" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33819" centery="32002" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33872" centery="32005" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33850" centery="32007" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33858" centery="32007" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33833" centery="32008" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33808" centery="32010" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33816" centery="32010" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33880" centery="32011" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33868" centery="32013" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33851" centery="32015" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33827" centery="32016" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33804" centery="32018" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33819" centery="32018" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33864" centery="32021" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33872" centery="32021" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33843" centery="32023" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33830" centery="32024" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33851" centery="32025" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33883" centery="32025" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33801" centery="32026" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33859" centery="32029" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="32029" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33838" centery="32031" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33846" centery="32033" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33880" centery="32033" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33801" centery="32034" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33809" centery="32037" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33829" centery="32037" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33860" centery="32037" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33868" centery="32037" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33837" centery="32039" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33817" centery="32040" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33888" centery="32040" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33845" centery="32041" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33880" centery="32041" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33808" centery="32045" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33825" centery="32045" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33856" centery="32045" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33864" centery="32045" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33872" centery="32045" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33816" centery="32048" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33844" centery="32050" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33852" centery="32053" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33870" centery="32053" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33834" centery="32054" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33813" centery="32056" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33821" centery="32057" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33842" centery="32060" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33850" centery="32061" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33829" centery="32062" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33852" centery="32069" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33860" centery="32071" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33868" centery="32074" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33862" centery="32082" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33870" centery="32082" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33845" centery="32085" centerz="10" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33853" centery="32087" centerz="10" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33861" centery="32090" centerz="10" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="31943" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33859" centery="31948" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33840" centery="31951" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="31951" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33848" centery="31952" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33828" centery="31953" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33856" centery="31956" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33875" centery="31957" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33813" centery="31960" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33838" centery="31960" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33824" centery="31961" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33846" centery="31963" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33854" centery="31964" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33805" centery="31965" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33869" centery="31965" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33832" centery="31968" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33823" centery="31969" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33841" centery="31971" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33815" centery="31972" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33850" centery="31972" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33892" centery="31972" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33805" centery="31973" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33862" centery="31973" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33831" centery="31976" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33840" centery="31979" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33870" centery="31979" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33909" centery="31979" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33813" centery="31980" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33848" centery="31980" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33878" centery="31980" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33888" centery="31980" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33801" centery="31981" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33859" centery="31981" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33830" centery="31984" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="31987" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33903" centery="31987" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33911" centery="31987" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33809" centery="31988" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33817" centery="31988" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33848" centery="31988" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33875" centery="31988" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33883" centery="31988" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33891" centery="31988" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33801" centery="31990" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33825" centery="31994" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33862" centery="31995" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33899" centery="31995" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33910" centery="31995" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33809" centery="31996" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33817" centery="31996" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33870" centery="31996" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33878" centery="31996" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33890" centery="31996" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33793" centery="31997" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33849" centery="32000" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33901" centery="32003" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33911" centery="32003" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33802" centery="32004" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33825" centery="32004" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33858" centery="32004" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33869" centery="32004" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33884" centery="32004" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33892" centery="32004" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33793" centery="32005" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33844" centery="32008" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33816" centery="32009" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33902" centery="32011" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33910" centery="32011" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33801" centery="32012" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33833" centery="32012" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33852" centery="32012" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33861" centery="32012" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33869" centery="32012" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33877" centery="32012" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33889" centery="32012" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33790" centery="32013" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33841" centery="32016" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33809" centery="32017" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33822" centery="32019" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33902" centery="32019" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33830" centery="32020" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33851" centery="32020" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33868" centery="32020" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33881" centery="32020" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33889" centery="32020" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33859" centery="32023" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33838" centery="32024" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33804" centery="32025" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33821" centery="32027" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33846" centery="32028" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33867" centery="32028" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33812" centery="32030" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33854" centery="32031" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33830" centery="32032" centerz="11" radius="3">
+		<monster name="Quara Raider" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33838" centery="32032" centerz="11" radius="3">
+		<monster name="Quara Plunderer" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="33820" centery="32035" centerz="11" radius="3">
+		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
+	</monster>
 </monsters>

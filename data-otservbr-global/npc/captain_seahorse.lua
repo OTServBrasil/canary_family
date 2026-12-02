@@ -50,6 +50,11 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+-- FAMILY: The Rise of Podzilla (2026-12-02): "gunther" to the expedition ship, "shortcut" after the first journey.
+if FamilyPodzilla and FamilyPodzilla.setupCaptain then
+	FamilyPodzilla.setupCaptain(keywordHandler, npcHandler)
+end
+
 -- Travel
 local function addTravelKeyword(keyword, cost, destination, action)
 	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })

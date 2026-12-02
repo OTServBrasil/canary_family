@@ -85,7 +85,7 @@ monster.loot = {
 	{ id = 3007, chance = 3000 }, -- crystal ring
 	{ name = "oriental shoes", chance = 2000 },
 	{ name = "terra hood", chance = 2000 },
-	{ name = "giant shimmering pearl", chance = 1000 },
+	{ id = 281, chance = 1000 }, -- giant shimmering pearl (green)
 	{ name = "white gem", chance = 1000 },
 	{ name = "blue gem", chance = 1000 },
 	{ name = "swamplair armor", chance = 500 },

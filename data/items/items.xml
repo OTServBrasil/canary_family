@@ -80558,6 +80558,10 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="weight" value="160"/>
 	</item>
+	<!-- FAMILY: Podzilla's cave holes (The Rise of Podzilla, 2026-12-02): our items.xml lacked them, so the way down into Podzilla Stalk did nothing. Name ours. -->
+	<item id="49059" article="a" name="hole">
+		<attribute key="floorchange" value="down"/>
+	</item>
 	<item id="49154" article="a" name="sand castle">
 	</item>
 	<item id="49155" article="a" name="vanilla sugar castle">

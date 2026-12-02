@@ -1,0 +1,108 @@
+-- Gaia Family server: The Rise of Podzilla check (2026-12-02), part 1. Gunther's chain and question, Captain
+-- Seahorse's "gunther" and "shortcut", Atui's whole talk and "help", Two Lips with and without a demon root and
+-- its report, all against the TibiaWiki BR transcripts. Run from the repository root:
+--   luajit tools/family/npc_talk/podzilla.lua
+
+local T = dofile("tools/family/npc_talk/npc_talk.lua")
+local PosMeta = { __index = { sendMagicEffect = function() end } }
+Position = function(x, y, z) return setmetatable({ x = x, y = y, z = z }, PosMeta) end
+DATA_DIRECTORY = DATA_DIRECTORY or "data-otservbr-global"
+dofile("data-otservbr-global/lib/others/family_podzilla.lua")
+local F = FamilyPodzilla
+string.titleCase = string.titleCase or function(s)
+	return (s:gsub("(%a)([%w_']*)", function(a, b) return a:upper() .. b:lower() end))
+end
+local S = F.S
+
+local function player(o)
+	local p = T.player(o)
+	rawset(p, "kv", function(self)
+		local store = rawget(self, "kvstore") or {}
+		rawset(self, "kvstore", store)
+		return { scoped = function() return { get = function(_, k) return store[k] end, set = function(_, k, v) store[k] = v end } end }
+	end)
+	rawset(p, "teleportTo", function(self, pos) rawset(self, "tp", pos) return true end)
+	return p
+end
+local function has(text, s)
+	if type(text) == "table" then
+		text = table.concat(text, " | ")
+	end
+	return text ~= nil and (text:gsub("[{}]", "")):find(s, 1, true) ~= nil
+end
+
+-- Gunther
+local gunther = T.load("data-otservbr-global/npc/gunther.lua")
+local p = player({})
+T.check("Gunther greeting (BR)", gunther:say(p, "hi") == "Greetings adventurer!")
+for _, e in ipairs(F.GUNTHER) do
+	local a = gunther:say(p, e[1])
+	local want = type(e[2]) == "table" and e[2][1] or e[2]
+	T.check("Gunther " .. e[1] .. " (BR)", has(a, want), a)
+end
+local a = gunther:say(p, "souls")
+T.check("Gunther souls (BR)", a == "Say, will you be one of the heroes to save the day? Yes or no?", a)
+a = gunther:say(p, "yes")
+T.check("Gunther yes (BR)", a == "I knew you had it in you! Please hurry, talk to the captain and tell him Gunther sent you!" and p.storage[S.Questline] == 1, a)
+T.check("Gunther again (ours)", has(gunther:say(p, "souls"), "Captain Seahorse"))
+gunther:say(p, "bye")
+
+-- Captain Seahorse
+local captain = T.load("data-otservbr-global/npc/captain_seahorse.lua")
+local q = player({})
+captain:say(q, "hi")
+T.check("Captain before Gunther (ours)", has(captain:say(q, "gunther"), "Talk to him"))
+captain:say(q, "bye")
+captain:say(p, "hi")
+a = captain:say(p, "gunther")
+T.check("Captain gunther (BR)", a == "Ah, yes. I am aware you are to rendezvous with a ship at the high seas. Are you ready to embark? Yes or no?", a)
+a = captain:say(p, "yes")
+T.check("Captain sails (BR)", a == "Set the sails!" and rawget(p, "tp") ~= nil and rawget(p, "tp").x == F.SEA.shipArrival.x, a)
+rawset(p, "tp", nil)
+p.storage[S.JourneyRest] = os.time() + 300
+captain:say(p, "hi")
+captain:say(p, "gunther")
+a = captain:say(p, "yes")
+T.check("Captain rest (BR)", has(a, "Rest up a few minutes first.") and rawget(p, "tp") == nil, a)
+T.check("Captain shortcut before the journey (ours)", has(captain:say(p, "shortcut"), "Ask me about Gunther"))
+p.storage[S.Questline] = 2
+a = captain:say(p, "shortcut")
+T.check("Captain shortcut (ours line)", has(a, "Set the sails!") and rawget(p, "tp") ~= nil and rawget(p, "tp").x == F.PLANT_SHIP.x, a)
+captain:say(p, "hi")
+T.check("Captain still sails to Thais", has(captain:say(p, "thais"), "Thais"))
+captain:say(p, "bye")
+
+-- Atui
+local atui = T.load("data-otservbr-global/npc/atui.lua")
+T.check("Atui greeting (BR)", atui:say(p, "hi") == "Be greeted at this forsaken place!")
+for _, e in ipairs(F.ATUI) do
+	a = atui:say(p, e[1])
+	local want = type(e[2]) == "table" and e[2][1] or e[2]
+	T.check("Atui " .. e[1] .. " (BR)", has(a, want), a)
+end
+a = atui:say(p, "help")
+T.check("Atui help (BR)", has(a, "You'll need a demon root and devour it.") and has(a, "Good luck.") and p.storage[S.Questline] == 3, a)
+atui:say(p, "bye")
+
+-- Two Lips
+local lips = T.load("data-otservbr-global/npc/two_lips.lua")
+a = lips:say(p, "hi")
+T.check("Two Lips without a root (ours)", has(a, "you hear nothing"), a)
+T.check("Two Lips silent without a root (ours)", lips:say(p, "worth") == "<...>")
+lips:say(p, "bye")
+p.storage[S.RootEaten] = 1
+T.check("Two Lips greeting (BR)", lips:say(p, "hi") == "<greets stranger>")
+for _, e in ipairs(F.TWO_LIPS) do
+	T.check("Two Lips " .. e[1] .. " (BR)", lips:say(p, e[1]) == e[2])
+end
+a = lips:say(p, "worth")
+T.check("Two Lips worth (BR)", a == "<You Go! You destroy Crimson Death Blossom!>" and p.storage[S.Questline] == 4, a)
+p.storage[S.RootsCut] = 9
+T.check("Two Lips waits for the roots", lips:say(p, "worth") == "<You Go! You destroy Crimson Death Blossom!>" and p.storage[S.Questline] == 4)
+p.storage[S.RootsCut] = 10
+a = lips:say(p, "worth")
+T.check("Two Lips report (BR)", a == "<Crimson Death Blossom defeated! Now enter sacred garden. Use portal! Get seed! Use seed to protect heart bloom!>" and p.storage[S.Questline] == 5, a)
+lips:say(p, "bye")
+
+T.check("quest log text", has(F.describe(p), "sacred garden"))
+T.finish()

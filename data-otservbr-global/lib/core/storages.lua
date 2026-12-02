@@ -3213,6 +3213,17 @@ Storage = {
 				AccessDoor = 47952,
 			},
 		},
+		-- FAMILY: Gaia Family server, The Rise of Podzilla (update 13.40, 2026-12-02) - Reserved Storages 47971 - 47999.
+		-- Used by data-otservbr-global/lib/others/family_podzilla.lua and quest catalog 072.
+		U13_40 = {
+			Podzilla = {
+				Questline = 47971, -- 1 Gunther, 2 sea journey done, 3 Atui, 4 Two Lips (Crimson Death Blossom), 5 Crimson Death Blossom done (part 2 continues)
+				RootEaten = 47972, -- 1 after eating a demon root
+				RootsEaten = 47973, -- demon roots eaten (Holzkopf at 100)
+				RootsCut = 47974, -- Crimson Death Blossom: corrupted roots cut (10)
+				JourneyRest = 47975, -- os.time() until another try of the sea journey
+			},
+		},
 		-- FAMILY: Gaia Family server, Edron City Tasks (Daniel Steelsoul) - Reserved Storages 48600 - 48799.
 		-- Used by data-otservbr-global/scripts/family/edron_tasks.lua and quest catalog 053.
 		FamilyEdronTasks = {

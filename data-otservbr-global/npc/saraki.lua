@@ -14,7 +14,6 @@ npcConfig.maxHealth = npcConfig.health
 npcConfig.walkInterval = 0
 npcConfig.walkRadius = 0
 
--- Look ours (a naga; the wikis give no outfit).
 -- Look ours (a naga queen; the wikis give no outfit).
 npcConfig.outfit = {
 	lookType = 1538,
