@@ -105,4 +105,37 @@ T.check("Two Lips report (BR)", a == "<Crimson Death Blossom defeated! Now enter
 lips:say(p, "bye")
 
 T.check("quest log text", has(F.describe(p), "sacred garden"))
+
+-- Part 2: Two Lips after the Bloom and the heart, the Sprout Sentinel
+lips:say(p, "hi")
+a = lips:say(p, "worth")
+T.check("Two Lips repeats the garden (BR)", has(a, "Now enter sacred garden.") and p.storage[S.Questline] == 5, a)
+T.check("Two Lips leader before the garden (BR)", lips:say(p, "leader") == "<Still prove worth!>")
+p.storage[S.Questline] = 6
+T.check("Two Lips leader after the Bloom (BR)", lips:say(p, "leader") == "<Still prove worth!>")
+a = lips:say(p, "worth")
+T.check("Two Lips heart (BR)", a == "<You seek heart! Protect heart from evil sea people!>" and p.storage[S.Questline] == 7, a)
+T.check("Two Lips heart again (BR)", lips:say(p, "worth") == "<You seek heart! Protect heart from evil sea people!>" and p.storage[S.Questline] == 7)
+p.storage[S.Questline] = 8
+a = lips:say(p, "worth")
+T.check("Two Lips after the heart (ours)", has(a, "Sprout herder") and p.storage[S.Questline] == 9, a)
+lips:say(p, "bye")
+local sentinel = T.load("data-otservbr-global/npc/sprout_sentinel.lua")
+local r = player({})
+r.storage[S.Questline] = 9
+T.check("Sentinel without a root (ours)", has(sentinel:say(r, "hi"), "you hear nothing"))
+sentinel:say(r, "bye")
+r.storage[S.RootEaten] = 1
+T.check("Sentinel greeting (BR)", sentinel:say(r, "hi") == "<Herder greets>")
+T.check("Sentinel herder (BR)", sentinel:say(r, "herder") == "<Raising sprouts. Countering corruption from below. Need help!>")
+a = sentinel:say(r, "help")
+T.check("Sentinel help (BR)", a == "<You help! Go fight pest bugs, protect sprouts long enough! Kill bugs with power of rotten plant matter.>" and r.storage[S.Questline] == 10, a)
+sentinel:say(r, "bye")
+local early = player({})
+early.storage[S.RootEaten] = 1
+early.storage[S.Questline] = 5
+sentinel:say(early, "hi")
+T.check("Sentinel before Two Lips (ours)", has(sentinel:say(early, "help"), "Help plant priests first") and early.storage[S.Questline] == 5)
+sentinel:say(early, "bye")
+T.check("quest log part 2", has(F.describe(r), "pest bugs") and has(F.describe(early), "sacred garden"))
 T.finish()

@@ -187164,6 +187164,31 @@
 	<monster centerx="32867" centery="32829" centerz="1" radius="2">
 		<monster name="Gorga" x="0" y="0" z="1" spawntime="450" />
 	</monster>
+	<!-- FAMILY: The Rise of Podzilla, Quara Quarrel (2026-12-02): quara kindlers and rootthing conservators fight over the Plant Heart (BR/EN); spots ours. -->
+	<monster centerx="33876" centery="31976" centerz="9" radius="1">
+		<monster name="Quara Kindler" x="0" y="0" z="9" spawntime="120" />
+	</monster>
+	<monster centerx="33885" centery="31976" centerz="9" radius="1">
+		<monster name="Quara Kindler" x="0" y="0" z="9" spawntime="120" />
+	</monster>
+	<monster centerx="33875" centery="31986" centerz="9" radius="1">
+		<monster name="Quara Kindler" x="0" y="0" z="9" spawntime="120" />
+	</monster>
+	<monster centerx="33885" centery="31986" centerz="9" radius="1">
+		<monster name="Quara Kindler" x="0" y="0" z="9" spawntime="120" />
+	</monster>
+	<monster centerx="33877" centery="31979" centerz="9" radius="1">
+		<monster name="Rootthing Conservator" x="0" y="0" z="9" spawntime="120" />
+	</monster>
+	<monster centerx="33883" centery="31979" centerz="9" radius="1">
+		<monster name="Rootthing Conservator" x="0" y="0" z="9" spawntime="120" />
+	</monster>
+	<monster centerx="33877" centery="31984" centerz="9" radius="1">
+		<monster name="Rootthing Conservator" x="0" y="0" z="9" spawntime="120" />
+	</monster>
+	<monster centerx="33883" centery="31984" centerz="9" radius="1">
+		<monster name="Rootthing Conservator" x="0" y="0" z="9" spawntime="120" />
+	</monster>
 	<!-- FAMILY: The Rise of Podzilla (2026-12-02): Podzilla had no creatures on our map. Rootthings in Podzilla Stalk (floors 8-9), quaras in Podzilla Bottom (floors 10-11), TibiaWiki BR area pages; the layout is ours. -->
 	<monster centerx="33826" centery="31977" centerz="8" radius="3">
 		<monster name="Rootthing Amber Shaper" x="0" y="0" z="8" spawntime="60" />

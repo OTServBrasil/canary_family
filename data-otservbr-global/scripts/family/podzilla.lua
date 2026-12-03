@@ -458,6 +458,451 @@ end
 tick:interval(1000)
 tick:register()
 
+-- ===== Part 2: Protect the Bloom =====
+local B = P.BLOOM
+P.bloom = P.bloom or { players = {}, active = false, bugs = {}, towers = {}, plants = {}, kills = 0 }
+local G = P.bloom
+
+local function bloomIcon(player)
+	player:setIcon("family-podzilla-bloom", CreatureIconCategory_Quests, CreatureIconQuests_Earth, G.kills)
+end
+
+local function bloomPlayers()
+	local list = {}
+	for pid, _ in pairs(G.players) do
+		local player = Player(pid)
+		if player and P.inBox(player:getPosition(), B.from, B.to) then
+			list[#list + 1] = player
+		else
+			G.players[pid] = nil
+			if player then
+				player:removeIcon("family-podzilla-bloom")
+			end
+		end
+	end
+	return list
+end
+
+local function spawnPlant(i)
+	if not G.active then
+		return
+	end
+	local old = G.plants[i] and Creature(G.plants[i])
+	if old then
+		return
+	end
+	local m = Game.createMonster("Wildly Growing Plant", B.plants[i], false, true)
+	if m then
+		m:registerEvent("FamilyPodzillaPlant")
+		G.plants[i] = m:getId()
+	end
+end
+
+local function removeIds(list)
+	for k, id in pairs(list) do
+		local c = Creature(type(id) == "table" and id.id or id)
+		if c then
+			c:remove()
+		end
+		list[k] = nil
+	end
+end
+
+local function endBloom(success)
+	G.active = false
+	for _, player in ipairs(bloomPlayers()) do
+		player:removeIcon("family-podzilla-bloom")
+		if success and P.get(player, "Questline") == 5 then
+			P.set(player, "Questline", 6)
+		end
+		player:teleportTo(B.back)
+		B.back:sendMagicEffect(CONST_ME_TELEPORT)
+		msg(player, success and "The invaders are gone and The Bloom is safe! Report to Two Lips." or "The Bloom has withered. The invaders won this time.")
+	end
+	G.players = {}
+	removeIds(G.bugs)
+	removeIds(G.towers)
+	removeIds(G.plants)
+	if G.bloomId and Creature(G.bloomId) then
+		Creature(G.bloomId):remove()
+	end
+	G.bloomId = nil
+end
+
+local bloomLever = Action()
+function bloomLever.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if G.active then
+		msg(player, "Someone is already protecting The Bloom. Wait until they are done.")
+		return true
+	end
+	local crew = {}
+	for _, member in ipairs(playersIn(B.leverFrom, B.leverTo)) do
+		if P.get(member, "Questline") >= 5 and #crew < #B.start then
+			crew[#crew + 1] = member
+		end
+	end
+	if #crew == 0 then
+		return true
+	end
+	G.active, G.kills, G.started, G.players, G.nextBug = true, 0, os.time(), {}, 0
+	local bloom = Game.createMonster("The Bloom", B.bloom, false, true)
+	G.bloomId = bloom and bloom:getId()
+	for i, member in ipairs(crew) do
+		G.players[member:getId()] = true
+		member:teleportTo(B.start[i])
+		B.start[i]:sendMagicEffect(CONST_ME_TELEPORT)
+		bloomIcon(member)
+		msg(member, "Kill the wildly growing plants, throw their seeds on the fertile earth and let the blooming towers stop the invader bugs before they reach The Bloom!")
+	end
+	for i = 1, #B.plants do
+		spawnPlant(i)
+	end
+	return true
+end
+bloomLever:position(B.lever)
+bloomLever:register()
+
+-- The portal east of Two Lips (BR/EN) to the lever room, and the way back.
+local bloomPortal = MoveEvent()
+function bloomPortal.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player or not enabled() then
+		return true
+	end
+	if position == B.exit then
+		player:teleportTo(B.back)
+		B.back:sendMagicEffect(CONST_ME_TELEPORT)
+		return true
+	end
+	if P.get(player, "Questline") < 5 then
+		player:teleportTo(fromPosition, true)
+		msg(player, "The plant priests do not let you into their sacred garden yet.")
+		return true
+	end
+	player:teleportTo(B.leverArrival)
+	B.leverArrival:sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+bloomPortal:type("stepin")
+bloomPortal:position(B.teleport)
+bloomPortal:position(B.exit)
+bloomPortal:register()
+
+-- A wildly growing plant drops a random powerful seed (BR/EN); seed and plant are back after 60 s and 15 s (BR).
+local plant = CreatureEvent("FamilyPodzillaPlant")
+function plant.onDeath(creature)
+	local pos = creature:getPosition()
+	local id = creature:getId()
+	for i, pid in pairs(G.plants) do
+		if pid == id then
+			G.plants[i] = nil
+			addEvent(spawnPlant, B.plantReturn * 1000, i)
+		end
+	end
+	local seedId = P.ITEM.seeds[math.random(#P.ITEM.seeds)]
+	local seed = Game.createItem(seedId, 1, pos)
+	if seed then
+		addEvent(function()
+			local tile = Tile(pos)
+			local it = tile and tile:getItemById(seedId)
+			if it then
+				it:remove()
+			end
+		end, B.seedLife * 1000)
+	end
+	return true
+end
+plant:register()
+
+-- A seed thrown on fertile earth grows a blooming tower for a minute (BR/EN).
+local fertile = MoveEvent()
+function fertile.onAddItem(moveitem, position)
+	if not enabled() or not G.active or not P.TOWERS[moveitem:getId()] then
+		return true
+	end
+	local kind = moveitem:getId()
+	for _, t in pairs(G.towers) do
+		if Creature(t.id) and t.pos == position then
+			return true
+		end
+	end
+	moveitem:remove()
+	local tower = Game.createMonster("Blooming Tower", position, false, true)
+	if tower then
+		position:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		local entry = { id = tower:getId(), kind = kind, pos = Position(position.x, position.y, position.z), born = os.time(), step = 0 }
+		G.towers[#G.towers + 1] = entry
+		addEvent(function()
+			local c = Creature(entry.id)
+			if c then
+				c:remove()
+			end
+		end, B.towerLife * 1000)
+	end
+	return true
+end
+fertile:type("additem")
+for _, pos in ipairs(B.fertile) do
+	fertile:position(pos)
+end
+fertile:register()
+
+-- The squares a tower's spell reaches (EN: each colour its own pattern; the patterns are ours).
+local function towerArea(t)
+	local def = P.TOWERS[t.kind]
+	local area, c, n = {}, t.pos, def.size
+	t.step = t.step + 1
+	for dx = -n, n do
+		for dy = -n, n do
+			local hit = false
+			if def.shape == "diamond" then
+				hit = math.abs(dx) + math.abs(dy) <= n
+			elseif def.shape == "square" then
+				hit = true
+			elseif def.shape == "plus" then
+				hit = dx == 0 or dy == 0
+			elseif def.shape == "rings" then
+				hit = math.max(math.abs(dx), math.abs(dy)) == (t.step - 1) % n + 1
+			elseif def.shape == "beam" then
+				local dir = (t.step - 1) % 4 -- north, east, south, west: clockwise
+				hit = (dir == 0 and dx == 0 and dy < 0) or (dir == 1 and dy == 0 and dx > 0) or (dir == 2 and dx == 0 and dy > 0) or (dir == 3 and dy == 0 and dx < 0)
+			end
+			if hit and not (dx == 0 and dy == 0) then
+				area[#area + 1] = Position(c.x + dx, c.y + dy, c.z)
+			end
+		end
+	end
+	return area
+end
+
+local function killBug(bug)
+	local pos = bug:getPosition()
+	bug:remove()
+	Game.createItem(P.ITEM.tarsus, 1, pos)
+	pos:sendMagicEffect(CONST_ME_GREEN_RINGS)
+	G.kills = G.kills + 1
+	for _, player in ipairs(bloomPlayers()) do
+		bloomIcon(player)
+	end
+end
+
+function P.bloomTowersCast()
+	for k, t in pairs(G.towers) do
+		if not Creature(t.id) then
+			G.towers[k] = nil
+		else
+			for _, pos in ipairs(towerArea(t)) do
+				pos:sendMagicEffect(CONST_ME_PLANTATTACK)
+				local tile = Tile(pos)
+				local c = tile and tile:getTopCreature()
+				if c and c:isMonster() and c:getName() == "Invader Bug" then
+					killBug(c)
+				end
+			end
+		end
+	end
+end
+
+local towers = GlobalEvent("FamilyPodzillaTowers")
+function towers.onThink(interval)
+	if enabled() and G.active then
+		P.bloomTowersCast()
+	end
+	return true
+end
+towers:interval(B.towerEvery)
+towers:register()
+
+-- The invader bugs walk the track towards The Bloom (BR: north, left, south, right).
+function P.bloomStep()
+	local now = os.time()
+	if #bloomPlayers() == 0 then
+		endBloom(false)
+		return
+	end
+	if G.kills >= B.goal then
+		endBloom(true)
+		return
+	end
+	local bloom = G.bloomId and Creature(G.bloomId)
+	if not bloom or bloom:getHealth() <= 0 or now - G.started > B.limit then
+		endBloom(false)
+		return
+	end
+	for k, b in pairs(G.bugs) do
+		local bug = Creature(b.id)
+		if not bug then
+			G.bugs[k] = nil
+		else
+			local nextIndex = b.index + 1
+			if nextIndex > #B.path then
+				bug:remove()
+				G.bugs[k] = nil
+				local hp = bloom:getHealth() - 1
+				B.bloom:sendMagicEffect(CONST_ME_DRAWBLOOD)
+				if hp <= 0 then
+					endBloom(false)
+					return
+				end
+				bloom:setHealth(hp)
+			else
+				local tile = Tile(B.path[nextIndex])
+				if tile and not tile:getTopCreature() then
+					bug:teleportTo(B.path[nextIndex], true)
+					b.index = nextIndex
+				end
+			end
+		end
+	end
+	if now >= (G.nextBug or 0) then
+		local tile = Tile(B.bugStart)
+		if tile and not tile:getTopCreature() then
+			local bug = Game.createMonster("Invader Bug", B.bugStart, false, true)
+			if bug then
+				G.bugs[#G.bugs + 1] = { id = bug:getId(), index = 1 }
+				G.nextBug = now + B.bugEvery
+			end
+		end
+	end
+end
+
+local bugs = GlobalEvent("FamilyPodzillaBugs")
+function bugs.onThink(interval)
+	if enabled() and G.active then
+		P.bloomStep()
+	end
+	return true
+end
+bugs:interval(B.bugStep)
+bugs:register()
+
+-- ===== Part 2: Quara Quarrel =====
+local H = P.HEART
+P.heart = P.heart or { fire = H.start, nextRise = 0, nextDew = 0, dews = {}, lit = false }
+local HS = P.heart
+
+local function heartPlayers()
+	return playersIn(H.from, H.to)
+end
+
+local function heartIcons()
+	for _, player in ipairs(heartPlayers()) do
+		player:setIcon("family-podzilla-heart", CreatureIconCategory_Quests, CreatureIconQuests_Fire, HS.fire)
+	end
+end
+
+local function heartFree(pos)
+	local tile = Tile(pos)
+	if not tile or not tile:getGround() or tile:hasFlag(TILESTATE_BLOCKSOLID) or tile:getTopCreature() then
+		return false
+	end
+	for _, h in ipairs(H.squares) do
+		if h == pos then
+			return false
+		end
+	end
+	return true
+end
+
+function P.heartTick()
+	local now = os.time()
+	local present = heartPlayers()
+	-- players who left lose the counter by their name
+	for _, player in ipairs(Game.getPlayers()) do
+		if not P.inBox(player:getPosition(), H.from, H.to) then
+			player:removeIcon("family-podzilla-heart")
+		end
+	end
+	if #present == 0 then
+		HS.fire = H.start
+		return
+	end
+	if now >= HS.nextRise then
+		HS.fire = math.min(H.start, HS.fire + 1)
+		HS.nextRise = now + H.rise
+	end
+	if HS.fire > 1 then
+		H.center:sendMagicEffect(CONST_ME_FIREAREA)
+	end
+	-- dews appear on the floor and evaporate (EN: "It will evaporate soon.")
+	for k, d in pairs(HS.dews) do
+		if now >= d.gone then
+			local tile = Tile(d.pos)
+			local it = tile and tile:getItemById(P.ITEM.dew)
+			if it then
+				it:remove()
+			end
+			HS.dews[k] = nil
+		end
+	end
+	local count = 0
+	for _ in pairs(HS.dews) do
+		count = count + 1
+	end
+	if now >= HS.nextDew and count < H.dewMax then
+		for _ = 1, 20 do
+			local pos = Position(math.random(H.from.x, H.to.x), math.random(H.from.y, H.to.y), H.from.z)
+			if heartFree(pos) then
+				if Game.createItem(P.ITEM.dew, 1, pos) then
+					HS.dews[#HS.dews + 1] = { pos = pos, gone = now + H.dewLife }
+				end
+				break
+			end
+		end
+		HS.nextDew = now + H.dewEvery
+	end
+	heartIcons()
+end
+
+local heartEvent = GlobalEvent("FamilyPodzillaHeart")
+function heartEvent.onThink(interval)
+	if enabled() then
+		P.heartTick()
+	end
+	return true
+end
+heartEvent:interval(1000)
+heartEvent:register()
+
+-- A potent dew on the Plant Heart (BR server message): the fire goes down by one; at 1 every player in the room on
+-- this mission is done (EN).
+local dew = Action()
+function dew.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not toPosition then
+		return false
+	end
+	local onHeart = false
+	for _, h in ipairs(H.squares) do
+		if h == toPosition then
+			onHeart = true
+		end
+	end
+	if not onHeart then
+		return false
+	end
+	item:remove(1)
+	HS.fire = math.max(1, HS.fire - 1)
+	toPosition:sendMagicEffect(CONST_ME_LOSEENERGY)
+	player:sendTextMessage(MESSAGE_GAME_HIGHLIGHT, "The dew soothed the burning heart")
+	if HS.fire <= 1 then
+		for _, member in ipairs(heartPlayers()) do
+			if P.get(member, "Questline") == 7 then
+				P.set(member, "Questline", 8)
+				msg(member, "The fire on the Plant Heart is out! Report to Two Lips.")
+			end
+		end
+		HS.fire = H.start
+		HS.nextRise = os.time() + 60
+	end
+	heartIcons()
+	return true
+end
+dew:id(P.ITEM.dew)
+dew:register()
+
 -- Startup: the lair's bucklers and shields.
 local startup = GlobalEvent("FamilyPodzillaStartup")
 function startup.onStartup()

@@ -77478,6 +77478,25 @@ Granted by TibiaGoals.com"/>
 			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
 		</attribute>
 	</item>
+	<!-- FAMILY: The Rise of Podzilla (2026-12-02): Protect the Bloom's seeds were not in our items.xml (names TibiaWiki EN). -->
+	<item id="45646" article="a" name="powerful pink seed">
+		<attribute key="weight" value="30"/>
+	</item>
+	<item id="45647" article="a" name="powerful red seed">
+		<attribute key="weight" value="30"/>
+	</item>
+	<item id="45648" article="a" name="powerful light blue seed">
+		<attribute key="weight" value="30"/>
+	</item>
+	<item id="45649" article="a" name="powerful violet seed">
+		<attribute key="weight" value="30"/>
+	</item>
+	<item id="45650" article="a" name="powerful purple seed">
+		<attribute key="weight" value="30"/>
+	</item>
+	<item id="45651" article="a" name="powerful yellow seed">
+		<attribute key="weight" value="30"/>
+	</item>
 	<item id="45652" article="a" name="preserved pink seed">
 		<attribute key="loottype" value="creature products" />
 		<attribute key="primarytype" value="creature products" />
@@ -80534,6 +80553,10 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<!-- FAMILY: Sweet Dreams sand toys and recipes (2026-11-22): names from the client and the wikis, weights from TibiaWiki EN -->
+	<!-- FAMILY: The Rise of Podzilla (2026-12-02): Quara Quarrel's dew (TibiaWiki EN name and text). -->
+	<item id="48422" article="a" name="potent dew">
+		<attribute key="description" value="This magically enriched dew strengthens and freshens chlorophyll-based organisms. It will evaporate soon."/>
+	</item>
 	<item id="48480" article="a" name="rose milk cake recipe">
 		<attribute key="primarytype" value="decorations"/>
 		<attribute key="weight" value="100"/>
@@ -80549,6 +80572,10 @@ Granted by TibiaGoals.com"/>
 	<item id="48483" article="a" name="rainbow waffles recipe">
 		<attribute key="primarytype" value="decorations"/>
 		<attribute key="weight" value="100"/>
+	</item>
+	<!-- FAMILY: The Rise of Podzilla (2026-12-02): what is left of an Invader Bug (TibiaWiki EN). -->
+	<item id="48512" article="an" name="insect tarsus">
+		<attribute key="weight" value="25"/>
 	</item>
 	<item id="48582" article="a" name="handful of marzipan carrots" plural="handfuls of marzipan carrots">
 		<attribute key="primarytype" value="quest items"/>

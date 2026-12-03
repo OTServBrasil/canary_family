@@ -26,6 +26,21 @@
 -- look), the shields' and bucklers' looks, the bucklers' 2-minute return and half health (family numbers),
 -- the sickle's 25% break chance, the boat back to Edron on the docked expedition ship, Captain Seahorse's
 -- shortcut line and in-between lines, the spawn layout.
+--
+-- Part 2 (2026-12-02), as on the wikis:
+--   * Protect the Bloom: the portal east of Two Lips (BR/EN) leads to a lever room; the lever takes everyone there
+--     into the sacred garden. Invader Bugs walk anticlockwise towards The Bloom (50 health, BR); each that reaches it
+--     costs one point; Wildly Growing Plants drop powerful seeds (6 colours, BR) and come back after 15 s; a seed on
+--     fertile earth grows a blooming tower for 60 s (BR) whose spells kill bugs, which turn into insect tarsi.
+--   * Two Lips: "<Still prove worth!>" and "<You seek heart!...>" (BR).
+--   * Quara Quarrel: in the heart-shaped room (our map, floor 9) quara kindlers and rootthing conservators fight
+--     over the Plant Heart; potent dews on the floor, used on the heart, lower its fire ("The dew soothed the burning
+--     heart", BR); when the fire is down to 1, everyone there on the mission is done (EN). Then Two Lips again (EN).
+--   * The Sprout Sentinel (BR 33819,32000,9): "herder", "help" (BR) starts For the Sprout (part 3).
+-- Ours: the garden (the map had none; tools/family/otbm/podzilla_rooms.py) and its layout, the goal of 50 bugs
+-- (wiki 100 for up to five) and the fire's start at 50 (wiki 100), the bug, dew, fire and tower timings, each
+-- colour's tower pattern, the 15-minute limit, the looks, Two Lips' line after the heart, the Sentinel talking only
+-- after a demon root, the quara kindlers' stats. Not done: the quaras' 5% stronger spells while the heart burns.
 Family = Family or {}
 Family.podzilla = true
 
@@ -42,6 +57,7 @@ P.ITEM = {
 P.GUNTHER_POS = Position(33172, 31778, 7)
 P.ATUI_POS = Position(33833, 32012, 7)
 P.TWO_LIPS_POS = Position(33810, 31983, 6)
+P.SENTINEL_POS = Position(33819, 32000, 9)
 P.EDRON_DOCK = Position(33175, 31771, 6) -- Captain Seahorse's ship (his "kick" squares)
 P.MERIANA = Position(32340, 32539, 7)
 
@@ -174,6 +190,8 @@ P.TWO_LIPS = {
 	{ "invaders", "<You go down! Destroy leader of invaders!>" },
 	{ "leader", "<Before you go, prove worth!>" },
 }
+-- After the Crimson Death Blossom (BR transcript of the report).
+P.TWO_LIPS_LEADER_LATER = "<Still prove worth!>"
 
 function P.atuiHelp(player)
 	local q = P.get(player, "Questline")
@@ -203,14 +221,56 @@ function P.twoLipsWorth(player)
 			return "<You Go! You destroy Crimson Death Blossom!>"
 		end
 		P.set(player, "Questline", 5)
+		q = 5
 	end
-	return "<Crimson Death Blossom defeated! Now enter sacred garden. Use portal! Get seed! Use seed to protect heart bloom!>"
+	if q == 5 then
+		return "<Crimson Death Blossom defeated! Now enter sacred garden. Use portal! Get seed! Use seed to protect heart bloom!>"
+	end
+	if q == 6 or q == 7 then
+		P.set(player, "Questline", 7)
+		return "<You seek heart! Protect heart from evil sea people!>"
+	end
+	-- after the heart (EN: report to Two Lips once again; the line is ours)
+	if q == 8 then
+		P.set(player, "Questline", 9)
+	end
+	return "<Heart saved! You go deeper! Sprout herder needs help below!>"
+end
+
+function P.twoLipsLeader(player)
+	return P.get(player, "Questline") >= 5 and P.TWO_LIPS_LEADER_LATER or nil
+end
+
+-- Sprout Sentinel (TibiaWiki BR transcript): "herder", then "help" starts For the Sprout (part 3).
+P.SENTINEL = {
+	{ "herder", "<Raising sprouts. Countering corruption from below. Need help!>" },
+}
+
+function P.sentinelHelp(player)
+	local q = P.get(player, "Questline")
+	if q < 9 then
+		return "<Herder busy. Help plant priests first!>"
+	end
+	if q == 9 then
+		P.set(player, "Questline", 10)
+	end
+	return "<You help! Go fight pest bugs, protect sprouts long enough! Kill bugs with power of rotten plant matter.>"
 end
 
 function P.describe(player)
 	local q = P.get(player, "Questline")
-	if q >= 5 then
-		return "You destroyed the Crimson Death Blossom's roots. Two Lips lets you enter the sacred garden through the portal east of him."
+	if q >= 10 then
+		return "The Sprout Sentinel needs you to fight pest bugs and protect the sprouts. Use the teleport next to him."
+	elseif q == 9 then
+		return "Two Lips sends you deeper: talk to the Sprout Sentinel on the second floor below the cave hole, north-west, down the ramp."
+	elseif q == 8 then
+		return "The Plant Heart is saved from the quaras' fire. Report to Two Lips."
+	elseif q == 7 then
+		return "Two Lips wants you to protect the Plant Heart: in the heart-shaped room on the second floor below the cave hole, north-east, use the potent dews on the burning heart until its fire is out."
+	elseif q == 6 then
+		return "You protected The Bloom in the sacred garden. Report to Two Lips."
+	elseif q == 5 then
+		return "Two Lips sends you into the sacred garden: the portal east of it. Kill the wildly growing plants, throw their seeds on the fertile earth beside the track and let the blooming towers kill the invader bugs before they reach The Bloom."
 	elseif q == 4 then
 		return string.format("Two Lips wants you to destroy the Crimson Death Blossom. Its lair is behind the vortex under the waterfall on the first floor of the stalk. Kill every Rootthing Buckler, break the magical shields and cut the corrupted roots with an amber sickle (%d/%d).", math.min(P.get(player, "RootsCut"), P.ROOTS_NEEDED), P.ROOTS_NEEDED)
 	elseif q == 3 then
@@ -273,3 +333,65 @@ function P.setupCaptain(keywordHandler, npcHandler)
 		return true
 	end)
 end
+
+-- ===== Part 2 =====
+-- Protect the Bloom (BR/EN; the garden is ours, tools/family/otbm/podzilla_rooms.py).
+P.ITEM.seeds = { 45646, 45647, 45648, 45649, 45650, 45651 } -- powerful pink, red, light blue, violet, purple, yellow
+P.ITEM.tarsus = 48512
+P.BLOOM = {
+	teleport = Position(33836, 31982, 6), -- east of Two Lips (BR/EN)
+	back = Position(33835, 31982, 6),
+	leverFrom = Position(33975, 32051, 7), leverTo = Position(33981, 32055, 7),
+	leverArrival = Position(33976, 32053, 7),
+	lever = Position(33981, 32053, 7),
+	exit = Position(33975, 32051, 7),
+	from = Position(33973, 32061, 7), to = Position(33999, 32087, 7),
+	start = { Position(33985, 32085, 7), Position(33986, 32085, 7), Position(33987, 32085, 7), Position(33988, 32085, 7), Position(33989, 32085, 7) },
+	bloom = Position(33992, 32068, 7), -- The Bloom at the track's north-east corner
+	bugStart = Position(33991, 32068, 7),
+	plants = { Position(33975, 32063, 7), Position(33997, 32063, 7), Position(33975, 32085, 7), Position(33997, 32085, 7) },
+	fertile = {
+		Position(33978, 32067, 7), Position(33978, 32070, 7), Position(33978, 32073, 7), Position(33978, 32076, 7), Position(33978, 32079, 7), Position(33978, 32082, 7),
+		Position(33980, 32066, 7), Position(33981, 32082, 7), Position(33983, 32066, 7), Position(33984, 32082, 7), Position(33986, 32066, 7), Position(33987, 32082, 7),
+		Position(33989, 32066, 7), Position(33990, 32082, 7), Position(33992, 32066, 7), Position(33993, 32082, 7), Position(33994, 32068, 7), Position(33994, 32071, 7),
+		Position(33994, 32074, 7), Position(33994, 32077, 7), Position(33994, 32080, 7),
+	},
+	goal = 50, -- kills (wiki 100 for up to five; family numbers, ours)
+	bloomPoints = 50, -- BR
+	plantReturn = 15, -- seconds (BR)
+	seedLife = 60, towerLife = 60, -- seconds (BR)
+	bugEvery = 3, bugStep = 600, -- ours
+	towerEvery = 1500, -- ours
+	limit = 15 * 60, -- ours
+}
+-- The track: from the bug start west along the north edge, south along the west edge, east along the south edge,
+-- north along the east edge, then The Bloom (BR: north, left, south, right).
+do
+	local path, x0, y0, x1, y1 = {}, 33980, 32068, 33992, 32080
+	for x = 33991, x0, -1 do path[#path + 1] = Position(x, y0, 7) end
+	for y = y0 + 1, y1 do path[#path + 1] = Position(x0, y, 7) end
+	for x = x0 + 1, x1 do path[#path + 1] = Position(x, y1, 7) end
+	for y = y1 - 1, y0 + 1, -1 do path[#path + 1] = Position(x1, y, 7) end
+	P.BLOOM.path = path
+end
+-- Each seed's blooming tower (EN: different patterns; ours: which pattern each colour gets).
+P.TOWERS = {
+	[45646] = { name = "pink", shape = "diamond", size = 2 },
+	[45647] = { name = "red", shape = "rings", size = 4 },
+	[45648] = { name = "light blue", shape = "beam", size = 4 },
+	[45649] = { name = "violet", shape = "square", size = 4 },
+	[45650] = { name = "purple", shape = "square", size = 2 },
+	[45651] = { name = "yellow", shape = "plus", size = 4 },
+}
+
+-- Quara Quarrel (EN/BR): the heart-shaped room on floor 9 (our map), the Plant Heart object, potent dews.
+P.HEART = {
+	from = Position(33871, 31967, 9), to = Position(33892, 31993, 9),
+	squares = { Position(33879, 31980, 9), Position(33880, 31981, 9), Position(33879, 31981, 9), Position(33881, 31981, 9), Position(33880, 31982, 9), Position(33881, 31982, 9) },
+	center = Position(33880, 31981, 9),
+	start = 50, -- wiki 100 for up to five; family numbers (ours)
+	rise = 8, -- seconds for the fire to grow by one (ours)
+	dewEvery = 4, dewMax = 6, dewLife = 30, -- ours
+	-- the quara kindlers and rootthing conservators are spawns in world/otservbr-monster.xml
+}
+P.ITEM.dew = 48422
