@@ -76,9 +76,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("<...>", npc, creature)
 		return true
 	end
-	if MsgContains(message, "leader") and P.twoLipsLeader(player) then
-		npcHandler:say(P.twoLipsLeader(player), npc, creature)
-		return true
+	if MsgContains(message, "leader") then
+		local line = P.twoLipsLeader(player) -- once: from part 4 on it can give the outfit
+		if line then
+			npcHandler:say(line, npc, creature)
+			return true
+		end
 	end
 	if MsgContains(message, "worth") then
 		npcHandler:say(P.twoLipsWorth(player), npc, creature)

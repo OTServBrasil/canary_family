@@ -57,6 +57,30 @@
 -- Ours: both rooms (tools/family/otbm/podzilla_rooms.py) and their layouts, 50 bugs (wiki 100 for five), 4 coins,
 -- every creature's stats except the 15,000 health of the pupated rootthing and thorn lily (EN; halved, family
 -- numbers), looks, the spell patterns, the timings not named above, the hatch chances, the messages not quoted.
+--
+-- Part 4 (2026-12-03, scripts/family/podzilla_part4.lua), as on the wikis:
+--   * Shortcuts after Coin Toss (BR/EN): the orb south of the Coin Toss teleport (33848,31994,10) lets you through
+--     to the stairs down; the second orb (33885,31973,10, same object on our map) and the vine at 33907,32030,9
+--     (BR: down to floor 10) work the same way.
+--   * Death to Marrow (BR/EN): the magic forcefield at 33855,31984,11 leads to the lever room; the lever (on our map,
+--     floor 15) takes up to five players into The Rootkraken's arena (the official rooms on floors 14-15 of our map)
+--     for 15 minutes (BR). The Rootkraken and Doctor Marrow take no damage until the powergenerator is destroyed.
+--     Writhing masses up the west, north and east ramps leave green vortexes that charge you with corrupted energy
+--     (as in For the Sprout); that energy breaks the rampant barriers up the south ramp; a gold coin tossed on the
+--     powergenerator at their end destroys it. Rotten Plant Things come in waves (up to 9, BR) and grow angry, then
+--     frenzied; a frenzied one's hit raises your counter, which starts at 100, makes every hit in the fight stronger
+--     and falls by 10 every 4 s to 100 (EN). Preserved seeds thrown on the soil grow blooming towers (EN, optional).
+--     Doctor Marrow flees at half health (EN/BR, his EN lines). The first kill gives an amber crusher (EN).
+--   * Two Lips "leader": "<Leader defeated! We save! Receive garment as reward!>" and the Rootwalker outfit (BR).
+--   * Addons (BR/EN): use a strange inedible fruit (The Rootkraken's loot) for the first, a petrified leaf for the
+--     second; both give The Rootwalker achievement (BR). Petaloid (BR 33826,31983,6; EN one square north-west) takes
+--     20 processed blue tea leaves for Podzilla's Finest or, rarely, a petrified leaf (BR talk). The leaves appear
+--     under quaras killed in the two drowning areas of the bottom (BR), where the water hurts you (BR).
+-- Ours: the lever room's use, the arena's start squares and boss spots, the barriers' places and the three energy
+-- hits each takes, the plant things' stats (EN 100,000 health; a quarter here, family numbers), looks and timings,
+-- 3 plants a wave every 30 s, +25 counter per frenzied hit, the energy's damage, the towers' shapes, the 20%
+-- chance of a petrified leaf ("rarely", BR), 10% for tea leaves under a quara, the drowning damage, the messages
+-- and lines not quoted, the shortcuts' landing squares where the BR square is a wall on our map.
 Family = Family or {}
 Family.podzilla = true
 
@@ -254,7 +278,19 @@ function P.twoLipsWorth(player)
 end
 
 function P.twoLipsLeader(player)
-	return P.get(player, "Questline") >= 5 and P.TWO_LIPS_LEADER_LATER or nil
+	local q = P.get(player, "Questline")
+	if q == 16 then -- part 4: The Rootkraken is dead (BR line and reward)
+		P.set(player, "Questline", 17)
+		player:addOutfit(P.OUTFIT[1])
+		player:addOutfit(P.OUTFIT[2])
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		return "<Leader defeated! We save! Receive garment as reward!>"
+	elseif q >= 17 then
+		return "<Leader gone! Plant safe! Wear garment, walk roots!>" -- ours
+	elseif q == 15 then
+		return "<You go down! Destroy leader of invaders!>" -- BR (the "invaders" line)
+	end
+	return q >= 5 and P.TWO_LIPS_LEADER_LATER or nil
 end
 
 -- Sprout Sentinel (TibiaWiki BR transcript): "herder", then "help" starts For the Sprout (part 3).
@@ -291,8 +327,17 @@ end
 
 function P.describe(player)
 	local q = P.get(player, "Questline")
-	if q >= 15 then
-		return "You destroyed the powergenerator that fed the shimmer-wall around Doctor Marrow's lair. The way to his lair is open: the blue sphere south of the Coin Toss teleport, at the bottom of the plant."
+	if q >= 17 then
+		local text = "Two Lips gave you the Rootwalker outfit for defeating the leader of the invaders."
+		local first, second = P.hasAddon(player, 1), P.hasAddon(player, 2)
+		if not (first and second) then
+			text = text .. " Addons: use a strange inedible fruit (The Rootkraken carries one now and then) for the first" .. (first and " (done)" or "") .. ", a petrified leaf for the second" .. (second and " (done)" or "") .. ". Petaloid, next to Two Lips, rewards 20 processed blue tea leaves from the quaras of the drowning areas at the bottom; sometimes there is a petrified leaf among them."
+		end
+		return text
+	elseif q == 16 then
+		return "The Rootkraken is dead. Tell Two Lips that the leader of the invaders is defeated."
+	elseif q == 15 then
+		return "The shimmer-wall around Doctor Marrow's lair is gone. Use the orb south of the Coin Toss teleport, go down the stairs and find the magic forcefield in the middle of the floor below. Bring gold coins: The Rootkraken and Doctor Marrow cannot be hurt until you kill a writhing mass up the west, north or east ramp, take the energy of its green vortex to the barriers up the south ramp and toss a coin on the powergenerator behind them."
 	elseif q == 14 then
 		return "The Sprout Sentinel wants you to break the shimmer-wall of the enemy leader. Take some gold coins to the teleport at the bottom of the plant (third floor below the cave hole) and destroy the powergenerator."
 	elseif q == 13 or (q == 12 and P.get(player, "PupatedKilled") >= P.PUPATED_NEEDED) then
@@ -500,3 +545,142 @@ P.COIN = {
 	},
 	growthReturn = 20, -- ours
 }
+
+-- ===== Part 4 =====
+P.OUTFIT = { 1775, 1774 } -- Rootwalker male, female (outfits.xml)
+P.ITEM.fruit = 48514 -- strange inedible fruit (addon 1)
+P.ITEM.petrified = 48515 -- petrified leaf (addon 2)
+P.ITEM.teaLeaves = 48420 -- processed blue tea leaves (EN id)
+P.ITEM.finest = 48419 -- Podzilla's Finest (EN id)
+P.ITEM.crusher = 46628 -- amber crusher
+P.ITEM.coin = 3031
+P.ITEM.orb = 33017
+P.ITEM.preservedSeeds = { 45652, 45653, 45654, 45655, 45656, 45657, 48505 }
+P.PETALOID_POS = Position(33826, 31983, 6) -- BR (EN 33824,31982)
+
+function P.hasAddon(player, n)
+	return player:hasOutfit(P.OUTFIT[1], n) or player:hasOutfit(P.OUTFIT[2], n)
+end
+
+-- Shortcuts (BR/EN): the orbs let you through the wall they stand in; the vine leads to floor 10 (BR 33907,32030,10
+-- is a wall on our map and its cave there has no way out: the nearest square of the main floor, ours).
+P.ORBS = {
+	{ pos = Position(33848, 31994, 10), a = Position(33848, 31993, 10), b = Position(33848, 31995, 10) },
+	{ pos = Position(33885, 31973, 10), a = Position(33883, 31973, 10), b = Position(33886, 31973, 10) },
+}
+P.VINE = { pos = Position(33907, 32030, 9), to = Position(33887, 32030, 10) }
+
+-- The Rootkraken (BR/EN; the official rooms of our map, floors 14-15; numbers marked "ours").
+local function sq(list, z)
+	local out = {}
+	for _, v in ipairs(list) do
+		out[#out + 1] = Position(32500 + v[1], 32900 + v[2], z)
+	end
+	return out
+end
+P.ROOT = {
+	entry = Position(33855, 31984, 11), -- the magic forcefield (BR/EN lever spot)
+	back = Position(33854, 31984, 11), -- where you come out (ours)
+	leverArrival = Position(32560, 32943, 15),
+	lever = Position(32563, 32940, 15), -- the lever on our map
+	leverExit = Position(32558, 32941, 15), -- the lever room's forcefield
+	lane = { Position(32563, 32941, 15), Position(32563, 32942, 15), Position(32563, 32943, 15), Position(32563, 32944, 15), Position(32563, 32945, 15) },
+	start = { Position(32529, 32947, 15), Position(32530, 32947, 15), Position(32531, 32947, 15), Position(32532, 32947, 15), Position(32533, 32947, 15) },
+	arenaExit = Position(32543, 32936, 15), -- the arena's forcefield
+	boss = Position(32531, 32933, 15), marrow = Position(32522, 32941, 15), -- ours
+	areas = {
+		{ from = Position(32515, 32925, 15), to = Position(32550, 32956, 15) }, -- main room
+		{ from = Position(32490, 32900, 14), to = Position(32582, 32982, 14) }, -- ramps up: three rooms and the south way
+	},
+	masses = { Position(32533, 32914, 14), Position(32505, 32935, 14), Position(32559, 32945, 14) }, -- north, west, east
+	barriers = {
+		{ Position(32525, 32965, 14), Position(32526, 32965, 14), Position(32527, 32965, 14), Position(32528, 32965, 14), Position(32529, 32965, 14) },
+		{ Position(32531, 32972, 14), Position(32532, 32972, 14), Position(32533, 32972, 14) },
+	},
+	generator = Position(32534, 32979, 14),
+	soil = sq({ { 29, 39 }, { 29, 40 }, { 29, 41 }, { 30, 38 }, { 30, 39 }, { 30, 40 }, { 30, 41 }, { 30, 42 }, { 31, 37 }, { 31, 38 }, { 31, 39 }, { 31, 40 }, { 31, 41 }, { 31, 42 }, { 31, 43 }, { 32, 37 }, { 32, 38 }, { 32, 39 }, { 32, 40 }, { 32, 41 }, { 32, 42 }, { 32, 43 }, { 33, 37 }, { 33, 38 }, { 33, 39 }, { 33, 40 }, { 33, 41 }, { 33, 42 }, { 33, 43 }, { 34, 38 }, { 34, 39 }, { 34, 40 }, { 34, 41 }, { 34, 42 }, { 35, 39 }, { 35, 40 }, { 35, 41 } }, 15),
+	limit = 15 * 60, -- BR
+	counterStart = 100, counterMin = 100, counterFall = 10, counterEvery = 4, -- EN
+	counterFrenzied = 25, -- per hit of a frenzied plant thing (ours)
+	maxPlants = 9, -- BR
+	waveEvery = 30, perWave = 3, grow = 40, -- ours
+	charge = 9, castEvery = 5, -- as in For the Sprout (BR)
+	vortexLife = 30, massReturn = 30, -- ours
+	barrierHits = 3, -- energy hits a barrier takes (ours)
+	energyPlant = 5000, -- energy damage to a plant thing (ours)
+	towerLife = 60, towerEvery = 2000, -- as in Protect the Bloom (BR)
+	vortex = 22761,
+}
+-- Blooming towers from preserved seeds (EN table: damage to The Rootkraken / to plant things; the shapes as in part 2).
+P.ROOT_TOWERS = {
+	[48505] = { name = "dark", shape = "square", size = 3, boss = 1050, plant = 35000 },
+	[45652] = { name = "pink", shape = "diamond", size = 2, boss = 450, plant = 15000 },
+	[45656] = { name = "purple", shape = "square", size = 2, boss = 165, plant = 5500 },
+	[45654] = { name = "light blue", shape = "beam", size = 4, boss = 300, plant = 10500 }, -- boss damage ours (EN "?")
+	[45653] = { name = "red", shape = "rings", size = 4, boss = 780, plant = 13750 },
+	[45655] = { name = "violet", shape = "square", size = 4, boss = 300, plant = 10000 }, -- ours (EN "?")
+	[45657] = { name = "yellow", shape = "plus", size = 4, boss = 310, plant = 12500 },
+}
+
+function P.inRoot(pos)
+	for _, a in ipairs(P.ROOT.areas) do
+		if P.inBox(pos, a.from, a.to) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Petaloid (TibiaWiki BR transcript).
+P.PETALOID = {
+	greet = "<Greeting, requiring help! Take advice? Have blue leaves? Ask!>",
+	leaves = "<Blue leaves, bottom of the sea. Exquisity! Interest?>",
+	room = "<Leaves with you? Made room for reward?>",
+	finest = "<~Exquisite!~ Petaloid reward - gratefulness! Tea and good wish, gather more - return!>",
+	special = "<~Superordinary!~ Petrified leaf among leaves - impressed! Stranger better use! Tea, good wish and special reward - take care!>",
+	missing = "<No blue leaves! Twenty needed! Bottom of the sea, return!>", -- ours
+	noRoom = "<No room! Make room, return!>", -- ours
+	no = "<Hmm. Return with leaves!>", -- ours
+}
+P.TEA_NEEDED = 20 -- BR
+P.PETRIFIED_CHANCE = 20 -- percent ("rarely", BR; ours)
+P.TEA_CHANCE = 10 -- percent under a quara killed in a drowning area (ours)
+P.DROWNING = { -- the two drowning areas (BR 33816,31994,11 and 33899,32004 - floor 11 on our map), deep-sea floor only
+	{ from = Position(33800, 31969, 11), to = Position(33827, 32007, 11) },
+	{ from = Position(33859, 31992, 11), to = Position(33899, 32019, 11) },
+}
+P.DEEP_FLOOR = { [48566] = true, [48567] = true, [48568] = true, [48569] = true, [48570] = true, [48571] = true, [48572] = true, [48573] = true, [48574] = true, [48575] = true }
+
+function P.inDrowning(pos)
+	local inside = false
+	for _, a in ipairs(P.DROWNING) do
+		if P.inBox(pos, a.from, a.to) then
+			inside = true
+		end
+	end
+	if not inside then
+		return false
+	end
+	local tile = Tile(pos)
+	local ground = tile and tile:getGround()
+	return ground and P.DEEP_FLOOR[ground:getId()] or false
+end
+
+function P.petaloidTrade(player)
+	if player:getItemCount(P.ITEM.teaLeaves) < P.TEA_NEEDED then
+		return P.PETALOID.missing
+	end
+	local special = math.random(100) <= P.PETRIFIED_CHANCE
+	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
+	if player:getFreeCapacity() < 150 or not backpack or backpack:getEmptySlots(true) < (special and 2 or 1) then
+		return P.PETALOID.noRoom
+	end
+	player:removeItem(P.ITEM.teaLeaves, P.TEA_NEEDED)
+	player:addItem(P.ITEM.finest, 1)
+	if special then
+		player:addItem(P.ITEM.petrified, 1)
+		return P.PETALOID.special
+	end
+	return P.PETALOID.finest
+end
+

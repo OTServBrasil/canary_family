@@ -12,7 +12,7 @@ return {
 			storageId = S.Questline,
 			missionId = 11311,
 			startValue = 1,
-			endValue = 5,
+			endValue = 17,
 			description = function(player)
 				return FamilyPodzilla and FamilyPodzilla.describe(player) or ""
 			end,

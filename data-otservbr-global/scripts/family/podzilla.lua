@@ -650,9 +650,10 @@ for _, pos in ipairs(B.fertile) do
 end
 fertile:register()
 
--- The squares a tower's spell reaches (EN: each colour its own pattern; the patterns are ours).
-local function towerArea(t)
-	local def = P.TOWERS[t.kind]
+-- The squares a tower's spell reaches (EN: each colour its own pattern; the patterns are ours). Part 4 uses it for
+-- the towers in The Rootkraken's arena (def from P.ROOT_TOWERS).
+function P.towerArea(t, def)
+	def = def or P.TOWERS[t.kind]
 	local area, c, n = {}, t.pos, def.size
 	t.step = t.step + 1
 	for dx = -n, n do
@@ -694,7 +695,7 @@ function P.bloomTowersCast()
 		if not Creature(t.id) then
 			G.towers[k] = nil
 		else
-			for _, pos in ipairs(towerArea(t)) do
+			for _, pos in ipairs(P.towerArea(t)) do
 				pos:sendMagicEffect(CONST_ME_PLANTATTACK)
 				local tile = Tile(pos)
 				local c = tile and tile:getTopCreature()

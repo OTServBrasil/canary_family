@@ -80553,6 +80553,15 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<!-- FAMILY: Sweet Dreams sand toys and recipes (2026-11-22): names from the client and the wikis, weights from TibiaWiki EN -->
+	<!-- FAMILY: The Rise of Podzilla part 4 (2026-12-03): Petaloid's tea and the tea leaves (TibiaWiki EN/BR names, texts, weights). -->
+	<item id="48419" name="Podzilla's Finest">
+		<attribute key="description" value="The exotic blue leaves this exquisite tea is made of grow within the bowels of a gigantic carnivorous plant."/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="48420" name="processed blue tea leaves">
+		<attribute key="description" value="The decent flavour emanating from these exotic leaves is subtly sweet and spicy. Processed by creatures of the deep sea, they can be brewn as a tea. Inhaling its alluring scent makes your eyes sting."/>
+		<attribute key="weight" value="150"/>
+	</item>
 	<!-- FAMILY: The Rise of Podzilla (2026-12-02): Quara Quarrel's dew (TibiaWiki EN name and text). -->
 	<item id="48422" article="a" name="potent dew">
 		<attribute key="description" value="This magically enriched dew strengthens and freshens chlorophyll-based organisms. It will evaporate soon."/>

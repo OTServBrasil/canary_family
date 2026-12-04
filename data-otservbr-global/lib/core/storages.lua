@@ -3217,7 +3217,7 @@ Storage = {
 		-- Used by data-otservbr-global/lib/others/family_podzilla.lua and quest catalog 072.
 		U13_40 = {
 			Podzilla = {
-				Questline = 47971, -- 1 Gunther, 2 sea journey done, 3 Atui, 4 Two Lips (Crimson Death Blossom), 5 Crimson Death Blossom done, 6 the Bloom protected, 7 Two Lips: the heart, 8 the heart healed, 9 Two Lips: go deeper, 10 Sprout Sentinel: For the Sprout, 11 sprouts saved, 12 Sentinel: cocoons, 13 cocoons done, 14 Sentinel: Coin Toss, 15 Coin Toss done (part 4 continues)
+				Questline = 47971, -- 1 Gunther, 2 sea journey done, 3 Atui, 4 Two Lips (Crimson Death Blossom), 5 Crimson Death Blossom done, 6 the Bloom protected, 7 Two Lips: the heart, 8 the heart healed, 9 Two Lips: go deeper, 10 Sprout Sentinel: For the Sprout, 11 sprouts saved, 12 Sentinel: cocoons, 13 cocoons done, 14 Sentinel: Coin Toss, 15 Coin Toss done, 16 The Rootkraken killed, 17 Two Lips gave the Rootwalker outfit (part 4)
 				RootEaten = 47972, -- 1 after eating a demon root
 				RootsEaten = 47973, -- demon roots eaten (Holzkopf at 100)
 				RootsCut = 47974, -- Crimson Death Blossom: corrupted roots cut (10)

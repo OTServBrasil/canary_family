@@ -1,6 +1,6 @@
 -- Gaia Family server: The Rise of Podzilla check (2026-12-02), part 1. Gunther's chain and question, Captain
 -- Seahorse's "gunther" and "shortcut", Atui's whole talk and "help", Two Lips with and without a demon root and
--- its report, all against the TibiaWiki BR transcripts. Run from the repository root:
+-- its report, all against the TibiaWiki BR transcripts. Part 4: Two Lips' "leader" reward and Petaloid. Run from the repository root:
 --   luajit tools/family/npc_talk/podzilla.lua
 
 local T = dofile("tools/family/npc_talk/npc_talk.lua")
@@ -156,5 +156,64 @@ T.check("quest log part 3", has(F.describe(r), "gold coins"))
 r.storage[S.Questline] = 12
 r.storage[S.PupatedKilled] = 7
 T.check("quest log counts pupated", has(F.describe(r), "(7/20)"))
+
+-- Part 4: Two Lips "leader" after The Rootkraken (BR) and Petaloid (BR transcript)
+local function rootwalker(o)
+	local w = player(o)
+	rawset(w, "outfits", {})
+	rawset(w, "addOutfit", function(self, look) self.outfits[look] = true end)
+	rawset(w, "hasOutfit", function(self, look, addon) return self.outfits[look] == true and not addon end)
+	rawset(w, "getFreeCapacity", function() return 100000 end)
+	rawset(w, "getSlotItem", function() return { getEmptySlots = function() return 10 end } end)
+	return w
+end
+local w = rootwalker({})
+w.storage[S.RootEaten] = 1
+w.storage[S.Questline] = 15
+lips:say(w, "hi")
+T.check("Two Lips leader before the boss (BR)", lips:say(w, "leader") == "<You go down! Destroy leader of invaders!>" and w.storage[S.Questline] == 15)
+w.storage[S.Questline] = 16
+a = lips:say(w, "leader")
+T.check("Two Lips leader defeated (BR)", a == "<Leader defeated! We save! Receive garment as reward!>" and w.storage[S.Questline] == 17 and w.outfits[1774] and w.outfits[1775], a)
+T.check("Two Lips leader afterwards (ours)", has(lips:say(w, "leader"), "Leader gone") and w.storage[S.Questline] == 17)
+lips:say(w, "bye")
+T.check("quest log after the outfit", has(F.describe(w), "strange inedible fruit"))
+w.storage[S.Questline] = 15
+T.check("quest log part 4", has(F.describe(w), "orb south of the Coin Toss teleport"))
+w.storage[S.Questline] = 16
+T.check("quest log report", has(F.describe(w), "Tell Two Lips"))
+
+local petaloid = T.load("data-otservbr-global/npc/petaloid.lua")
+local n = rootwalker({})
+a = petaloid:say(n, "hi")
+T.check("Petaloid without a root (ours)", has(a, "you hear nothing"), a)
+T.check("Petaloid silent without a root (ours)", petaloid:say(n, "leaves") == "<...>")
+petaloid:say(n, "bye")
+n.storage[S.RootEaten] = 1
+a = petaloid:say(n, "hi")
+T.check("Petaloid greeting (BR)", a == F.PETALOID.greet and a == "<Greeting, requiring help! Take advice? Have blue leaves? Ask!>", a)
+a = petaloid:say(n, "leaves")
+T.check("Petaloid leaves (BR)", a == "<Blue leaves, bottom of the sea. Exquisity! Interest?>", a)
+a = petaloid:say(n, "yes")
+T.check("Petaloid room (BR)", a == "<Leaves with you? Made room for reward?>", a)
+a = petaloid:say(n, "yes")
+T.check("Petaloid without leaves (ours)", a == F.PETALOID.missing, a)
+n.items[F.ITEM.teaLeaves] = 25
+local oldRandom = math.random
+math.random = function(a1, b1) if b1 then return a1 end return 100 end -- no petrified leaf
+petaloid:say(n, "leaves")
+petaloid:say(n, "yes")
+a = petaloid:say(n, "yes")
+T.check("Petaloid reward (BR)", a == "<~Exquisite!~ Petaloid reward - gratefulness! Tea and good wish, gather more - return!>" and n.items[F.ITEM.teaLeaves] == 5 and n.items[F.ITEM.finest] == 1 and not n.items[F.ITEM.petrified], a)
+n.items[F.ITEM.teaLeaves] = 20
+math.random = function(a1, b1) if b1 then return a1 end return 1 end -- petrified leaf
+petaloid:say(n, "leaves")
+petaloid:say(n, "yes")
+a = petaloid:say(n, "yes")
+T.check("Petaloid petrified leaf (BR)", a == "<~Superordinary!~ Petrified leaf among leaves - impressed! Stranger better use! Tea, good wish and special reward - take care!>" and n.items[F.ITEM.teaLeaves] == 0 and n.items[F.ITEM.finest] == 2 and n.items[F.ITEM.petrified] == 1, a)
+math.random = oldRandom
+petaloid:say(n, "leaves")
+T.check("Petaloid no (ours)", petaloid:say(n, "no") == F.PETALOID.no)
+petaloid:say(n, "bye")
 
 T.finish()
