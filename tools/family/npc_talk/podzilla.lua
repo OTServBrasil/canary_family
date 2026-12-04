@@ -138,4 +138,23 @@ sentinel:say(early, "hi")
 T.check("Sentinel before Two Lips (ours)", has(sentinel:say(early, "help"), "Help plant priests first") and early.storage[S.Questline] == 5)
 sentinel:say(early, "bye")
 T.check("quest log part 2", has(F.describe(r), "pest bugs") and has(F.describe(early), "sacred garden"))
+-- Part 3: the Sentinel after the sprouts and the cocoons
+sentinel:say(r, "hi")
+T.check("Sentinel before the sprouts are saved (BR)", has(sentinel:say(r, "help"), "Go fight pest bugs") and r.storage[S.Questline] == 10)
+r.storage[S.Questline] = 11
+a = sentinel:say(r, "help")
+T.check("Sentinel cocoons (BR)", a == "<You helped! Sprout safe! But Crimson Death Blossom not defeated! Spreads cocoons! You destroy cocoons!>" and r.storage[S.Questline] == 12, a)
+r.storage[S.PupatedKilled] = 19
+T.check("Sentinel waits for 20 (BR line again)", has(sentinel:say(r, "help"), "You destroy cocoons!") and r.storage[S.Questline] == 12)
+r.storage[S.PupatedKilled] = 20
+r.storage[S.Questline] = 13
+a = sentinel:say(r, "help")
+T.check("Sentinel shimmer-wall (BR)", a == "<Praised be killer of inanimate cocoons! Now find way to break shimmer-wall of enemy leader!>" and r.storage[S.Questline] == 14, a)
+T.check("Sentinel again", has(sentinel:say(r, "help"), "shimmer-wall") and r.storage[S.Questline] == 14)
+sentinel:say(r, "bye")
+T.check("quest log part 3", has(F.describe(r), "gold coins"))
+r.storage[S.Questline] = 12
+r.storage[S.PupatedKilled] = 7
+T.check("quest log counts pupated", has(F.describe(r), "(7/20)"))
+
 T.finish()

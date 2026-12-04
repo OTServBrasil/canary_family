@@ -41,6 +41,22 @@
 -- (wiki 100 for up to five) and the fire's start at 50 (wiki 100), the bug, dew, fire and tower timings, each
 -- colour's tower pattern, the 15-minute limit, the looks, Two Lips' line after the heart, the Sentinel talking only
 -- after a demon root, the quara kindlers' stats. Not done: the quaras' 5% stronger spells while the heart burns.
+--
+-- Part 3 (2026-12-03, scripts/family/podzilla_part3.lua), as on the wikis:
+--   * For the Sprout: the teleport next to the Sprout Sentinel (BR/EN) leads to a lever room; pest bugs try to eat the
+--     fledgling sprouts; killing a writhing mass leaves a green vortex that charges you with corrupted energy, a
+--     spell every 5 s, 9 times (BR), in a random pattern that kills the bugs and also hurts the sprouts (EN).
+--     "VICTORY! You defeated enough pest bugs to frighten them off!" (BR); after a failure 2 hours of rest (BR).
+--   * Symbiosis / Crimson Death Blossom II: the Sentinel's lines (BR); for two hours after the 13 roots, rootthing
+--     cocoons on the 29 BR spots of floors 8 and 9; each hatches into a pupated or enraged pupated rootthing, a
+--     blightling or a thorn lily (EN); 20 pupated ones for everyone who hurt them (EN, shared kills).
+--   * Coin Toss: the teleport at the bottom (BR/EN) leads to a lever room and a maze; hitting the charged energy coil
+--     makes an Overload and the coil recharges in 60 s (BR); an Overload killed next to the weakened energy barrier
+--     blows it up (BR/EN); powered barriers are immortal; a gold coin tossed on the powergenerator hurts it and it
+--     moves (EN); undergrowths grow back elsewhere (BR); 10 minutes (BR); out among the quaras (BR).
+-- Ours: both rooms (tools/family/otbm/podzilla_rooms.py) and their layouts, 50 bugs (wiki 100 for five), 4 coins,
+-- every creature's stats except the 15,000 health of the pupated rootthing and thorn lily (EN; halved, family
+-- numbers), looks, the spell patterns, the timings not named above, the hatch chances, the messages not quoted.
 Family = Family or {}
 Family.podzilla = true
 
@@ -246,6 +262,8 @@ P.SENTINEL = {
 	{ "herder", "<Raising sprouts. Countering corruption from below. Need help!>" },
 }
 
+P.PUPATED_NEEDED = 20 -- per player (BR/EN)
+
 function P.sentinelHelp(player)
 	local q = P.get(player, "Questline")
 	if q < 9 then
@@ -253,14 +271,38 @@ function P.sentinelHelp(player)
 	end
 	if q == 9 then
 		P.set(player, "Questline", 10)
+		q = 10
 	end
-	return "<You help! Go fight pest bugs, protect sprouts long enough! Kill bugs with power of rotten plant matter.>"
+	if q == 10 then
+		return "<You help! Go fight pest bugs, protect sprouts long enough! Kill bugs with power of rotten plant matter.>"
+	end
+	if q == 11 then
+		P.set(player, "Questline", 12)
+		q = 12
+	end
+	if q == 12 and P.get(player, "PupatedKilled") < P.PUPATED_NEEDED then
+		return "<You helped! Sprout safe! But Crimson Death Blossom not defeated! Spreads cocoons! You destroy cocoons!>"
+	end
+	if q == 12 or q == 13 then
+		P.set(player, "Questline", 14)
+	end
+	return "<Praised be killer of inanimate cocoons! Now find way to break shimmer-wall of enemy leader!>"
 end
 
 function P.describe(player)
 	local q = P.get(player, "Questline")
-	if q >= 10 then
-		return "The Sprout Sentinel needs you to fight pest bugs and protect the sprouts. Use the teleport next to him."
+	if q >= 15 then
+		return "You destroyed the powergenerator that fed the shimmer-wall around Doctor Marrow's lair. The way to his lair is open: the blue sphere south of the Coin Toss teleport, at the bottom of the plant."
+	elseif q == 14 then
+		return "The Sprout Sentinel wants you to break the shimmer-wall of the enemy leader. Take some gold coins to the teleport at the bottom of the plant (third floor below the cave hole) and destroy the powergenerator."
+	elseif q == 13 or (q == 12 and P.get(player, "PupatedKilled") >= P.PUPATED_NEEDED) then
+		return "You killed 20 pupated rootthings. Report to the Sprout Sentinel."
+	elseif q == 12 then
+		return string.format("The Sprout Sentinel wants you to destroy the cocoons the Crimson Death Blossom spreads in the stalk (only for two hours after its 13 roots were cut). Kill the cocoons; kill the pupated rootthings that hatch (%d/%d).", math.min(P.get(player, "PupatedKilled"), P.PUPATED_NEEDED), P.PUPATED_NEEDED)
+	elseif q == 11 then
+		return "You saved the fledgling sprouts. Report to the Sprout Sentinel."
+	elseif q == 10 then
+		return "The Sprout Sentinel needs you to fight pest bugs and protect the sprouts. Use the teleport next to him; kill the writhing masses and step on their green vortexes to be charged with corrupted energy."
 	elseif q == 9 then
 		return "Two Lips sends you deeper: talk to the Sprout Sentinel on the second floor below the cave hole, north-west, down the ramp."
 	elseif q == 8 then
@@ -395,3 +437,66 @@ P.HEART = {
 	-- the quara kindlers and rootthing conservators are spawns in world/otservbr-monster.xml
 }
 P.ITEM.dew = 48422
+
+-- ===== Part 3 =====
+P.SENTINEL_TELEPORT = Position(33820, 31999, 9)
+P.SENTINEL_BACK = Position(33819, 32001, 9)
+-- For the Sprout (BR/EN; the room is ours, tools/family/otbm/podzilla_rooms.py).
+P.SPROUT = {
+	leverFrom = Position(34007, 32051, 7), leverTo = Position(34011, 32055, 7),
+	leverArrival = Position(34008, 32053, 7),
+	lever = Position(34011, 32053, 7),
+	exit = Position(34007, 32051, 7),
+	from = Position(34005, 32061, 7), to = Position(34039, 32095, 7),
+	start = { Position(34020, 32086, 7), Position(34021, 32086, 7), Position(34022, 32086, 7), Position(34023, 32086, 7), Position(34024, 32086, 7) },
+	sprouts = { Position(34020, 32076, 7), Position(34024, 32076, 7), Position(34020, 32080, 7), Position(34024, 32080, 7), Position(34022, 32075, 7), Position(34022, 32081, 7), Position(34019, 32078, 7), Position(34025, 32078, 7) },
+	masses = { Position(34022, 32062, 7), Position(34022, 32094, 7), Position(34006, 32078, 7), Position(34038, 32078, 7) },
+	corners = { Position(34006, 32062, 7), Position(34038, 32062, 7), Position(34006, 32094, 7), Position(34038, 32094, 7) },
+	goal = 50, -- bugs (wiki 100 for up to five; family numbers, ours)
+	rest = 2 * 60 * 60, -- after a failure (BR)
+	charge = 45, casts = 9, castEvery = 5, -- BR: 45 seconds, a spell every 5 seconds, 9 times
+	vortexLife = 30, massReturn = 30, -- ours
+	bugEvery = 2, bugStep = 700, bugBite = 25, -- ours
+	sproutHurt = 100, -- what the players' energy does to a sprout (EN: it hurts them; amount ours)
+	limit = 15 * 60, -- ours
+	vortex = 22761, -- the green vortex (Podzilla's own)
+}
+-- The cocoons (BR coordinates; active for two hours after the 13 roots, EN).
+P.COCOONS = {
+	Position(33846, 31982, 8), Position(33826, 31976, 8), Position(33809, 31982, 8), Position(33810, 32027, 8), Position(33822, 32035, 8), Position(33805, 32071, 8), Position(33815, 32081, 8),
+	Position(33835, 32085, 8), Position(33895, 32077, 8), Position(33892, 32067, 8), Position(33901, 32052, 8), Position(33868, 31980, 8), Position(33867, 31994, 8),
+	Position(33802, 32010, 9), Position(33799, 31975, 9), Position(33845, 31975, 9), Position(33865, 31968, 9), Position(33903, 31978, 9), Position(33906, 31991, 9), Position(33866, 32026, 9),
+	Position(33871, 32037, 9), Position(33910, 32072, 9), Position(33911, 32069, 9), Position(33913, 32064, 9), Position(33912, 32061, 9), Position(33905, 32065, 9), Position(33800, 32083, 9),
+	Position(33800, 32052, 9), Position(33805, 32026, 9),
+}
+P.COCOON_RETURN = 3 * 60 -- ours
+-- What hatches (EN: four creatures; the chances are ours).
+P.HATCH = { { "Pupated Rootthing", 35 }, { "Enraged Pupated Rootthing", 15 }, { "Blightling", 25 }, { "Thorn Lily", 25 } }
+-- Coin Toss (BR/EN; the maze is ours).
+P.COIN = {
+	teleport = Position(33848, 31986, 10), -- BR/EN
+	outside = Position(33848, 31990, 10), -- "in the middle of the quaras" (BR), ours
+	leverFrom = Position(33973, 32095, 7), leverTo = Position(33977, 32099, 7),
+	leverArrival = Position(33974, 32097, 7),
+	lever = Position(33977, 32097, 7),
+	leverExit = Position(33973, 32095, 7),
+	from = Position(33971, 32105, 7), to = Position(34007, 32141, 7),
+	start = { Position(33987, 32126, 7), Position(33988, 32126, 7), Position(33990, 32126, 7), Position(33991, 32126, 7), Position(33986, 32126, 7) },
+	coil = Position(33989, 32121, 7),
+	exit = Position(33989, 32125, 7),
+	coilRecharge = 60, -- BR
+	limit = 10 * 60, -- BR
+	hits = 4, -- coins to destroy the generator (ours, family numbers)
+	blast = 2, -- an Overload's explosion reaches this far (ours)
+	ways = {
+		{ name = "north", barriers = { Position(33988, 32118, 7), Position(33989, 32118, 7), Position(33990, 32118, 7) }, generator = Position(33989, 32107, 7),
+			growth = { Position(33989, 32114, 7), Position(33988, 32112, 7), Position(33990, 32111, 7), Position(33989, 32110, 7) } },
+		{ name = "south", barriers = { Position(33988, 32128, 7), Position(33989, 32128, 7), Position(33990, 32128, 7) }, generator = Position(33989, 32139, 7),
+			growth = { Position(33989, 32132, 7), Position(33988, 32134, 7), Position(33990, 32135, 7), Position(33989, 32136, 7) } },
+		{ name = "west", barriers = { Position(33984, 32122, 7), Position(33984, 32123, 7), Position(33984, 32124, 7) }, generator = Position(33973, 32123, 7),
+			growth = { Position(33980, 32123, 7), Position(33978, 32122, 7), Position(33977, 32124, 7), Position(33976, 32123, 7) } },
+		{ name = "east", barriers = { Position(33994, 32122, 7), Position(33994, 32123, 7), Position(33994, 32124, 7) }, generator = Position(34005, 32123, 7),
+			growth = { Position(33998, 32123, 7), Position(34000, 32122, 7), Position(34001, 32124, 7), Position(34002, 32123, 7) } },
+	},
+	growthReturn = 20, -- ours
+}
