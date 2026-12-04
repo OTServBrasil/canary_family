@@ -789,9 +789,11 @@ return {
 	[36543] = true, -- chisel
 	[36544] = true, -- brush
 	[44179] = true, -- bottled dragon breath
+	[46628] = true, -- amber crusher
 	[48115] = true, -- taiyaki
 	[48197] = true, -- moon melon
 	[48424] = true, -- pegasus feather
+	[48515] = true, -- petrified leaf
 	[49271] = true, -- transcendence potion
 	[50263] = true, -- merudri scale mail
 	[50267] = true, -- boots of enlightenment

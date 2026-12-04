@@ -87,6 +87,8 @@ NOT_QUEST = {
 
 # Quest ingredients with no other source on this server: they get sell offers too (reviewed by hand).
 ASKED_FOR = {
+    46628: "The Rise of Podzilla reward (family_podzilla.lua names it in a table, 2026-12-03)",
+    48515: "Rootwalker addon item from Petaloid (family_podzilla.lua names it in a table, 2026-12-03)",
     36543: "Too Hot to Handle Quest tool (family_too_hot.lua names it in a field, 2026-11-29)",
     36544: "Too Hot to Handle Quest tool (family_too_hot.lua names it in a field, 2026-11-29)",
     36545: "Too Hot to Handle Quest tool (family_too_hot.lua names it in a field, 2026-11-29)",
